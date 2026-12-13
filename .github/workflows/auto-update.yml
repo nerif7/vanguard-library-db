@@ -103,6 +103,13 @@ jobs:
             echo "cards.json changed - total: $CARD_COUNT cards"
           fi
 
+      # Data invariants (test/data.test.js). Non-blocking: a failure here shows up as a
+      # warning in the run so a human can check it (e.g. a regression of Bug A), but valid
+      # new cards are still committed. Bot commits use [skip ci], so tests.yml won't run on them.
+      - name: Run tests (EN, non-blocking)
+        continue-on-error: true
+        run: node --test
+
       # ------------------------------------------------------------
       # 5. Commit + push (if there are changes)
       # ------------------------------------------------------------
@@ -278,6 +285,13 @@ jobs:
             echo "card_count=$CARD_COUNT" >> "$GITHUB_OUTPUT"
             echo "cards_jp.json changed - total: $CARD_COUNT cards"
           fi
+
+      # Data invariants (test/data.test.js). Non-blocking: a failure here shows up as a
+      # warning in the run so a human can check it (e.g. a regression of Bug A), but valid
+      # new cards are still committed. Bot commits use [skip ci], so tests.yml won't run on them.
+      - name: Run tests (JP, non-blocking)
+        continue-on-error: true
+        run: node --test
 
       - name: Commit and push JP changes
         if: steps.git_check_jp.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'

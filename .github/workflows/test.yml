@@ -1,0 +1,24 @@
+name: Tests
+
+# Unit test (pemetaan API, guard trigger, apiGet) + invarian data cards*.json.
+# Tanpa dependensi: memakai test runner bawaan Node (node --test).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Run tests
+        run: node --test

@@ -588,4 +588,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, parseJpCardCode, normNo, keyNo, clean };
+module.exports = { run, parseJpCardCode, normNo, keyNo, clean, mapJpCard, buildKnown };
