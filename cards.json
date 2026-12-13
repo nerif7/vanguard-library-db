@@ -46158,7 +46158,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_030.png"
   },
@@ -46246,7 +46246,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_035.png"
   },
@@ -46368,7 +46368,7 @@
       "Cyber Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_042.png"
   },
@@ -46478,7 +46478,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_048.png"
   },
@@ -46584,7 +46584,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_054.png"
   },
@@ -47896,7 +47896,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_h05.png"
   },
@@ -48062,7 +48062,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_h14.png"
   },
@@ -48256,7 +48256,7 @@
       "Cyber Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_h25.png"
   },
@@ -48436,7 +48436,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_h35.png"
   },
@@ -48620,7 +48620,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_h45.png"
   },
@@ -49174,7 +49174,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_sp26.png"
   },
@@ -49192,7 +49192,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_sp27.png"
   },
@@ -49210,7 +49210,7 @@
       "Cyber Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_sp28.png"
   },
@@ -49228,7 +49228,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_sp29.png"
   },
@@ -49246,7 +49246,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt02/dbt02_sp30.png"
   },
@@ -49986,7 +49986,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_030.png"
   },
@@ -50092,7 +50092,7 @@
       "Gear Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_036.png"
   },
@@ -50198,7 +50198,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_042.png"
   },
@@ -50286,7 +50286,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_047.png"
   },
@@ -50408,7 +50408,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_054.png"
   },
@@ -53140,7 +53140,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_SP36.png"
   },
@@ -53158,7 +53158,7 @@
       "Gear Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_SP37.png"
   },
@@ -53176,7 +53176,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_SP38.png"
   },
@@ -53194,7 +53194,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_SP39.png"
   },
@@ -53212,7 +53212,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt03/dbt03_SP40.png"
   },
@@ -53820,7 +53820,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_034.png"
   },
@@ -53942,7 +53942,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_041.png"
   },
@@ -54030,7 +54030,7 @@
       "Workeroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_046.png"
   },
@@ -54170,7 +54170,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_054.png"
   },
@@ -54260,7 +54260,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_059.png"
   },
@@ -56826,7 +56826,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_sp31.png"
   },
@@ -56844,7 +56844,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_sp32.png"
   },
@@ -56862,7 +56862,7 @@
       "Workeroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_sp33.png"
   },
@@ -56880,7 +56880,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_sp34.png"
   },
@@ -56898,7 +56898,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_sp35.png"
   },
@@ -57260,7 +57260,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "WO",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt04/dbt04_wo01.png"
   },
@@ -57674,7 +57674,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_022.png"
   },
@@ -57728,7 +57728,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_025.png"
   },
@@ -57764,7 +57764,7 @@
       "Cyberoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_027.png"
   },
@@ -57892,7 +57892,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_034.png"
   },
@@ -57946,7 +57946,7 @@
       "Sylph"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_037.png"
   },
@@ -60372,7 +60372,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_sp19.png"
   },
@@ -60388,7 +60388,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_sp20.png"
   },
@@ -60404,7 +60404,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_sp21.png"
   },
@@ -60420,7 +60420,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_sp22.png"
   },
@@ -60436,7 +60436,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_sp23.png"
   },
@@ -60884,7 +60884,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "WO",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt05/dbt05_wo01.png"
   },
@@ -61172,7 +61172,7 @@
       "Plasma Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_016.png"
   },
@@ -61190,7 +61190,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_017.png"
   },
@@ -61208,7 +61208,7 @@
       "Space Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_018.png"
   },
@@ -61226,7 +61226,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_019.png"
   },
@@ -61244,7 +61244,7 @@
       "Nature Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_020.png"
   },
@@ -63704,7 +63704,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "WO",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dbt06/dbt06_wo01.png"
   },
@@ -86023,7 +86023,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_023.png"
   },
@@ -86041,7 +86041,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_024.png"
   },
@@ -86059,7 +86059,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_025.png"
   },
@@ -86077,7 +86077,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_026.png"
   },
@@ -86095,7 +86095,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_027.png"
   },
@@ -87457,7 +87457,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_103.png"
   },
@@ -87475,7 +87475,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_104.png"
   },
@@ -87493,7 +87493,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_105.png"
   },
@@ -87511,7 +87511,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_106.png"
   },
@@ -87529,7 +87529,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_107.png"
   },
@@ -87547,7 +87547,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_108.png"
   },
@@ -87565,7 +87565,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_109.png"
   },
@@ -87583,7 +87583,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_110.png"
   },
@@ -87601,7 +87601,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_111.png"
   },
@@ -87619,7 +87619,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_112.png"
   },
@@ -87637,7 +87637,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_113.png"
   },
@@ -87655,7 +87655,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_114.png"
   },
@@ -88411,7 +88411,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h37.png"
   },
@@ -88429,7 +88429,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h38.png"
   },
@@ -88447,7 +88447,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h39.png"
   },
@@ -88465,7 +88465,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h40.png"
   },
@@ -88483,7 +88483,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h41.png"
   },
@@ -88501,7 +88501,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h42.png"
   },
@@ -88519,7 +88519,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h43.png"
   },
@@ -88537,7 +88537,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h44.png"
   },
@@ -88555,7 +88555,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h45.png"
   },
@@ -88573,7 +88573,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h46.png"
   },
@@ -88591,7 +88591,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h47.png"
   },
@@ -88609,7 +88609,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_h48.png"
   },
@@ -88731,7 +88731,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "LSP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_lsp05.png"
   },
@@ -88749,7 +88749,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "LSP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_lsp06.png"
   },
@@ -88767,7 +88767,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "LSP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_lsp07.png"
   },
@@ -89267,7 +89267,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_sp23.png"
   },
@@ -89285,7 +89285,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_sp24.png"
   },
@@ -89303,7 +89303,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_sp25.png"
   },
@@ -89321,7 +89321,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_sp26.png"
   },
@@ -89339,7 +89339,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt01/dlbt01_sp27.png"
   },
@@ -90519,7 +90519,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_043.png"
   },
@@ -90537,7 +90537,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_044.png"
   },
@@ -90555,7 +90555,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_045.png"
   },
@@ -91041,7 +91041,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_072.png"
   },
@@ -91059,7 +91059,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_073.png"
   },
@@ -91077,7 +91077,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_074.png"
   },
@@ -91095,7 +91095,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_075.png"
   },
@@ -91113,7 +91113,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_076.png"
   },
@@ -91131,7 +91131,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_077.png"
   },
@@ -91149,7 +91149,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_078.png"
   },
@@ -91167,7 +91167,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_079.png"
   },
@@ -91957,7 +91957,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h43.png"
   },
@@ -91975,7 +91975,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h44.png"
   },
@@ -91993,7 +91993,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h45.png"
   },
@@ -92011,7 +92011,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h46.png"
   },
@@ -92029,7 +92029,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h47.png"
   },
@@ -92047,7 +92047,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h48.png"
   },
@@ -92065,7 +92065,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h49.png"
   },
@@ -92083,7 +92083,7 @@
       "Dragoroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "H",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_h50.png"
   },
@@ -92171,7 +92171,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "LSR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_lsr04.png"
   },
@@ -92189,7 +92189,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "LSR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_lsr05.png"
   },
@@ -92207,7 +92207,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "LSR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_lsr06.png"
   },
@@ -92799,7 +92799,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_sp33.png"
   },
@@ -92817,7 +92817,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_sp34.png"
   },
@@ -92835,7 +92835,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dlbt02/dlbt02_sp35.png"
   },
@@ -98949,7 +98949,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_010.png"
   },
@@ -98967,7 +98967,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_011.png"
   },
@@ -98985,7 +98985,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_012.png"
   },
@@ -99003,7 +99003,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_013.png"
   },
@@ -99021,7 +99021,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_014.png"
   },
@@ -99127,7 +99127,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_sp05.png"
   },
@@ -99145,7 +99145,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dltd01/dltd01_sp06.png"
   },
@@ -99505,7 +99505,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_021.png"
   },
@@ -99521,7 +99521,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_022.png"
   },
@@ -99805,7 +99805,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_038.png"
   },
@@ -99823,7 +99823,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_039.png"
   },
@@ -99837,7 +99837,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_040.png"
   },
@@ -99851,7 +99851,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_041.png"
   },
@@ -104963,7 +104963,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_316.png"
   },
@@ -106495,7 +106495,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_392.png"
   },
@@ -109515,7 +109515,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_579.png"
   },
@@ -118815,7 +118815,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_049.png"
   },
@@ -118835,7 +118835,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_050.png"
   },
@@ -118855,7 +118855,7 @@
       "Sylph"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_051.png"
   },
@@ -118875,7 +118875,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_052.png"
   },
@@ -118895,7 +118895,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_053.png"
   },
@@ -118915,7 +118915,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_054.png"
   },
@@ -118935,7 +118935,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_055.png"
   },
@@ -118955,7 +118955,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_056.png"
   },
@@ -118975,7 +118975,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_057.png"
   },
@@ -118995,7 +118995,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_058.png"
   },
@@ -119015,7 +119015,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_059.png"
   },
@@ -119035,7 +119035,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_060.png"
   },
@@ -119055,7 +119055,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_061.png"
   },
@@ -119075,7 +119075,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_062.png"
   },
@@ -119095,7 +119095,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_063.png"
   },
@@ -119115,7 +119115,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_064.png"
   },
@@ -119135,7 +119135,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_065.png"
   },
@@ -119155,7 +119155,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_066.png"
   },
@@ -119175,7 +119175,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_067.png"
   },
@@ -119195,7 +119195,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_068.png"
   },
@@ -119215,7 +119215,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_069.png"
   },
@@ -119235,7 +119235,7 @@
       "Thunder Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_070.png"
   },
@@ -119255,7 +119255,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_071.png"
   },
@@ -119275,7 +119275,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_072.png"
   },
@@ -119295,7 +119295,7 @@
       "Alien"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_073.png"
   },
@@ -119315,7 +119315,7 @@
       "Alien"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_074.png"
   },
@@ -119335,7 +119335,7 @@
       "Cyberoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_075.png"
   },
@@ -119355,7 +119355,7 @@
       "Cyber Fairy"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_076.png"
   },
@@ -119375,7 +119375,7 @@
       "Workeroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_077.png"
   },
@@ -119395,7 +119395,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_078.png"
   },
@@ -119415,7 +119415,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_079.png"
   },
@@ -119435,7 +119435,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_080.png"
   },
@@ -119455,7 +119455,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_081.png"
   },
@@ -119475,7 +119475,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_082.png"
   },
@@ -119495,7 +119495,7 @@
       "Gearoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_083.png"
   },
@@ -119515,7 +119515,7 @@
       "Gearoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_084.png"
   },
@@ -119535,7 +119535,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_085.png"
   },
@@ -119555,7 +119555,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_086.png"
   },
@@ -119575,7 +119575,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_087.png"
   },
@@ -119595,7 +119595,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_088.png"
   },
@@ -119615,7 +119615,7 @@
       "Aquaroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_089.png"
   },
@@ -119635,7 +119635,7 @@
       "Aquaroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_090.png"
   },
@@ -119655,7 +119655,7 @@
       "Insect"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_091.png"
   },
@@ -119675,7 +119675,7 @@
       "Insect"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_092.png"
   },
@@ -119695,7 +119695,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_093.png"
   },
@@ -119715,7 +119715,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_094.png"
   },
@@ -119735,7 +119735,7 @@
       "Dryad"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_095.png"
   },
@@ -119755,7 +119755,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dps01/dps01_096.png"
   },
@@ -129073,7 +129073,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "SD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dsd06/dsd06_009.png"
   },
@@ -129091,7 +129091,7 @@
       "Thunder Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dsd06/dsd06_010.png"
   },
@@ -129109,7 +129109,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dsd06/dsd06_011.png"
   },
@@ -129127,7 +129127,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dsd06/dsd06_012.png"
   },
@@ -129145,7 +129145,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dsd06/dsd06_013.png"
   },
@@ -129321,7 +129321,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_008.png"
   },
@@ -129339,7 +129339,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_009.png"
   },
@@ -129357,7 +129357,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_010.png"
   },
@@ -129375,7 +129375,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_011.png"
   },
@@ -129519,7 +129519,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_019.png"
   },
@@ -129537,7 +129537,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_020.png"
   },
@@ -129555,7 +129555,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_021.png"
   },
@@ -129573,7 +129573,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_022.png"
   },
@@ -129699,7 +129699,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_029.png"
   },
@@ -129717,7 +129717,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_030.png"
   },
@@ -129735,7 +129735,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_031.png"
   },
@@ -129753,7 +129753,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_032.png"
   },
@@ -129895,7 +129895,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_040.png"
   },
@@ -129913,7 +129913,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_041.png"
   },
@@ -129931,7 +129931,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_042.png"
   },
@@ -129949,7 +129949,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_043.png"
   },
@@ -130109,7 +130109,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_052.png"
   },
@@ -130127,7 +130127,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_053.png"
   },
@@ -130145,7 +130145,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_054.png"
   },
@@ -130163,7 +130163,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_055.png"
   },
@@ -130253,7 +130253,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp05.png"
   },
@@ -130271,7 +130271,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp06.png"
   },
@@ -130361,7 +130361,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp11.png"
   },
@@ -130379,7 +130379,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp12.png"
   },
@@ -130469,7 +130469,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp17.png"
   },
@@ -130487,7 +130487,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp18.png"
   },
@@ -130577,7 +130577,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp23.png"
   },
@@ -130595,7 +130595,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp24.png"
   },
@@ -130685,7 +130685,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp29.png"
   },
@@ -130703,7 +130703,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss01/dss01_sp30.png"
   },
@@ -130973,7 +130973,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_015.png"
   },
@@ -131045,7 +131045,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_019.png"
   },
@@ -131153,7 +131153,7 @@
       "Cyberoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_025.png"
   },
@@ -131243,7 +131243,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_030.png"
   },
@@ -131315,7 +131315,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_034.png"
   },
@@ -131593,7 +131593,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_sp11.png"
   },
@@ -131611,7 +131611,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_sp12.png"
   },
@@ -131629,7 +131629,7 @@
       "Cyberoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_sp13.png"
   },
@@ -131647,7 +131647,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_sp14.png"
   },
@@ -131665,7 +131665,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SP",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dss02/dss02_sp15.png"
   },
@@ -141779,7 +141779,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_052.png"
   },
@@ -141797,7 +141797,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_053.png"
   },
@@ -141833,7 +141833,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_055.png"
   },
@@ -141851,7 +141851,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_056.png"
   },
@@ -141869,7 +141869,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_057.png"
   },
@@ -142247,7 +142247,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_078.png"
   },
@@ -143065,7 +143065,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr11.png"
   },
@@ -143083,7 +143083,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr12.png"
   },
@@ -143119,7 +143119,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr14.png"
   },
@@ -143137,7 +143137,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr15.png"
   },
@@ -143155,7 +143155,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr16.png"
   },
@@ -144073,7 +144073,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb01/dtb01_trr67.png"
   },
@@ -144801,7 +144801,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_012.png"
   },
@@ -144817,7 +144817,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "ORR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_013.png"
   },
@@ -145253,7 +145253,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_038.png"
   },
@@ -145269,7 +145269,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_039.png"
   },
@@ -145285,7 +145285,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_040.png"
   },
@@ -145301,7 +145301,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_041.png"
   },
@@ -145317,7 +145317,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_042.png"
   },
@@ -145333,7 +145333,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_043.png"
   },
@@ -145817,7 +145817,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_070.png"
   },
@@ -145833,7 +145833,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_071.png"
   },
@@ -145849,7 +145849,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_072.png"
   },
@@ -145865,7 +145865,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_073.png"
   },
@@ -146079,7 +146079,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr12.png"
   },
@@ -146095,7 +146095,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr13.png"
   },
@@ -146531,7 +146531,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr38.png"
   },
@@ -146547,7 +146547,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr39.png"
   },
@@ -146563,7 +146563,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr40.png"
   },
@@ -146579,7 +146579,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr41.png"
   },
@@ -146595,7 +146595,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr42.png"
   },
@@ -146611,7 +146611,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr43.png"
   },
@@ -147095,7 +147095,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr70.png"
   },
@@ -147111,7 +147111,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr71.png"
   },
@@ -147127,7 +147127,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr72.png"
   },
@@ -147143,7 +147143,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb02/dtb02_rgr73.png"
   },
@@ -148805,7 +148805,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_072.png"
   },
@@ -148821,7 +148821,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_073.png"
   },
@@ -148837,7 +148837,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_074.png"
   },
@@ -149863,7 +149863,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_132.png"
   },
@@ -149881,7 +149881,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_133.png"
   },
@@ -149899,7 +149899,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_134.png"
   },
@@ -149917,7 +149917,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_135.png"
   },
@@ -149935,7 +149935,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_136.png"
   },
@@ -149953,7 +149953,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_137.png"
   },
@@ -149971,7 +149971,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_138.png"
   },
@@ -149989,7 +149989,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_139.png"
   },
@@ -150007,7 +150007,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_140.png"
   },
@@ -150025,7 +150025,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_141.png"
   },
@@ -150043,7 +150043,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_142.png"
   },
@@ -150061,7 +150061,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_143.png"
   },
@@ -150079,7 +150079,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_144.png"
   },
@@ -150097,7 +150097,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_145.png"
   },
@@ -150115,7 +150115,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_146.png"
   },
@@ -150133,7 +150133,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_147.png"
   },
@@ -150151,7 +150151,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_148.png"
   },
@@ -150169,7 +150169,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_149.png"
   },
@@ -150187,7 +150187,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_150.png"
   },
@@ -150205,7 +150205,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_151.png"
   },
@@ -150223,7 +150223,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_152.png"
   },
@@ -150241,7 +150241,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_153.png"
   },
@@ -150259,7 +150259,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_154.png"
   },
@@ -151771,7 +151771,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr072.png"
   },
@@ -151787,7 +151787,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr073.png"
   },
@@ -151803,7 +151803,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr074.png"
   },
@@ -152829,7 +152829,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr132.png"
   },
@@ -152847,7 +152847,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr133.png"
   },
@@ -152865,7 +152865,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr134.png"
   },
@@ -152883,7 +152883,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr135.png"
   },
@@ -152901,7 +152901,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr136.png"
   },
@@ -152919,7 +152919,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr137.png"
   },
@@ -152937,7 +152937,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr138.png"
   },
@@ -152955,7 +152955,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr139.png"
   },
@@ -152973,7 +152973,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr140.png"
   },
@@ -152991,7 +152991,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr141.png"
   },
@@ -153009,7 +153009,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr142.png"
   },
@@ -153027,7 +153027,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr143.png"
   },
@@ -153045,7 +153045,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr144.png"
   },
@@ -153063,7 +153063,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr145.png"
   },
@@ -153081,7 +153081,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr146.png"
   },
@@ -153099,7 +153099,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr147.png"
   },
@@ -153117,7 +153117,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr148.png"
   },
@@ -153135,7 +153135,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr149.png"
   },
@@ -153153,7 +153153,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr150.png"
   },
@@ -153171,7 +153171,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr151.png"
   },
@@ -153189,7 +153189,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr152.png"
   },
@@ -153207,7 +153207,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr153.png"
   },
@@ -153225,7 +153225,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtb03/dtb03_skr154.png"
   },
@@ -158015,7 +158015,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd01/dtd01_012.png"
   },
@@ -158033,7 +158033,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd01/dtd01_013.png"
   },
@@ -158051,7 +158051,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd01/dtd01_014.png"
   },
@@ -158069,7 +158069,7 @@
       "Sylph"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd01/dtd01_015.png"
   },
@@ -158121,7 +158121,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd01/dtd01_017.png"
   },
@@ -158531,7 +158531,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd02/dtd02_012.png"
   },
@@ -158549,7 +158549,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd02/dtd02_013.png"
   },
@@ -158567,7 +158567,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd02/dtd02_014.png"
   },
@@ -158585,7 +158585,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd02/dtd02_015.png"
   },
@@ -158673,7 +158673,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd02/dtd02_018.png"
   },
@@ -159051,7 +159051,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd03/dtd03_012.png"
   },
@@ -159069,7 +159069,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd03/dtd03_013.png"
   },
@@ -159087,7 +159087,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd03/dtd03_014.png"
   },
@@ -159105,7 +159105,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd03/dtd03_015.png"
   },
@@ -159157,7 +159157,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dtd03/dtd03_017.png"
   },
@@ -159405,7 +159405,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_012.png"
   },
@@ -159423,7 +159423,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_013.png"
   },
@@ -159441,7 +159441,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_014.png"
   },
@@ -159459,7 +159459,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_015.png"
   },
@@ -159583,7 +159583,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_trr05.png"
   },
@@ -159601,7 +159601,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_trr06.png"
   },
@@ -159619,7 +159619,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_trr07.png"
   },
@@ -159637,7 +159637,7 @@
       "Touken Danshi - Tantou"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd01/dttd01_trr08.png"
   },
@@ -159975,7 +159975,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_011.png"
   },
@@ -159991,7 +159991,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_012.png"
   },
@@ -160007,7 +160007,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_013.png"
   },
@@ -160023,7 +160023,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_014.png"
   },
@@ -160039,7 +160039,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_015.png"
   },
@@ -160235,7 +160235,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_rgr11.png"
   },
@@ -160251,7 +160251,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_rgr12.png"
   },
@@ -160267,7 +160267,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_rgr13.png"
   },
@@ -160283,7 +160283,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_rgr14.png"
   },
@@ -160299,7 +160299,7 @@
     "clan": [],
     "races": [],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RGR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd02/dttd02_rgr15.png"
   },
@@ -160515,7 +160515,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_011.png"
   },
@@ -160533,7 +160533,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_012.png"
   },
@@ -160551,7 +160551,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_013.png"
   },
@@ -160569,7 +160569,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "TD",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_014.png"
   },
@@ -160799,7 +160799,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_skr11.png"
   },
@@ -160817,7 +160817,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Front",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_skr12.png"
   },
@@ -160835,7 +160835,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_skr13.png"
   },
@@ -160853,7 +160853,7 @@
       "Spirit"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "SKR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dttd03/dttd03_skr14.png"
   },
@@ -165061,7 +165061,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_007.png"
   },
@@ -165201,7 +165201,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_014.png"
   },
@@ -165341,7 +165341,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_021.png"
   },
@@ -165481,7 +165481,7 @@
       "Flame Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_028.png"
   },
@@ -165621,7 +165621,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_035.png"
   },
@@ -165761,7 +165761,7 @@
       "Sylph"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_042.png"
   },
@@ -165901,7 +165901,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_049.png"
   },
@@ -166041,7 +166041,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_056.png"
   },
@@ -166181,7 +166181,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_063.png"
   },
@@ -166321,7 +166321,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_070.png"
   },
@@ -166461,7 +166461,7 @@
       "Tear Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_077.png"
   },
@@ -166601,7 +166601,7 @@
       "Insect"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs03/dvs03_084.png"
   },
@@ -167041,7 +167041,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_007.png"
   },
@@ -167181,7 +167181,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_014.png"
   },
@@ -167321,7 +167321,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_021.png"
   },
@@ -167461,7 +167461,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_028.png"
   },
@@ -167601,7 +167601,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_035.png"
   },
@@ -167741,7 +167741,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_042.png"
   },
@@ -167881,7 +167881,7 @@
       "Cyberoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_049.png"
   },
@@ -168021,7 +168021,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_056.png"
   },
@@ -168161,7 +168161,7 @@
       "Gear Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_063.png"
   },
@@ -168301,7 +168301,7 @@
       "Demon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_070.png"
   },
@@ -168441,7 +168441,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_077.png"
   },
@@ -168581,7 +168581,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dvs04/dvs04_084.png"
   },
@@ -207914,7 +207914,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_033.png"
   },
@@ -207932,7 +207932,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_034.png"
   },
@@ -207950,7 +207950,7 @@
       "Wild Dragon"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_035.png"
   },
@@ -207986,7 +207986,7 @@
       "High Beast"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_037.png"
   },
@@ -208164,7 +208164,7 @@
       "Demon"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_047.png"
   },
@@ -208182,7 +208182,7 @@
       "Workeroid"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_048.png"
   },
@@ -208200,7 +208200,7 @@
       "Chimera"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_049.png"
   },
@@ -208234,7 +208234,7 @@
       "Cyber Beast"
     ],
     "grade": 3,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_051.png"
   },
@@ -208442,7 +208442,7 @@
       "Dragoroid"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_063.png"
   },
@@ -208460,7 +208460,7 @@
       "Warbeast"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_064.png"
   },
@@ -208710,7 +208710,7 @@
       "Gearoid"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_078.png"
   },
@@ -208728,7 +208728,7 @@
       "Gearoid"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_079.png"
   },
@@ -208746,7 +208746,7 @@
       "Elf"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_080.png"
   },
@@ -208782,7 +208782,7 @@
       "Demon"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_082.png"
   },
@@ -208962,7 +208962,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_092.png"
   },
@@ -208980,7 +208980,7 @@
       "Elf"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_093.png"
   },
@@ -208998,7 +208998,7 @@
       "High Beast"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_094.png"
   },
@@ -209034,7 +209034,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_096.png"
   },
@@ -209160,7 +209160,7 @@
       "Aquaroid"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_103.png"
   },
@@ -209178,7 +209178,7 @@
       "Bioroid"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_104.png"
   },
@@ -209232,7 +209232,7 @@
       "Elf"
     ],
     "grade": 3,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_107.png"
   },
@@ -209250,7 +209250,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_108.png"
   },
@@ -209268,7 +209268,7 @@
       "Warbeast"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_109.png"
   },
@@ -209286,7 +209286,7 @@
       "Warbeast"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_110.png"
   },
@@ -209304,7 +209304,7 @@
       "Dragoroid"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_111.png"
   },
@@ -209322,7 +209322,7 @@
       "Elf"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_112.png"
   },
@@ -209340,7 +209340,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_113.png"
   },
@@ -210402,7 +210402,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr03.png"
   },
@@ -210420,7 +210420,7 @@
       "Demon"
     ],
     "grade": 1,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr04.png"
   },
@@ -210932,7 +210932,7 @@
       "Wild Dragon"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr33.png"
   },
@@ -210950,7 +210950,7 @@
       "Aquaroid"
     ],
     "grade": 2,
-    "trigger": null,
+    "trigger": "Over",
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr34.png"
   },
@@ -458874,7 +458874,7 @@
       "Noble"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vpr/vpr_0135.png"
   },
@@ -463175,7 +463175,7 @@
       "Gearoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vsd03/vsd03_011.png"
   },
@@ -463195,7 +463195,7 @@
       "Workeroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vsd03/vsd03_012.png"
   },
@@ -463215,7 +463215,7 @@
       "Gear Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Draw",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vsd03/vsd03_013.png"
   },
@@ -463235,7 +463235,7 @@
       "Gearoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vsd03/vsd03_014.png"
   },
@@ -467939,7 +467939,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_026.png"
   },
@@ -467959,7 +467959,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_027.png"
   },
@@ -467979,7 +467979,7 @@
       "Angel"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_028.png"
   },
@@ -467999,7 +467999,7 @@
       "Elf"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_029.png"
   },
@@ -468019,7 +468019,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_030.png"
   },
@@ -468039,7 +468039,7 @@
       "Cosmo Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_031.png"
   },
@@ -468059,7 +468059,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_032.png"
   },
@@ -468079,7 +468079,7 @@
       "Abyss Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_033.png"
   },
@@ -468099,7 +468099,7 @@
       "Dinodragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_034.png"
   },
@@ -468119,7 +468119,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_035.png"
   },
@@ -468139,7 +468139,7 @@
       "Thunder Dragon"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_036.png"
   },
@@ -468159,7 +468159,7 @@
       "Battleroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_037.png"
   },
@@ -468179,7 +468179,7 @@
       "Alien"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_038.png"
   },
@@ -468199,7 +468199,7 @@
       "Cyber Fairy"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_039.png"
   },
@@ -468219,7 +468219,7 @@
       "Succubus"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_040.png"
   },
@@ -468239,7 +468239,7 @@
       "Human"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_041.png"
   },
@@ -468259,7 +468259,7 @@
       "Warbeast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_042.png"
   },
@@ -468279,7 +468279,7 @@
       "Gearoid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_043.png"
   },
@@ -468299,7 +468299,7 @@
       "Ghost"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_044.png"
   },
@@ -468319,7 +468319,7 @@
       "Mermaid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_045.png"
   },
@@ -468339,7 +468339,7 @@
       "Aquaroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_046.png"
   },
@@ -468359,7 +468359,7 @@
       "Insect"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_047.png"
   },
@@ -468379,7 +468379,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_048.png"
   },
@@ -468399,7 +468399,7 @@
       "Bioroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss05/vss05_049.png"
   },
@@ -473131,7 +473131,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss09/vss09_006.png"
   },
@@ -473271,7 +473271,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss09/vss09_013.png"
   },
@@ -473551,7 +473551,7 @@
       "High Beast"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss09/vss09_027.png"
   },
@@ -475931,7 +475931,7 @@
       "Aquaroid"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss09/vss09_146.png"
   },
@@ -476071,7 +476071,7 @@
       "Insect"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Critical",
     "rarity": "RRR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/vss09/vss09_153.png"
   },
