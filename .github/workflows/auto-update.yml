@@ -1,33 +1,32 @@
 name: Auto-update cards database
 
 # Triggers:
-# 1. Schedule: setiap Senin pagi 06:00 WIB (23:00 UTC Minggu)
-# 2. Manual: workflow_dispatch (bisa dijalankan dari Actions tab)
-# 3. Push ke main: kalau scrape_en.js atau update.js berubah (rebuild support)
+# 1. Schedule: every Monday 06:00 WIB (Sunday 23:00 UTC)
+# 2. Manual: workflow_dispatch (Actions tab)
 on:
   schedule:
-    - cron: '0 23 * * 0'  # Setiap Minggu 23:00 UTC = Senin 06:00 WIB
+    - cron: '0 23 * * 0'  # Sunday 23:00 UTC = Monday 06:00 WIB
   workflow_dispatch:
     inputs:
       force_expansion:
-        description: 'Force scrape expansion EN (opsional, masukkan ID number)'
+        description: 'Force scrape EN expansion (optional, ID number; 0 = promo cards). Leave empty for normal auto-detect.'
         required: false
         default: ''
       force_expansion_jp:
-        description: 'Force scrape expansion JP (opsional, masukkan ID number)'
+        description: 'Force scrape expansion JP (optional, ID number)'
         required: false
         default: ''
       dry_run:
-        description: 'Dry run (cek saja, tidak commit)'
+        description: 'Dry run (check only, do not commit)'
         required: false
         type: boolean
         default: false
 
-# Permissions: butuh write untuk commit + push perubahan cards.json
+# Permissions: write access needed to commit + push data changes
 permissions:
   contents: write
 
-# Cegah dua run yang sama jalan bersamaan (avoid race condition saat commit)
+# Prevent two runs from committing at the same time
 concurrency:
   group: auto-update-db
   cancel-in-progress: false
@@ -35,139 +34,164 @@ concurrency:
 jobs:
   update-db:
     runs-on: ubuntu-latest
-    timeout-minutes: 120  # 2 jam max — scrape multi expansion bisa lama
+    timeout-minutes: 120
 
     steps:
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
       # 1. Checkout repo
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
 
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
       # 2. Setup Node.js
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '20'
 
-      # ─────────────────────────────────────────────────────────
-      # 3. Run auto-updater
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
+      # 3. Run auto-updater (API based, default delay 1500 ms)
+      #    The exit code is captured so that valid progress can still
+      #    be committed; the job is marked failed at the end instead.
+      # ------------------------------------------------------------
       - name: Run update orchestrator
         id: update
+        env:
+          FORCE_EXP: ${{ github.event.inputs.force_expansion }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ -n "${{ github.event.inputs.force_expansion }}" ]; then
-            echo "🎯 Force mode: expansion=${{ github.event.inputs.force_expansion }}"
-            node update.js --force-expansion ${{ github.event.inputs.force_expansion }} --delay 500
-          elif [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            echo "👀 Dry-run mode"
-            node update.js --dry-run
+          ARGS=""
+          if [ -n "$FORCE_EXP" ]; then
+            if ! echo "$FORCE_EXP" | grep -Eq '^[0-9]+$'; then
+              echo "force_expansion must be a number, got: $FORCE_EXP"
+              exit 1
+            fi
+            echo "Force mode: expansion=$FORCE_EXP (0 = promo cards)"
+            ARGS="--force-expansion $FORCE_EXP"
           else
-            echo "🔄 Auto-detect mode"
-            node update.js --delay 500
+            echo "Auto-detect mode"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry-run mode"
+            ARGS="$ARGS --dry-run"
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 4. Check git status — apakah cards.json berubah?
-      # ─────────────────────────────────────────────────────────
+          set +e
+          node update.js $ARGS
+          CODE=$?
+          set -e
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "update.js exit code: $CODE"
+
+      # ------------------------------------------------------------
+      # 4. Did cards.json change? (also sanity-check the file)
+      # ------------------------------------------------------------
       - name: Check for changes
         id: git_check
         run: |
           if git diff --quiet cards.json; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo "📊 Tidak ada perubahan di cards.json"
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in cards.json"
           else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-            CARD_COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('cards.json')).length)")
-            echo "card_count=$CARD_COUNT" >> $GITHUB_OUTPUT
-            echo "📊 cards.json berubah — total: $CARD_COUNT kartu"
+            CARD_COUNT=$(node -e "const c=JSON.parse(require('fs').readFileSync('cards.json','utf8'));if(!Array.isArray(c)||c.length<20000)process.exit(1);console.log(c.length)")
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            echo "card_count=$CARD_COUNT" >> "$GITHUB_OUTPUT"
+            echo "cards.json changed - total: $CARD_COUNT cards"
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 5. Commit + push perubahan (kalau ada)
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
+      # 5. Commit + push (if there are changes)
+      # ------------------------------------------------------------
       - name: Commit and push changes
         if: steps.git_check.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          NEW_SETS: ${{ steps.update.outputs.new_set_codes }}
+          NEW_CARDS: ${{ steps.update.outputs.new_cards }}
+          CARD_COUNT: ${{ steps.git_check.outputs.card_count }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name  "github-actions[bot]"
 
-          NEW_SETS="${{ steps.update.outputs.new_set_codes }}"
-          NEW_COUNT="${{ steps.update.outputs.new_expansions }}"
-
           if [ -n "$NEW_SETS" ]; then
-            MSG="Auto-update: $NEW_COUNT expansion baru ($NEW_SETS)"
+            MSG="Auto-update: +${NEW_CARDS:-0} kartu ($NEW_SETS)"
           else
             MSG="Auto-update: refresh cards.json"
           fi
 
           git add cards.json version.json
-          git commit -m "$MSG
+          git commit -m "$MSG" -m "Total: $CARD_COUNT kartu" -m "Triggered by: $EVENT" -m "[skip ci]"
 
-          Total: ${{ steps.git_check.outputs.card_count }} kartu
-          Triggered by: ${{ github.event_name }}
-
-          [skip ci]"
-
-          # Sync dengan remote sebelum push untuk avoid non-fast-forward errors
-          # (kasus: user push perubahan lain sambil workflow jalan)
-          git pull --rebase origin ${{ github.ref_name }} || {
-            echo "⚠️  Rebase gagal — coba git pull biasa"
-            git pull --no-rebase origin ${{ github.ref_name }}
+          # Sync with remote before pushing to avoid non-fast-forward errors
+          git pull --rebase origin "$BRANCH" || {
+            echo "Rebase failed - trying plain git pull"
+            git pull --no-rebase origin "$BRANCH"
           }
 
-          # Retry push dengan max 3 attempts (handle race condition)
+          # Retry push up to 3 times (handles race conditions)
           PUSHED=false
           for i in 1 2 3; do
             if git push; then
-              echo "✅ Push berhasil di attempt $i"
+              echo "Push OK on attempt $i"
               PUSHED=true
               break
             fi
-            echo "⚠️  Push attempt $i gagal, retry..."
-            git pull --rebase origin ${{ github.ref_name }}
+            echo "Push attempt $i failed, retrying..."
+            git pull --rebase origin "$BRANCH"
             sleep 2
           done
           if [ "$PUSHED" = "false" ]; then
-            echo "❌ Push gagal setelah 3 attempts"
+            echo "Push failed after 3 attempts"
             exit 1
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 6. Summary di Actions UI
-      # ─────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
+      # 6. Summary in the Actions UI
+      # ------------------------------------------------------------
       - name: Generate summary
         if: always()
         run: |
-          echo "## 🃏 Vanguard Library Auto-Update" >> $GITHUB_STEP_SUMMARY
+          echo "## Vanguard Library Auto-Update (EN)" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           if [ "${{ steps.git_check.outputs.has_changes }}" = "true" ]; then
-            echo "✅ **cards.json di-update**" >> $GITHUB_STEP_SUMMARY
+            echo "**cards.json updated**" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
-            echo "- Total kartu: \`${{ steps.git_check.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
-            echo "- Expansion baru: \`${{ steps.update.outputs.new_expansions || 0 }}\`" >> $GITHUB_STEP_SUMMARY
+            echo "- Total cards: \`${{ steps.git_check.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
+            echo "- New cards: \`${{ steps.update.outputs.new_cards || 0 }}\`" >> $GITHUB_STEP_SUMMARY
             if [ -n "${{ steps.update.outputs.new_set_codes }}" ]; then
               echo "- Set codes: \`${{ steps.update.outputs.new_set_codes }}\`" >> $GITHUB_STEP_SUMMARY
             fi
             if [ "${{ steps.update.outputs.failed }}" != "0" ] && [ -n "${{ steps.update.outputs.failed }}" ]; then
-              echo "- ⚠️  Failed scrape: \`${{ steps.update.outputs.failed }}\`" >> $GITHUB_STEP_SUMMARY
+              echo "- WARNING failed expansions: \`${{ steps.update.outputs.failed }}\`" >> $GITHUB_STEP_SUMMARY
             fi
           else
-            echo "ℹ️  Database sudah up-to-date. Tidak ada perubahan." >> $GITHUB_STEP_SUMMARY
+            echo "Database is up to date (no changes committed)." >> $GITHUB_STEP_SUMMARY
           fi
 
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**update.js exit code:** \`${{ steps.update.outputs.exit_code }}\`" >> $GITHUB_STEP_SUMMARY
           echo "**Trigger:** \`${{ github.event_name }}\`" >> $GITHUB_STEP_SUMMARY
           echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
 
-  # ─────────────────────────────────────────────────────────────────────────────
-  # JP job — runs after EN job regardless of EN outcome
-  # ─────────────────────────────────────────────────────────────────────────────
+      # ------------------------------------------------------------
+      # 7. Mark the job failed if update.js reported errors
+      #    (valid progress was already committed above)
+      # ------------------------------------------------------------
+      - name: Fail job if update reported errors
+        if: always() && steps.update.outputs.exit_code != '0'
+        run: |
+          echo "update.js exited with code ${{ steps.update.outputs.exit_code }} - see the 'Run update orchestrator' step."
+          exit 1
+
+  # ------------------------------------------------------------------
+  # JP job - runs after EN job regardless of EN outcome (unchanged)
+  # ------------------------------------------------------------------
   update-db-jp:
     runs-on: ubuntu-latest
     needs: update-db
@@ -175,66 +199,49 @@ jobs:
     timeout-minutes: 120
 
     steps:
-      # ─────────────────────────────────────────────────────────
-      # 1. Checkout repo
-      # ─────────────────────────────────────────────────────────
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
 
-      # ─────────────────────────────────────────────────────────
-      # 2. Setup Node.js
-      # ─────────────────────────────────────────────────────────
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '20'
 
-      # ─────────────────────────────────────────────────────────
-      # 3. Pull latest (EN job may have pushed cards.json)
-      # ─────────────────────────────────────────────────────────
+      # Pull latest (EN job may have pushed)
       - name: Pull latest from remote
         run: |
           git pull --ff-only origin ${{ github.ref_name }} || \
           git pull --no-rebase origin ${{ github.ref_name }}
 
-      # ─────────────────────────────────────────────────────────
-      # 4. Run JP auto-updater
-      # ─────────────────────────────────────────────────────────
       - name: Run JP update orchestrator
         id: update_jp
         run: |
           if [ -n "${{ github.event.inputs.force_expansion_jp }}" ]; then
-            echo "🎯 Force mode JP: expansion=${{ github.event.inputs.force_expansion_jp }}"
+            echo "Force mode JP: expansion=${{ github.event.inputs.force_expansion_jp }}"
             node update_jp.js --force-expansion ${{ github.event.inputs.force_expansion_jp }} --delay 500 --no-pull
           elif [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            echo "👀 Dry-run mode JP"
+            echo "Dry-run mode JP"
             node update_jp.js --dry-run --no-pull
           else
-            echo "🔄 Auto-detect mode JP"
+            echo "Auto-detect mode JP"
             node update_jp.js --delay 500 --no-pull
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 5. Check git status — apakah cards_jp.json berubah?
-      # ─────────────────────────────────────────────────────────
       - name: Check for JP changes
         id: git_check_jp
         run: |
           if git diff --quiet cards_jp.json; then
             echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo "📊 Tidak ada perubahan di cards_jp.json"
+            echo "No changes in cards_jp.json"
           else
             echo "has_changes=true" >> $GITHUB_OUTPUT
             CARD_COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('cards_jp.json')).length)")
             echo "card_count=$CARD_COUNT" >> $GITHUB_OUTPUT
-            echo "📊 cards_jp.json berubah — total: $CARD_COUNT kartu"
+            echo "cards_jp.json changed - total: $CARD_COUNT cards"
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 6. Commit + push perubahan (kalau ada)
-      # ─────────────────────────────────────────────────────────
       - name: Commit and push JP changes
         if: steps.git_check_jp.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'
         run: |
@@ -259,48 +266,45 @@ jobs:
           [skip ci]"
 
           git pull --rebase origin ${{ github.ref_name }} || {
-            echo "⚠️  Rebase gagal — coba git pull biasa"
+            echo "Rebase failed - trying plain git pull"
             git pull --no-rebase origin ${{ github.ref_name }}
           }
 
           PUSHED=false
           for i in 1 2 3; do
             if git push; then
-              echo "✅ Push JP berhasil di attempt $i"
+              echo "JP push OK on attempt $i"
               PUSHED=true
               break
             fi
-            echo "⚠️  Push JP attempt $i gagal, retry..."
+            echo "JP push attempt $i failed, retrying..."
             git pull --rebase origin ${{ github.ref_name }}
             sleep 2
           done
           if [ "$PUSHED" = "false" ]; then
-            echo "❌ Push JP gagal setelah 3 attempts"
+            echo "JP push failed after 3 attempts"
             exit 1
           fi
 
-      # ─────────────────────────────────────────────────────────
-      # 7. Summary di Actions UI
-      # ─────────────────────────────────────────────────────────
       - name: Generate JP summary
         if: always()
         run: |
-          echo "## 🃏 Vanguard Library JP Auto-Update" >> $GITHUB_STEP_SUMMARY
+          echo "## Vanguard Library JP Auto-Update" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           if [ "${{ steps.git_check_jp.outputs.has_changes }}" = "true" ]; then
-            echo "✅ **cards_jp.json di-update**" >> $GITHUB_STEP_SUMMARY
+            echo "**cards_jp.json updated**" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
-            echo "- Total kartu JP: \`${{ steps.git_check_jp.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
-            echo "- Expansion baru: \`${{ steps.update_jp.outputs.new_expansions_jp || 0 }}\`" >> $GITHUB_STEP_SUMMARY
+            echo "- Total JP cards: \`${{ steps.git_check_jp.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
+            echo "- New expansions: \`${{ steps.update_jp.outputs.new_expansions_jp || 0 }}\`" >> $GITHUB_STEP_SUMMARY
             if [ -n "${{ steps.update_jp.outputs.new_set_codes_jp }}" ]; then
               echo "- Set codes: \`${{ steps.update_jp.outputs.new_set_codes_jp }}\`" >> $GITHUB_STEP_SUMMARY
             fi
             if [ "${{ steps.update_jp.outputs.failed_jp }}" != "0" ] && [ -n "${{ steps.update_jp.outputs.failed_jp }}" ]; then
-              echo "- ⚠️  Failed scrape: \`${{ steps.update_jp.outputs.failed_jp }}\`" >> $GITHUB_STEP_SUMMARY
+              echo "- WARNING failed scrape: \`${{ steps.update_jp.outputs.failed_jp }}\`" >> $GITHUB_STEP_SUMMARY
             fi
           else
-            echo "ℹ️  Database JP sudah up-to-date. Tidak ada perubahan." >> $GITHUB_STEP_SUMMARY
+            echo "JP database is up to date (no changes)." >> $GITHUB_STEP_SUMMARY
           fi
 
           echo "" >> $GITHUB_STEP_SUMMARY
