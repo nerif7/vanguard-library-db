@@ -60386,7 +60386,9 @@
       "Dark States"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Human"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60402,7 +60404,9 @@
       "Brandt Gate"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Cyberoid"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60418,7 +60422,9 @@
       "Keter Sanctuary"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Elf"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60434,7 +60440,9 @@
       "Stoicheia"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Sylph"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -98947,7 +98955,9 @@
     "unitType": "Normal Unit",
     "nations": [],
     "clan": [],
-    "races": [],
+    "races": [
+      "Elemental"
+    ],
     "grade": 0,
     "trigger": "Over",
     "rarity": "TD",
@@ -111929,7 +111939,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 2,
     "trigger": null,
     "rarity": "PR",
@@ -111945,7 +111957,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 1,
     "trigger": null,
     "rarity": "PR",
@@ -111961,7 +111975,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 0,
     "trigger": null,
     "rarity": "PR",
@@ -172118,7 +172134,7 @@
       "Granblue"
     ],
     "races": [
-      "Chost"
+      "Ghost"
     ],
     "grade": 3,
     "trigger": null,
@@ -172677,7 +172693,9 @@
     "clan": [
       "Granblue"
     ],
-    "races": [],
+    "races": [
+      "Ghost"
+    ],
     "grade": 3,
     "trigger": null,
     "rarity": "SP",
@@ -426686,7 +426704,9 @@
     "clan": [
       "Nubatama"
     ],
-    "races": [],
+    "races": [
+      "Abyss Dragon"
+    ],
     "grade": 0,
     "trigger": null,
     "rarity": "SP",

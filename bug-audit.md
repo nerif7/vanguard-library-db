@@ -196,5 +196,7 @@ Dicek satu per satu lewat API/halaman resmi (checklist di Claude Sheets):
 | Token EN: 93 nama (Plant, Dragontree, Persona DZ-TBP02 T01–T50, dll.), lihat tab Token di checklist | 217 | unitType `Others` → `Token` (termasuk DZ-BT06/T01EN, T02EN) |
 | Energy | 96 | bukan token: semua `Others` (3 kartu yang tadinya `Token` ikut diubah) |
 | D-PR/203EN (Cliodhna), DZ-SS15/PGS01EN (Blaster Blade) | 2 | grade `null` → 2 |
+| Races kosong padahal kartu bernama sama punya races (EN 10, JP 5) | 15 | races diisi sesuai situs resmi |
+| D-VS06/063EN (Ogkhiboyaj) | 1 | races `Chost` (salah ketik) → `Ghost` |
 | JP G-FC03/049 (diisi dari versi EN) | 1 | ✅ sesuai |
 | Bug D | 3 | dikoreksi manual (lihat di atas) |
