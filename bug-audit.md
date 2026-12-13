@@ -187,6 +187,7 @@ Dicek satu per satu lewat API/halaman resmi (checklist di Claude Sheets):
 | JP promo `PR/0759…` grade 3 dengan trigger | 90 | ✅ Trigger Unit, sah (seperti Bug C) |
 | DZ-BT08 trigger dikembalikan ke `null` (regresi Bug A) | 31 | ✅ Normal Unit, `null` benar |
 | D-VS01/02/05/06, V-SS10, DZ-PS01–03 (Bug C) | 104 (EN+JP) | ✅ Trigger Unit, sah |
-| DZ-BT06/T01EN, T02EN | 2 | unitType diubah ke `Token` |
+| Token EN: 93 nama (Plant, Dragontree, Persona DZ-TBP02 T01–T50, dll.), lihat tab Token di checklist | 217 | unitType `Others` → `Token` (termasuk DZ-BT06/T01EN, T02EN) |
+| Energy | 96 | bukan token: semua `Others` (3 kartu yang tadinya `Token` ikut diubah) |
 | JP G-FC03/049 (diisi dari versi EN) | 1 | ✅ sesuai |
 | Bug D | 3 | dikoreksi manual (lihat di atas) |
