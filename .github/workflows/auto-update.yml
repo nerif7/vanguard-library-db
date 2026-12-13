@@ -13,7 +13,7 @@ on:
         required: false
         default: ''
       force_expansion_jp:
-        description: 'Force scrape expansion JP (optional, ID number)'
+        description: 'Force scrape JP expansion (optional, ID number from the JP products API; 0 = promo cards). Leave empty for normal auto-detect.'
         required: false
         default: ''
       dry_run:
@@ -190,7 +190,9 @@ jobs:
           exit 1
 
   # ------------------------------------------------------------------
-  # JP job - runs after EN job regardless of EN outcome (unchanged)
+  # JP job - runs after EN job regardless of EN outcome.
+  # Same pattern as the EN job: exit code captured, valid progress committed,
+  # job marked failed at the end if update_jp.js reported errors.
   # ------------------------------------------------------------------
   update-db-jp:
     runs-on: ubuntu-latest
@@ -211,63 +213,79 @@ jobs:
 
       # Pull latest (EN job may have pushed)
       - name: Pull latest from remote
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
-          git pull --ff-only origin ${{ github.ref_name }} || \
-          git pull --no-rebase origin ${{ github.ref_name }}
+          git pull --ff-only origin "$BRANCH" || \
+          git pull --no-rebase origin "$BRANCH"
 
+      # API based, default delay 1500 ms (the script enforces a 1000 ms minimum)
       - name: Run JP update orchestrator
         id: update_jp
+        env:
+          FORCE_EXP_JP: ${{ github.event.inputs.force_expansion_jp }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ -n "${{ github.event.inputs.force_expansion_jp }}" ]; then
-            echo "Force mode JP: expansion=${{ github.event.inputs.force_expansion_jp }}"
-            node update_jp.js --force-expansion ${{ github.event.inputs.force_expansion_jp }} --delay 500 --no-pull
-          elif [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            echo "Dry-run mode JP"
-            node update_jp.js --dry-run --no-pull
+          ARGS=""
+          if [ -n "$FORCE_EXP_JP" ]; then
+            if ! echo "$FORCE_EXP_JP" | grep -Eq '^[0-9]+$'; then
+              echo "force_expansion_jp must be a number, got: $FORCE_EXP_JP"
+              exit 1
+            fi
+            echo "Force mode JP: expansion=$FORCE_EXP_JP (0 = promo cards)"
+            ARGS="--force-expansion $FORCE_EXP_JP"
           else
             echo "Auto-detect mode JP"
-            node update_jp.js --delay 500 --no-pull
           fi
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry-run mode JP"
+            ARGS="$ARGS --dry-run"
+          fi
+
+          set +e
+          node update_jp.js $ARGS
+          CODE=$?
+          set -e
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "update_jp.js exit code: $CODE"
 
       - name: Check for JP changes
         id: git_check_jp
         run: |
           if git diff --quiet cards_jp.json; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
             echo "No changes in cards_jp.json"
           else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-            CARD_COUNT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('cards_jp.json')).length)")
-            echo "card_count=$CARD_COUNT" >> $GITHUB_OUTPUT
+            CARD_COUNT=$(node -e "const c=JSON.parse(require('fs').readFileSync('cards_jp.json','utf8').replace(/^\uFEFF/,''));if(!Array.isArray(c)||c.length<20000)process.exit(1);console.log(c.length)")
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            echo "card_count=$CARD_COUNT" >> "$GITHUB_OUTPUT"
             echo "cards_jp.json changed - total: $CARD_COUNT cards"
           fi
 
       - name: Commit and push JP changes
         if: steps.git_check_jp.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          NEW_SETS: ${{ steps.update_jp.outputs.new_set_codes_jp }}
+          NEW_CARDS: ${{ steps.update_jp.outputs.new_cards_jp }}
+          CARD_COUNT: ${{ steps.git_check_jp.outputs.card_count }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name  "github-actions[bot]"
 
-          NEW_SETS="${{ steps.update_jp.outputs.new_set_codes_jp }}"
-          NEW_COUNT="${{ steps.update_jp.outputs.new_expansions_jp }}"
-
           if [ -n "$NEW_SETS" ]; then
-            MSG="Auto-update JP: $NEW_COUNT expansion baru ($NEW_SETS)"
+            MSG="Auto-update JP: +${NEW_CARDS:-0} kartu ($NEW_SETS)"
           else
             MSG="Auto-update JP: refresh cards_jp.json"
           fi
 
           git add cards_jp.json version.json
-          git commit -m "$MSG
+          git commit -m "$MSG" -m "Total: $CARD_COUNT kartu JP" -m "Triggered by: $EVENT" -m "[skip ci]"
 
-          Total: ${{ steps.git_check_jp.outputs.card_count }} kartu JP
-          Triggered by: ${{ github.event_name }}
-
-          [skip ci]"
-
-          git pull --rebase origin ${{ github.ref_name }} || {
+          git pull --rebase origin "$BRANCH" || {
             echo "Rebase failed - trying plain git pull"
-            git pull --no-rebase origin ${{ github.ref_name }}
+            git pull --no-rebase origin "$BRANCH"
           }
 
           PUSHED=false
@@ -278,7 +296,7 @@ jobs:
               break
             fi
             echo "JP push attempt $i failed, retrying..."
-            git pull --rebase origin ${{ github.ref_name }}
+            git pull --rebase origin "$BRANCH"
             sleep 2
           done
           if [ "$PUSHED" = "false" ]; then
@@ -296,17 +314,24 @@ jobs:
             echo "**cards_jp.json updated**" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "- Total JP cards: \`${{ steps.git_check_jp.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
-            echo "- New expansions: \`${{ steps.update_jp.outputs.new_expansions_jp || 0 }}\`" >> $GITHUB_STEP_SUMMARY
+            echo "- New cards: \`${{ steps.update_jp.outputs.new_cards_jp || 0 }}\`" >> $GITHUB_STEP_SUMMARY
             if [ -n "${{ steps.update_jp.outputs.new_set_codes_jp }}" ]; then
               echo "- Set codes: \`${{ steps.update_jp.outputs.new_set_codes_jp }}\`" >> $GITHUB_STEP_SUMMARY
             fi
             if [ "${{ steps.update_jp.outputs.failed_jp }}" != "0" ] && [ -n "${{ steps.update_jp.outputs.failed_jp }}" ]; then
-              echo "- WARNING failed scrape: \`${{ steps.update_jp.outputs.failed_jp }}\`" >> $GITHUB_STEP_SUMMARY
+              echo "- WARNING failed targets: \`${{ steps.update_jp.outputs.failed_jp }}\`" >> $GITHUB_STEP_SUMMARY
             fi
           else
-            echo "JP database is up to date (no changes)." >> $GITHUB_STEP_SUMMARY
+            echo "JP database is up to date (no changes committed)." >> $GITHUB_STEP_SUMMARY
           fi
 
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**update_jp.js exit code:** \`${{ steps.update_jp.outputs.exit_code }}\`" >> $GITHUB_STEP_SUMMARY
           echo "**Trigger:** \`${{ github.event_name }}\`" >> $GITHUB_STEP_SUMMARY
           echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
+
+      - name: Fail job if JP update reported errors
+        if: always() && steps.update_jp.outputs.exit_code != '0'
+        run: |
+          echo "update_jp.js exited with code ${{ steps.update_jp.outputs.exit_code }} - see the 'Run JP update orchestrator' step."
+          exit 1
