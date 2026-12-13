@@ -82,9 +82,10 @@ Saat memetakan data API ke skema di atas, scraper menerapkan aturan berikut supa
 - **Nilai kosong**: `"-"`, semua tanda hubung Unicode (`‐ ‑ ‒ – — ― − －`), dan string kosong menjadi `null` atau `[]`. Pemanjang vokal Jepang `ー` tidak ikut dihapus.
 - **Trigger**: akhiran angka dibuang (`Draw +10000` → `Draw`, `クリティカルトリガー＋10000` → `クリティカルトリガー`).
 - **`unitType`**: `Trigger Unit` / `トリガーユニット` dari API ditulis sebagai `Normal Unit` / `ノーマルユニット`.
-- **Token (EN)**: situs resmi mencatat sebagian besar token sebagai `Others`. Kartu `Others` bernomor `T##`/`T＋##`, atau yang namanya sudah `Token` di DB, disimpan sebagai `Token`. Pengecualian: `Energy` tetap `Others` (`resolveUnitType()` di `tools/common.js`).
+- **Token (EN)**: situs resmi mencatat sebagian besar token sebagai `Others`. Kartu `Others` bernomor `T##`/`T＋##`, atau yang namanya sudah `Token` di DB, disimpan sebagai `Token`. Pengecualian: `Energy` tetap `Others` (`resolveUnitType()` di `tools/common.js`). JP tidak diubah: token tetap `その他`, sesuai data situs resmi JP.
 - **`races`**: disimpan sebagai satu string, tidak dipecah (`"Chrono Dragon/Zodiac Time Beast"` tetap satu entri).
 - **Nomor kartu JP**: spasi dibuang (`D-PR/ 999` → `D-PR/999`), dan awalan tahun dibuang dari `cardNumber` (`15thSP01` → `SP01`). Selain itu `cardNumber` JP mengikuti nomor resmi: penanda rarity dan awalan tetap ada (`MSR極01`, `SER＋01`, `Re:01`). Ini berbeda dengan EN, yang membuangnya (`SER01`, `01`).
+- **Spasi di primary key lama** (`G-BT07/001EN SGR`, `DZ-TB02/TRR 01`) sengaja dibiarkan apa adanya supaya kode yang sudah dipakai consumer tidak berubah. Pencocokan kartu baru tetap mengabaikan spasi.
 - **Kartu tersembunyi** (`disp_flg` = false di situs) tidak ikut diambil.
 - **Kartu kolaborasi**: nama grup (mis. Morfonica, RAISE A SUILEN) kadang tercatat di `clan`, kadang di `races`. Kedua sumber tidak konsisten, jadi nilai ini tidak diubah otomatis.
 
