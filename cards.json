@@ -202345,13 +202345,13 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": null,
+    "unitType": "Others",
     "nations": [],
     "clan": [],
     "races": [],
-    "grade": null,
+    "grade": 0,
     "trigger": null,
-    "rarity": null,
+    "rarity": "T",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt06/dzbt06_t01.png"
   },
   {
@@ -202359,13 +202359,13 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T02",
     "name": "Dragontree",
-    "unitType": null,
+    "unitType": "Others",
     "nations": [],
     "clan": [],
     "races": [],
     "grade": null,
     "trigger": null,
-    "rarity": null,
+    "rarity": "T",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt06/dzbt06_t02.png"
   },
   {
