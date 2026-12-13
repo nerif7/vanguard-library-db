@@ -19,7 +19,7 @@
  *
  * Opsi:
  *   --dry-run            tampilkan kartu baru, jangan tulis apa pun
- *   --delay 1500         jeda ms antar request (jangan di bawah ±1000; 350 ms terbukti kena pembatasan)
+ *   --delay 1500         jeda ms antar request (minimum 1000; di bawah itu dinaikkan otomatis)
  *   --recent-days 180    jendela "terbaru" untuk mode default
  *   --max-new 5000       batas total kartu baru per run
  *   --max-existing 100   batas kartu baru per expansion yang masuk ke set YANG SUDAH ADA di DB
@@ -41,6 +41,9 @@ const MIN_VALID_CARD_COUNT = 20000;
 const SEED_KINDS = { "1": "Normal Unit", "3": "G Unit" }; // sudah terkonfirmasi dari data; sisanya dipelajari otomatis
 
 const baseNo = (no) => String(no).replace(/_\d+$/, ""); // buang akhiran salinan TD (_2, _3, ...)
+/** Kunci dedup: tanpa akhiran salinan dan tanpa spasi (sama seperti keyNo di scrape_jp.js). */
+const keyNo = (no) => baseNo(no).replace(/\s+/g, "");
+const MIN_DELAY = 1000;             // 350 ms terbukti kena pembatasan
 
 // ── File helpers ─────────────────────────────────────────────────────────────
 
@@ -178,7 +181,7 @@ async function scrapeExpansion(target, ctx) {
 
   const fresh = [];
   for (const it of items) {
-    const key = baseNo(it.card_number);
+    const key = keyNo(it.card_number);
     if (ctx.have.has(key)) continue;
     if (String(it.disp_flg) === "0") continue; // disembunyikan oleh situs
     const kind = await ctx.kinds.name(it, ctx.delay);
@@ -235,6 +238,9 @@ async function run(opts = {}) {
     dryRun: false, maxNew: 5000, maxExisting: 100, force: false, skipImageCheck: false,
     ...opts,
   };
+  const requested = Number(o.delay) || 1500;
+  o.delay = Math.max(MIN_DELAY, requested);
+  if (requested < MIN_DELAY) console.log(`ℹ️  --delay ${requested} ms terlalu cepat; dipakai ${MIN_DELAY} ms`);
 
   const { cards, format } = loadCards();
   console.log(
@@ -245,7 +251,7 @@ async function run(opts = {}) {
 
   const ctx = {
     cards, format,
-    have: new Set(cards.map((c) => baseNo(c.enCardNo))),
+    have: new Set(cards.map((c) => keyNo(c.enCardNo))),
     existingSets: new Set(cards.map((c) => c.setCode).filter(Boolean)), // snapshot sebelum run
     kinds: new KindResolver(),
     added: [],
@@ -355,4 +361,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, parseCardCode, baseNo };
+module.exports = { run, parseCardCode, baseNo, keyNo };

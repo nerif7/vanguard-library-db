@@ -60,7 +60,7 @@ const MAX_EXPANSION_TOTAL = 3000;   // anomali: satu expansion tidak mungkin seb
 const CHECKPOINT_EVERY = 100;
 const PREFLIGHT_CARD = "DZ-BT15/001"; // kartu yang diketahui punya `tribe`
 
-const { sleep, clean, canHaveTrigger } = require("./tools/common");
+const { sleep, clean, canHaveTrigger, makeApiGet } = require("./tools/common");
 const hidden = (it) => it.disp_flg === false || it.disp_flg === 0 || it.disp_flg === "0";
 
 /** Nomor tanpa spasi apa pun: "D-PR/ 999" → "D-PR/999". */
@@ -70,33 +70,7 @@ const keyNo = (no) => normNo(no).replace(/_\d+$/, "");
 
 // ── HTTP ─────────────────────────────────────────────────────────────────────
 
-/**
- * GET JSON dari API.
- * - 404            → null
- * - 429 / 5xx / body bukan JSON / jaringan error → retry dengan back-off, lalu throw
- */
-async function apiGet(pathAndQuery, retries = 4) {
-  let lastErr;
-  for (let n = 0; n <= retries; n++) {
-    try {
-      const res = await fetch(API + pathAndQuery, {
-        headers: { "User-Agent": "vanguard-library-db/3.0", Accept: "application/json" },
-      });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch {
-        throw new Error("Body bukan JSON: " + text.slice(0, 100).replace(/\s+/g, " "));
-      }
-    } catch (e) {
-      lastErr = e;
-      if (n < retries) await sleep(2000 * 2 ** n); // 2s, 4s, 8s, 16s
-    }
-  }
-  throw lastErr;
-}
+const apiGet = makeApiGet(API);
 
 // ── Pemetaan ke skema cards_jp.json ──────────────────────────────────────────
 

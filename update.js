@@ -154,8 +154,20 @@ async function main() {
   try {
     result = await run(opts);
   } catch (err) {
+    // Sama seperti update_jp.js: scraper menyimpan checkpoint per expansion, jadi progres
+    // yang sudah tertulis dan valid dipertahankan. Backup hanya dipulihkan kalau file rusak.
     console.error("\n  ❌ Scrape gagal:", err.message);
-    if (!opts.dryRun && restoreBackup()) console.log("  🔄 cards.json dikembalikan dari backup");
+    if (!opts.dryRun) {
+      const v = validateCardsJson(MIN_VALID_CARD_COUNT);
+      if (!v.valid) {
+        console.error(`  ❌ cards.json TIDAK VALID: ${v.reason}`);
+        console.log(restoreBackup() ? "  🔄 Rollback dari backup berhasil" : "  ❌ Rollback GAGAL — cards.json mungkin korup!");
+      } else {
+        console.log("  ℹ️  cards.json tetap valid; kemajuan sebelum error dipertahankan (jalankan ulang untuk melanjutkan).");
+        cleanupBackup();
+        generateVersionJson([]);
+      }
+    }
     process.exit(2);
   }
 

@@ -32,4 +32,40 @@ function canHaveTrigger(grade, kind, trigger) {
   return grade === null || grade === undefined || Number(grade) === 0;
 }
 
-module.exports = { sleep, DASH_ONLY, clean, canHaveTrigger, TRIGGER_UNIT_KINDS };
+/**
+ * Buat fungsi GET JSON untuk satu base URL API (dipakai EN dan JP).
+ * - 404                         → null (data memang tidak ada)
+ * - 4xx lain (kecuali 408/429)  → langsung throw (retry tidak akan menolong)
+ * - 408 / 429 / 5xx / body bukan JSON / jaringan error → retry dengan back-off, lalu throw
+ */
+function makeApiGet(baseUrl, { userAgent = "vanguard-library-db/3.0", backoffMs = 2000 } = {}) {
+  return async function apiGet(pathAndQuery, retries = 4) {
+    let lastErr;
+    for (let n = 0; n <= retries; n++) {
+      try {
+        const res = await fetch(baseUrl + pathAndQuery, {
+          headers: { "User-Agent": userAgent, Accept: "application/json" },
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) {
+          const err = new Error("HTTP " + res.status);
+          if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) err.noRetry = true;
+          throw err;
+        }
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch {
+          throw new Error("Body bukan JSON: " + text.slice(0, 100).replace(/\s+/g, " "));
+        }
+      } catch (e) {
+        lastErr = e;
+        if (e.noRetry) break;
+        if (n < retries) await sleep(backoffMs * 2 ** n); // 2s, 4s, 8s, 16s
+      }
+    }
+    throw lastErr;
+  };
+}
+
+module.exports = { sleep, DASH_ONLY, clean, canHaveTrigger, TRIGGER_UNIT_KINDS, makeApiGet };

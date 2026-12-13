@@ -2,35 +2,9 @@
 const SITE = "https://en.cf-vanguard.com";
 const API = SITE + "/manage/en-api/";
 const IMAGE_BASE = SITE + "/wordpress/wp-content/images/cardlist/";
-const { sleep, clean, canHaveTrigger } = require("./common");
+const { sleep, clean, canHaveTrigger, makeApiGet } = require("./common");
 
-/**
- * GET JSON dari API.
- * - 404            → null (data memang tidak ada)
- * - 429 / 5xx / body bukan JSON / jaringan error → retry dengan back-off, lalu throw
- */
-async function apiGet(pathAndQuery, retries = 4) {
-  let lastErr;
-  for (let n = 0; n <= retries; n++) {
-    try {
-      const res = await fetch(API + pathAndQuery, {
-        headers: { "User-Agent": "vanguard-library-db/3.0", Accept: "application/json" },
-      });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch {
-        throw new Error("Body bukan JSON: " + text.slice(0, 100).replace(/\s+/g, " "));
-      }
-    } catch (e) {
-      lastErr = e;
-      if (n < retries) await sleep(2000 * 2 ** n); // 2s, 4s, 8s, 16s
-    }
-  }
-  throw lastErr;
-}
+const apiGet = makeApiGet(API);
 
 async function fetchCard(cardNo) {
   const j = await apiGet("card?cardno=" + encodeURIComponent(cardNo));

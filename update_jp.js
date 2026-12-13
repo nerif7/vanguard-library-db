@@ -164,6 +164,8 @@ async function main() {
         console.log(restoreBackup() ? "  🔄 Rollback dari backup berhasil" : "  ❌ Rollback GAGAL — cards_jp.json mungkin korup!");
       } else {
         console.log("  ℹ️  cards_jp.json tetap valid; kemajuan sebelum error dipertahankan (jalankan ulang untuk melanjutkan).");
+        cleanupBackup();
+        updateVersionJson([], v.count);
       }
     }
     process.exit(2);
