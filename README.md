@@ -1,11 +1,11 @@
 # 🃏 Vanguard Library DB
 
-Database kartu Cardfight!! Vanguard hasil scraping dari situs resmi EN & JP. Self-maintaining, auto-update mingguan, dengan web viewer untuk verifikasi.
+Database kartu Cardfight!! Vanguard dari situs resmi EN & JP, diambil lewat API resmi masing-masing situs. Self-maintaining, auto-update mingguan, dengan web viewer untuk verifikasi.
 
 [![Auto-update](https://img.shields.io/badge/auto--update-weekly-success)](https://github.com/nerif7/vanguard-library-db/actions)
 [![DB Viewer](https://img.shields.io/badge/viewer-live-blue)](https://nerif7.github.io/vanguard-library-db/)
-[![EN Cards](https://img.shields.io/badge/EN%20cards-24%2C260-green)](https://github.com/nerif7/vanguard-library-db/blob/main/cards.json)
-[![JP Cards](https://img.shields.io/badge/JP%20cards-27%2C219-orange)](https://github.com/nerif7/vanguard-library-db/blob/main/cards_jp.json)
+[![EN Cards](https://img.shields.io/badge/EN%20cards-26%2C886-green)](https://github.com/nerif7/vanguard-library-db/blob/main/cards.json)
+[![JP Cards](https://img.shields.io/badge/JP%20cards-30%2C128-orange)](https://github.com/nerif7/vanguard-library-db/blob/main/cards_jp.json)
 
 ---
 
@@ -16,13 +16,14 @@ Database kartu Cardfight!! Vanguard hasil scraping dari situs resmi EN & JP. Sel
 | **DB Viewer** | https://nerif7.github.io/vanguard-library-db/ |
 | **Raw `cards.json` (EN)** | https://raw.githubusercontent.com/nerif7/vanguard-library-db/main/cards.json |
 | **Raw `cards_jp.json` (JP)** | https://raw.githubusercontent.com/nerif7/vanguard-library-db/main/cards_jp.json |
+| **Raw `version.json`** | https://raw.githubusercontent.com/nerif7/vanguard-library-db/main/version.json |
 | **Last update API** | https://api.github.com/repos/nerif7/vanguard-library-db/commits?path=cards.json&per_page=1 |
 
 ---
 
 ## 📦 Output
 
-Dua file output: **`cards.json`** (EN, ~10.5 MB, ~24.260 kartu) dan **`cards_jp.json`** (JP, ~12.4 MB, ~27.219 kartu).
+Dua file output: **`cards.json`** (EN, ~12 MB, 26.886 kartu) dan **`cards_jp.json`** (JP, ~14 MB, 30.128 kartu). Ukuran file berupa perkiraan. Jumlah kartu per 13 Des 2026.
 
 ### EN Schema (`cards.json`)
 
@@ -37,7 +38,7 @@ Dua file output: **`cards.json`** (EN, ~10.5 MB, ~24.260 kartu) dan **`cards_jp.
   "clan":       ["Nubatama"],           // Array; mostly kosong era V+
   "races":      ["Demon"],              // Array
   "grade":      4,                      // 0–10 (Grade 10 = Calamity card)
-  "trigger":    null,                   // Critical / Draw / Heal / Front / Over / Sentinel / null
+  "trigger":    null,                   // Critical / Draw / Heal / Front / Over / Stand / Sentinel / null
   "rarity":     "RRR",                  // RRR, RR, R, C, SP, SSR, FR, FFR, SCR, GR, PR, dll
   "imageUrlEn": "https://en.cf-vanguard.com/..."
 }
@@ -51,46 +52,68 @@ Dua file output: **`cards.json`** (EN, ~10.5 MB, ~24.260 kartu) dan **`cards_jp.
   "setCode":    "DZ-BT12",
   "cardNumber": "001",
   "nameJp":     "閻魔忍竜 ムジンロード",  // Nama JP
-  "unitType":   "Gユニット",             // Nilai JP (ノーマルユニット, Gユニット, dll)
+  "unitType":   "Gユニット",             // Nilai JP (lihat enum di bawah)
   "nations":    ["ドラゴンエンパイア"],   // Nama nation JP; [] = nationless
   "clan":       ["沼地の魔神官"],
   "races":      ["デーモン"],
   "grade":      4,
-  "trigger":    null,                   // Nilai JP (ヒールトリガー, クリティカルトリガー, dll)
+  "trigger":    null,                   // Nilai JP (ヒールトリガー, クリティカルトリガー, スタンドトリガー, dll)
   "rarity":     "RRR",
   "imageUrlJp": "https://cf-vanguard.com/..."
 }
 ```
 
-### Enum `unitType` (EN)
+### Enum `unitType`
 
-`Normal Unit` · `G Unit` · `Normal Order` · `Set Order` · `Blitz Order` · `Trigger Order` · `Token` · `Ride Deck Crest` · `Others`
+**EN:** `Normal Unit` · `G Unit` · `Normal Order` · `Set Order` · `Blitz Order` · `Trigger Order` · `Token` · `Ride Deck Crest` · `Others`
 
-### Coverage
+**JP:** `ノーマルユニット` · `Gユニット` · `ノーマルオーダー` · `セットオーダー` · `ブリッツオーダー` · `トリガーオーダー` · `必殺技` · `ライドデッキクレスト` · `その他`
+
+### Enum `trigger`
+
+**EN:** `Critical` · `Draw` · `Heal` · `Front` · `Over` · `Stand` · `Sentinel` · `null`
+
+**JP:** `クリティカルトリガー` · `ドロートリガー` · `ヒールトリガー` · `フロントトリガー` · `オーバートリガー` · `スタンドトリガー` · `null`
+
+### Konvensi Data
+
+Saat memetakan data API ke skema di atas, scraper menerapkan aturan berikut supaya kartu baru konsisten dengan data lama:
+
+- **Nilai kosong**: `"-"`, semua tanda hubung Unicode (`‐ ‑ ‒ – — ― − －`), dan string kosong menjadi `null` atau `[]`. Pemanjang vokal Jepang `ー` tidak ikut dihapus.
+- **Trigger**: akhiran angka dibuang (`Draw +10000` → `Draw`, `クリティカルトリガー＋10000` → `クリティカルトリガー`).
+- **`unitType`**: `Trigger Unit` / `トリガーユニット` dari API ditulis sebagai `Normal Unit` / `ノーマルユニット`.
+- **`races`**: disimpan sebagai satu string, tidak dipecah (`"Chrono Dragon/Zodiac Time Beast"` tetap satu entri).
+- **Nomor kartu JP**: spasi dibuang (`D-PR/ 999` → `D-PR/999`), dan awalan tahun dibuang dari `cardNumber` (`15thSP01` → `SP01`).
+- **Kartu tersembunyi** (`disp_flg` = false di situs) tidak ikut diambil.
+- **Kartu kolaborasi**: nama grup (mis. Morfonica, RAISE A SUILEN) kadang tercatat di `clan`, kadang di `races`. Kedua sumber tidak konsisten, jadi nilai ini tidak diubah otomatis.
+
+### Coverage (per 13 Des 2026)
 
 **EN (`cards.json`)**
 
 | Field | Coverage | Catatan |
 |---|---|---|
-| `unitType` | 100% | |
+| `unitType` | ~100% | |
 | `imageUrlEn` | 100% | |
-| `nations` | 94.8% | Sisanya legitimate nationless (Calamity, BanG Dream collab, Cray Elemental, Order, Token) |
-| `races` | 91.4% | |
-| `grade` | 98.5% | Order/Token/Ride Deck Crest tidak punya grade |
-| `clan` | 53.5% | Era V+ mostly tidak punya clan |
-| `trigger` | 10.6% | Hanya trigger units |
+| `nations` | 94.4% | Sisanya legitimate nationless (Calamity, BanG Dream collab, Cray Elemental, Order, Token) |
+| `races` | 90.1% | |
+| `grade` | 97.8% | Order/Token/Ride Deck Crest tidak punya grade |
+| `clan` | 50.0% | Era V+ mostly tidak punya clan |
+| `trigger` | ~13.4% | Hanya trigger units |
 
 **JP (`cards_jp.json`)**
 
 | Field | Coverage | Catatan |
 |---|---|---|
-| `unitType` | 100% | |
+| `unitType` | ~100% | |
 | `imageUrlJp` | 100% | |
-| `nations` | 93.3% | Legitimate nationless: Order, Token, Elemental, Collab |
-| `races` | 90.6% | |
-| `grade` | 97.2% | |
-| `trigger` | 13.6% | |
-| `clan` | 49.3% | Era V+ mostly tidak punya clan |
+| `nations` | 93.1% | Legitimate nationless: Order, Token, Elemental, Collab |
+| `races` | 89.8% | |
+| `grade` | 96.7% | |
+| `trigger` | ~14.6% | |
+| `clan` | 45.2% | Era V+ mostly tidak punya clan |
+
+Angka `trigger` dihitung dari hasil `diagnose.js` ditambah isian trigger terbaru. Jalankan `node tools/diagnose.js` (dan `--region jp`) untuk angka terkini.
 
 > **Catatan nationless:** Cards dengan `nations: []` memang tidak punya nation (bukan data hilang). Contoh: ライトエレメンタル パチリ, 伝説のファイター DAIGO. Gunakan filter ini untuk menemukan kartu seperti Elemental, Order, dan collab cards.
 
@@ -98,52 +121,60 @@ Dua file output: **`cards.json`** (EN, ~10.5 MB, ~24.260 kartu) dan **`cards_jp.
 
 ## 🤖 Auto-Update
 
-Database **otomatis di-update mingguan** via GitHub Actions — mencakup EN dan JP dalam satu workflow:
+Database **otomatis di-update mingguan** via GitHub Actions, mencakup EN dan JP dalam satu workflow:
 
 - **⏰ Cron**: Setiap Senin 06:00 WIB (Minggu 23:00 UTC)
-- **🖱️ Manual**: Trigger via tab Actions (ada input `force_expansion` dan `force_expansion_jp`)
-- **🔄 Incremental**: Hanya scrape expansion baru, bukan full re-scrape
+- **🖱️ Manual**: Trigger via tab Actions (ada input `force_expansion`, `force_expansion_jp`, dan `dry_run`)
+- **🔄 Incremental**: Hanya mengecek promo dan expansion yang dirilis dalam 180 hari terakhir. Sinkronisasi penuh lewat `--all`.
+- **➕ Hanya menambah**: Kartu yang sudah ada tidak pernah ditimpa atau dihapus. Kartu baru ditambahkan di akhir file.
 
 ### Cara Kerja
 
 ```
 Cron trigger
-    ├── EN job (update.js)
-    │     1. Fetch daftar expansion dari EN site
-    │     2. Compare dengan setCode di cards.json
-    │     3. Detect promo cards via count comparison
-    │     4. Backup cards.json (defensive)
-    │     5. Scrape expansion baru (max 5 per run)
-    │     6. Validate + diagnose
-    │     7. Commit + push
+    ├── EN job (update.js → scrape_en.js)
+    │     1. Fetch daftar expansion dari API (en-api/products)
+    │     2. Target: promo (expansion 0) + expansion rilis ≤ 180 hari (semua dengan --all)
+    │     3. Ambil daftar kartu per target (en-api/cards, 60 per halaman)
+    │     4. Bandingkan card_number dengan cards.json: hanya yang BELUM ada yang ditambahkan
+    │     5. Backup cards.json (defensive)
+    │     6. Tambahkan kartu baru (checkpoint tiap expansion)
+    │     7. Validate (min 20k kartu, tanpa duplikat) + diagnose
+    │     8. Update version.json, commit + push
     │
-    └── JP job (update_jp.js)
-          1. git pull (ensure latest cards_jp.json)
-          2. Fetch expansion list dari JP site (cf-vanguard.com)
-          3. Compare dengan setCode di cards_jp.json
-          4. Scrape expansion baru via scrape_jp.js
-          5. Validate + diagnose
-          6. Update version.json (JP fields)
-          7. Commit + push
+    └── JP job (update_jp.js → scrape_jp.js)
+          1. git pull oleh workflow (update_jp.js tidak menarik sendiri)
+          2. Fetch daftar expansion dari API JP (card-list-user/products)
+          3. Target: expansion rilis ≤ 180 hari + promo (card-pr-user/list)
+          4. Ambil daftar kartu (card-list-user/list, 100 per halaman)
+          5. Bandingkan nomor kartu (spasi dibuang) dengan cards_jp.json
+          6. Ambil detail tiap kartu baru (card-list-user/detail; sumber `races`)
+          7. Validate + diagnose, update version.json (field JP)
+          8. Commit + push
 ```
 
 ### Safeguards
 
-- ✅ **Backup** sebelum scrape — auto-restore kalau validation fail
-- ✅ **Validation** — minimum 20k cards + sample field check sebelum commit
-- ✅ **Concurrency lock** — cegah dua run jalan bersamaan
-- ✅ **Retry push** — handle race condition kalau ada concurrent commit
-- ✅ **Max expansion limit** — 5 per run, sisanya di-pick up next week (avoid timeout)
-- ✅ **Smart promo detection** — count semua promo era (D-PR + V-PR + G-PR + PR)
+- ✅ **Backup** sebelum scrape: auto-restore kalau validation gagal
+- ✅ **Validation**: minimum 20k kartu, sampel field, dan tidak ada nomor kartu ganda, sebelum commit
+- ✅ **Hanya menambah**: tidak ada penimpaan atau penghapusan data lama
+- ✅ **Format file dipertahankan**: indentasi, CRLF/LF, dan newline akhir sama persis dengan file asli
+- ✅ **Pengaman duplikasi**: berhenti kalau terlalu banyak kartu "baru" masuk ke set yang sudah ada (`--max-existing` 100 per expansion), total melebihi `--max-new` (5000), atau promo JP melebihi `--max-promo` (600). Tanda format nomor kartu API berubah.
+- ✅ **Gagal keras kalau daftar expansion kosong** (kurang dari 50), bukan melapor "up-to-date"
+- ✅ **Pemeriksaan format URL gambar** terhadap data lama sebelum menulis
+- ✅ **Kemajuan sebagian tetap di-commit**: exit code ditangkap, expansion yang berhasil tidak hilang kalau satu target gagal. Job ditandai gagal di akhir.
+- ✅ **Jeda antar request** default 1500 ms (JP otomatis dinaikkan ke minimum 1000 ms). 350 ms terbukti kena pembatasan laju.
+- ✅ **Concurrency lock**: cegah dua run jalan bersamaan
+- ✅ **Retry push**: handle race condition kalau ada concurrent commit
 
 ### Manual Trigger
 
 1. Buka [Actions tab](https://github.com/nerif7/vanguard-library-db/actions/workflows/auto-update.yml)
 2. Klik **Run workflow**
-3. Input tersedia:
-   - **`force_expansion`** — force re-scrape expansion EN tertentu (ID number)
-   - **`force_expansion_jp`** — force re-scrape expansion JP tertentu
-   - **`dry_run`** — preview saja, tidak commit
+3. Input tersedia (semua opsional, kosongkan untuk auto-detect):
+   - **`force_expansion`**: scrape expansion EN tertentu (ID dari API; `0` = kartu promo)
+   - **`force_expansion_jp`**: scrape expansion JP tertentu (ID dari API JP, mis. `296` = DZ-BT15; `0` = promo)
+   - **`dry_run`**: preview saja, tidak commit
 
 ---
 
@@ -155,7 +186,7 @@ Live web viewer untuk verifikasi database: **[nerif7.github.io/vanguard-library-
 - 🔍 Browse + filter (set, nation, unit type, trigger, search)
 - 🎴 Preview kartu dengan gambar + semua field
 - 📊 Stats per set (coverage % untuk 6 field: image, unitType, nations, rarity, clan, races)
-- ⚡ Virtualized list (handle 24k–27k+ kartu tanpa lag)
+- ⚡ Virtualized list (handle 26k–30k+ kartu tanpa lag)
 - 🕒 Last update info dari GitHub commit API
 
 Auto-deploy via GitHub Actions setiap push ke `viewer/`.
@@ -166,59 +197,66 @@ Auto-deploy via GitHub Actions setiap push ke `viewer/`.
 
 | Script | Fungsi |
 |---|---|
-| [`scrape_en.js`](scrape_en.js) | EN scraper — class-based parser dari en.cf-vanguard.com |
-| [`scrape_jp.js`](scrape_jp.js) | JP scraper — parser dari cf-vanguard.com (JP site) |
-| [`update.js`](update.js) | EN auto-update orchestrator — detect + scrape incremental |
-| [`update_jp.js`](update_jp.js) | JP auto-update orchestrator — detect + scrape incremental |
-| [`tools/diagnose.js`](tools/diagnose.js) | Quality checker — coverage report per field, per set |
+| [`scrape_en.js`](scrape_en.js) | EN scraper, memakai API resmi en.cf-vanguard.com (`/manage/en-api`) |
+| [`scrape_jp.js`](scrape_jp.js) | JP scraper, memakai API resmi cf-vanguard.com (`/manage`) |
+| [`update.js`](update.js) | EN auto-update orchestrator: scrape, validasi, diagnose, `version.json` |
+| [`update_jp.js`](update_jp.js) | JP auto-update orchestrator (cara kerja sama) |
+| [`tools/api_lib.js`](tools/api_lib.js) | Modul bersama EN: akses API (retry + back-off), pemetaan ke skema, `parseCardCode()` |
+| [`tools/diagnose.js`](tools/diagnose.js) | Quality checker: coverage report per field, per set |
 | [`tools/fix_data.js`](tools/fix_data.js) | In-place fixer untuk data yang sudah ada (no re-scrape) |
-| [`tools/reset_cards.js`](tools/reset_cards.js) | Reset field tertentu untuk re-fetch dengan `--retry-failed` |
-| [`tools/inspect_card.js`](tools/inspect_card.js) | Debug single card — lihat HTML mentah dari EN site |
-| [`tools/debug_expansion.js`](tools/debug_expansion.js) | Investigate gallery page expansion tertentu |
-| [`tools/rescrape_triggers.js`](tools/rescrape_triggers.js) | *(one-off)* Targeted re-scrape untuk fix trigger field Bug A/B/C |
+| [`tools/verify_update.js`](tools/verify_update.js) | Bandingkan isi `cards*.json` dengan versi di git: kartu hilang, berubah, ganda, urutan |
+| [`tools/verify_mapping.js`](tools/verify_mapping.js) | Cocokkan pemetaan API ke `cards.json` pada sampel acak |
+| [`tools/audit_fill.js`](tools/audit_fill.js) | Audit field kosong terhadap data API (hanya membaca; menyimpan cache di `cache/`) |
+| [`tools/fill_empty.js`](tools/fill_empty.js) | Isi field `trigger` (EN & JP) dan `races` (EN) yang kosong dari cache audit; dry-run secara default |
+| [`tools/reset_cards.js`](tools/reset_cards.js) | ⚠️ Legacy: reset field untuk re-fetch dengan `--retry-failed`. Opsi itu sudah tidak ada di scraper baru |
+| [`tools/inspect_card.js`](tools/inspect_card.js) | ⚠️ Legacy: inspeksi HTML situs lama. Halaman kartu sekarang berupa kerangka, datanya dari API (lihat "Debug satu kartu") |
+| [`tools/debug_expansion.js`](tools/debug_expansion.js) | ⚠️ Legacy: debug gallery HTML. Belum diuji ulang setelah migrasi API |
+| [`tools/rescrape_triggers.js`](tools/rescrape_triggers.js) | *(one-off, legacy)* Targeted re-scrape untuk fix trigger field Bug A/B/C |
 | [`tools/verify-viewer.js`](tools/verify-viewer.js) | *(one-off)* Local HTTP server untuk audit & compare before/after trigger data |
 
 ### Usage
 
-#### EN — Auto-update (incremental)
+#### EN: Auto-update (incremental)
 
 ```bash
-node update.js                        # detect + scrape expansion EN baru
-node update.js --dry-run              # preview, tidak scrape
-node update.js --check-only           # exit 0 = up-to-date, 1 = ada update
-node update.js --force-expansion 248  # force re-scrape expansion tertentu
-node update.js --max-expansions 10    # override default limit (5)
-node update.js --delay 800            # delay ms antar request (default 500)
+node update.js                        # promo + expansion rilis ≤ 180 hari
+node update.js --dry-run              # preview, tidak menulis apa pun
+node update.js --check-only           # exit 0 = up-to-date, 1 = ada kartu baru, 2 = error
+node update.js --all                  # semua expansion (sinkronisasi penuh)
+node update.js --force-expansion 248  # satu expansion (0 = promo)
+node update.js --delay 1500           # jeda ms antar request (default 1500; jangan di bawah ±1000)
+node update.js --recent-days 180      # jendela "terbaru" (default 180 hari)
+node update.js --max-new 5000         # batas total kartu baru per run
+node update.js --max-existing 100     # batas kartu baru per expansion yang masuk ke set lama
+node update.js --force                # abaikan batas di atas
+node update.js --skip-image-check     # lewati pemeriksaan format URL gambar
 ```
 
-#### JP — Auto-update (incremental)
+#### JP: Auto-update (incremental)
 
 ```bash
-node update_jp.js                        # detect + scrape expansion JP baru
-node update_jp.js --dry-run              # preview, tidak scrape
-node update_jp.js --check-only           # exit 0 = up-to-date, 1 = ada update
-node update_jp.js --force-expansion 295  # force re-scrape expansion tertentu
+node update_jp.js                        # expansion rilis ≤ 180 hari + promo
+node update_jp.js --dry-run              # preview, tidak menulis apa pun
+node update_jp.js --check-only           # exit 0 = up-to-date, 1 = ada kartu baru, 2 = error
+node update_jp.js --all                  # semua expansion + promo
+node update_jp.js --force-expansion 296  # satu expansion (ID dari API JP; 0 = promo)
+node update_jp.js --max-promo 600        # batas kartu promo baru per run
+# Opsi lain sama seperti EN. --no-pull diterima tapi diabaikan.
 ```
 
-#### EN — Full scrape (jarang dipakai)
+#### Scraper langsung (tanpa validasi & version.json)
 
 ```bash
-node scrape_en.js                      # scrape semua expansion (~9 jam)
-node scrape_en.js --expansion 248      # 1 expansion saja
-node scrape_en.js --resume             # lanjutkan dari progress terakhir
-node scrape_en.js --retry-failed       # re-fetch kartu dengan field kosong
+node scrape_en.js --expansion 248 --dry-run   # 1 expansion EN (0 = promo)
+node scrape_en.js --promo                     # hanya promo EN
+node scrape_en.js --all                       # semua expansion EN (±15–20 menit)
+
+node scrape_jp.js --expansion 296 --dry-run   # 1 expansion JP
+node scrape_jp.js --promo                     # hanya promo JP (alias: --pr-only)
+node scrape_jp.js --all                       # semua expansion JP + promo (±20 menit, + 1,5 detik per kartu baru)
 ```
 
-#### JP — Full scrape
-
-```bash
-node scrape_jp.js                      # scrape semua expansion + tabel PR
-node scrape_jp.js --expansion 295      # 1 expansion saja
-node scrape_jp.js --pr-only            # hanya scrape tabel card-pr
-node scrape_jp.js --resume             # lanjutkan dari progress terakhir
-node scrape_jp.js --retry-failed       # re-fetch kartu dengan field kosong
-node scrape_jp.js --delay 400          # delay ms (default 350)
-```
+Scraper hanya **menambah** ke file yang sudah ada dan tidak bisa membangun database dari nol. Tidak ada `--resume` dan tidak ada `--retry-failed`: prosesnya idempotent dan kemajuan disimpan berkala, jadi cukup jalankan perintah yang sama lagi kalau terputus.
 
 #### Maintenance (EN + JP)
 
@@ -240,20 +278,48 @@ node tools/fix_data.js --region jp              # apply fix JP
 # Fix 2: re-parse setCode + cardNumber
 # Fix 3: hapus duplikat _N suffix (TD copies bug)
 # Fix 4: strip Unicode-dash entries dari nations[] (nationless normalization)
+```
 
-# Reset & inspect
-node tools/reset_cards.js --card "DZ-BT12/001EN"  # reset 1 kartu untuk re-fetch
-node tools/reset_cards.js --set DZ-BT12           # reset 1 set
-node tools/reset_cards.js --suspect               # reset kartu suspect (field kosong)
-node tools/inspect_card.js "DZ-BT12/001EN"        # debug HTML parsing EN
-node tools/debug_expansion.js 248                 # debug gallery expansion EN
+#### Verifikasi hasil update
+
+```bash
+node tools/verify_update.js cards.json origin/main      # ref bisa HEAD, INDEX, origin/main, hash commit
+node tools/verify_update.js cards_jp.json origin/main
+node tools/verify_mapping.js 60 1500                    # sampel acak vs API: jumlah kartu, jeda ms
+git diff --stat                                         # update normal hanya menambah baris, tidak menulis ulang file
+```
+
+`verify_update.js` dibuat untuk update yang hanya menambah. Kalau ada kartu yang berubah (mis. setelah `fill_empty.js`), ia akan memperingatkan; itu wajar, periksa daftar `BERUBAH`-nya.
+
+#### Isi field kosong
+
+```bash
+node tools/audit_fill.js en                  # ambil daftar API ke cache/ + laporan (±17 menit, hanya membaca)
+node tools/audit_fill.js jp
+node tools/fill_empty.js en                  # dry-run
+node tools/fill_empty.js en --stand --write  # tulis (termasuk trigger Stand)
+node tools/fill_empty.js jp --stand
+```
+
+Aturan `fill_empty.js`: hanya mengisi field yang kosong, tidak pernah menimpa. `nations`, `clan`, dan `grade` tidak disentuh. `races` hanya untuk EN dan hanya kartu unit non-kolaborasi (daftar kartu API JP tidak memuat `tribe`). Hasil tulis diverifikasi sebelum menggantikan file asli, dan file asli disalin ke `<file>.bak` (hapus sebelum commit).
+
+#### Debug satu kartu (langsung ke API)
+
+```bash
+# EN
+curl "https://en.cf-vanguard.com/manage/en-api/card?cardno=DZ-BT12%2F001EN"
+
+# JP
+curl "https://cf-vanguard.com/manage/card-list-user/detail?cardno=DZ-BT15%2F001&defer_nav=1"
 ```
 
 ---
 
-## 📋 Card Code Format (EN)
+## 📋 Card Code Format
 
-Database handle berbagai format card code dengan robust parser ([`parseCardCode()`](scrape_en.js)):
+### EN
+
+Parser: [`parseCardCode()`](tools/api_lib.js)
 
 | Format | Contoh | setCode | cardNumber |
 |---|---|---|---|
@@ -270,24 +336,40 @@ Database handle berbagai format card code dengan robust parser ([`parseCardCode(
 | Alt rarity | `G-BT01/088EN PR` | `G-BT01` | `088` |
 | Hot-stamped | `V-EB11/001EN (Hot-stamped ver.)` | `V-EB11` | `001` |
 
+### JP
+
+Parser: `parseJpCardCode()` di [`scrape_jp.js`](scrape_jp.js)
+
+| Format | Contoh | setCode | cardNumber |
+|---|---|---|---|
+| Regular | `DZ-BT15/001` | `DZ-BT15` | `001` |
+| Alt / SP | `DZ-BT15/15thSP01` | `DZ-BT15` | `SP01` |
+| Promo lama (API memakai spasi) | `D-PR/ 999` → `D-PR/999` | `D-PR` | `999` |
+
 ---
 
 ## 📂 Repo Structure
 
 ```
 vanguard-library-db/
-├── cards.json                 # 📦 Output EN (~10.5 MB, 24k+ kartu)
-├── cards_jp.json              # 📦 Output JP (~12.4 MB, 27k+ kartu)
+├── cards.json                 # 📦 Output EN (~12 MB, 26k+ kartu)
+├── cards_jp.json              # 📦 Output JP (~14 MB, 30k+ kartu)
+├── version.json               # 🏷️ Metadata update (lastUpdate, cardCount, newSets; field JP terpisah)
 │
-├── scrape_en.js               # 🌐 EN scraper (en.cf-vanguard.com)
-├── scrape_jp.js               # 🌐 JP scraper (cf-vanguard.com)
+├── scrape_en.js               # 🌐 EN scraper (API en.cf-vanguard.com)
+├── scrape_jp.js               # 🌐 JP scraper (API cf-vanguard.com)
 ├── update.js                  # 🤖 EN auto-update orchestrator
 ├── update_jp.js               # 🤖 JP auto-update orchestrator
-├── diagnose.js                # 📊 Quality checker (EN + JP via --region jp)
-├── fix_data.js                # 🔧 In-place fixer (EN + JP via --region jp)
-├── reset_cards.js             # 🔄 Selective reset for re-fetch
-├── inspect_card.js            # 🔍 Debug single card HTML (EN)
-├── debug_expansion.js         # 🔍 Debug gallery expansion (EN)
+│
+├── tools/
+│   ├── api_lib.js             # 🔌 Akses API + pemetaan EN (dipakai scrape_en.js)
+│   ├── diagnose.js            # 📊 Quality checker (EN + JP via --region jp)
+│   ├── fix_data.js            # 🔧 In-place fixer (EN + JP via --region jp)
+│   ├── verify_update.js       # ✅ Bandingkan isi dengan versi di git
+│   ├── verify_mapping.js      # ✅ Cocokkan pemetaan API ↔ cards.json
+│   ├── audit_fill.js          # 🔍 Audit field kosong (cache di cache/)
+│   ├── fill_empty.js          # 🩹 Isi trigger/races yang kosong
+│   └── (legacy) reset_cards.js, inspect_card.js, debug_expansion.js, rescrape_triggers.js, verify-viewer.js
 │
 ├── viewer/                    # 🌐 Web DB viewer (GitHub Pages)
 │   ├── index.html
@@ -300,6 +382,7 @@ vanguard-library-db/
 │   ├── auto-update.yml        # ⏰ Weekly cron (EN + JP jobs)
 │   └── deploy-viewer.yml      # 🚀 Deploy viewer to Pages
 │
+├── cache/                     # (di-gitignore) hasil audit_fill.js
 └── README.md
 ```
 
@@ -323,7 +406,18 @@ const jpCards = await fetch(
 console.log(`EN: ${enCards.length} cards, JP: ${jpCards.length} cards`);
 ```
 
-### Cek Update Tersedia (via commit API)
+### Cek Update Tersedia
+
+Cara ringan: baca `version.json` (beberapa baris, tanpa mengunduh 12+ MB):
+
+```js
+const v = await fetch(
+  "https://raw.githubusercontent.com/nerif7/vanguard-library-db/main/version.json"
+).then(r => r.json());
+// v.cardCount, v.cardCountJp, v.newSets, v.newSetsJp, v.lastUpdate
+```
+
+Atau lewat commit API:
 
 ```js
 const res = await fetch(
@@ -347,18 +441,38 @@ const nationless = cards.filter(c => c.nations.length === 0);
 const dragEmpire = cards.filter(c => c.nations.includes("Dragon Empire"));
 ```
 
-> **Penting:** Nationless cards disimpan sebagai `nations: []` (array kosong), bukan `null` atau `["-"]`. Semua Unicode-dash variants (`‐`, `–`, `—`, `−`) sudah dinormalisasi ke array kosong sejak scraper v2.
+> **Penting:** Nationless cards disimpan sebagai `nations: []` (array kosong), bukan `null` atau `["-"]`. Semua Unicode-dash variants (`‐`, `–`, `—`, `−`) dinormalisasi ke array kosong.
 
 ### Aplikasi yang Menggunakan DB Ini
 
-- **[vg_collection_tauri](https://github.com/nerif7/vg_collection_tauri)** — Cardfight!! Vanguard collection manager (Tauri + TypeScript). Support EN + JP databases, hybrid offline-first loader, virtualized list 27k+ cards.
-- **[tcg_library](https://github.com/nerif7/tcg_library)** — Electron version (stable). Collection tracker dengan autocomplete dan multi-nation support.
+- **[vg_collection_tauri](https://github.com/nerif7/vg_collection_tauri)**: Cardfight!! Vanguard collection manager (Tauri + TypeScript). Support EN + JP databases, hybrid offline-first loader, virtualized list 27k+ cards. Filter trigger dibangun dari data, jadi nilai baru seperti `Stand` muncul otomatis.
+- **[tcg_library](https://github.com/nerif7/tcg_library)**: Electron version (stable). Collection tracker dengan autocomplete dan multi-nation support.
+
+---
+
+## ⚠️ Batasan yang Diketahui
+
+- **Jendela 180 hari**: update normal hanya mengecek expansion yang dirilis 180 hari terakhir dan promo. Kartu yang ditambahkan belakangan ke set yang lebih lama baru terdeteksi lewat `--all`.
+- **`races` JP**: daftar kartu API JP tidak memuat `tribe`, jadi `races` hanya terisi untuk kartu baru (lewat endpoint detail). Kartu lama dengan `races` kosong tidak dilengkapi otomatis.
+- **Kartu kolaborasi**: nama grup kadang berada di `clan`, kadang di `races`, dan tidak diseragamkan.
+- **Trigger bernilai `P`** di API EN (kartu grade 3 bertanda Persona Ride, mis. `D-PR/274EN`) bukan jenis trigger dan dibiarkan `null`.
+- **Pembatasan laju**: API dibuat untuk situs resmi sendiri. Jangan paralel dan jangan menurunkan jeda di bawah ±1 detik.
+
+---
+
+## 🔄 Catatan Migrasi API (Des 2026)
+
+Situs resmi EN dan JP memuat daftar kartunya lewat API (halaman HTML hanya kerangka), sehingga scraper berbasis HTML lama tidak lagi menangkap promo dan set terbaru. Seluruh scraper ditulis ulang untuk memakai API:
+
+- deteksi kartu baru berdasarkan nomor kartu, bukan lagi membandingkan `setCode` atau jumlah kartu;
+- promo diambil lewat expansion `0` (EN) dan `card-pr-user/list` (JP);
+- semua perubahan hanya menambah data dan mempertahankan format file.
 
 ---
 
 ## ⚙️ Tech Stack
 
-- **Node.js 20** (standar library only — tidak ada NPM dependency)
+- **Node.js 20+** (memakai `fetch` bawaan; tidak ada NPM dependency)
 - **GitHub Actions** untuk automation (EN + JP weekly jobs)
 - **GitHub Pages** untuk hosting viewer
 - **Vanilla JS + CSS** untuk viewer (no frameworks)
@@ -369,19 +483,18 @@ const dragEmpire = cards.filter(c => c.nations.includes("Dragon Empire"));
 
 Repo ini personal project, tapi feedback / bug report welcome via [Issues](https://github.com/nerif7/vanguard-library-db/issues).
 
-Kalau menemukan kartu dengan field kosong yang mencurigakan, run:
+Kalau menemukan kartu dengan field kosong yang mencurigakan, cek data mentah dari API dan sertakan hasilnya di issue:
 
 ```bash
-node inspect_card.js "CARD-CODE/HERE"
+curl "https://en.cf-vanguard.com/manage/en-api/card?cardno=CARD-CODE%2FHERE"
+node tools/diagnose.js --set SET-CODE
 ```
-
-Lalu paste output di issue.
 
 ---
 
 ## 📝 Lisensi & Atribusi
 
-Data kartu (nama, gambar, efek) adalah **milik Bushiroad**. Repo ini hanya menyediakan database hasil scraping untuk keperluan personal — collection tracker, deck builder reference, dll.
+Data kartu (nama, gambar, efek) adalah **milik Bushiroad**. Repo ini hanya menyediakan database untuk keperluan personal: collection tracker, deck builder reference, dll.
 
 Source data:
 - EN: [en.cf-vanguard.com](https://en.cf-vanguard.com) — official Cardfight!! Vanguard English website
