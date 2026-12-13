@@ -635,7 +635,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT01/bt01_032.png"
   },
@@ -915,7 +915,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT01/bt01_046.png"
   },
@@ -1035,7 +1035,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT01/bt01_052.png"
   },
@@ -1275,7 +1275,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT01/bt01_064.png"
   },
@@ -1835,7 +1835,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "SP",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT01/bt01_092.png"
   },
@@ -2895,7 +2895,7 @@
       "スケルトン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT02/bt02_053.png"
   },
@@ -2995,7 +2995,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT02/bt02_058.png"
   },
@@ -3095,7 +3095,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT02/bt02_063.png"
   },
@@ -3175,7 +3175,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT02/bt02_067.png"
   },
@@ -4575,7 +4575,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT03/bt03_045.png"
   },
@@ -4615,7 +4615,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT03/bt03_047.png"
   },
@@ -4855,7 +4855,7 @@
       "ディノドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT03/bt03_059.png"
   },
@@ -5215,7 +5215,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT03/bt03_077.png"
   },
@@ -6515,7 +6515,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT04/bt04_050.png"
   },
@@ -6675,7 +6675,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT04/bt04_058.png"
   },
@@ -6835,7 +6835,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT04/bt04_066.png"
   },
@@ -6955,7 +6955,7 @@
       "サラマンダー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT04/bt04_072.png"
   },
@@ -7075,7 +7075,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT04/bt04_078.png"
   },
@@ -8415,7 +8415,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT05/bt05_053.png"
   },
@@ -8555,7 +8555,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT05/bt05_060.png"
   },
@@ -8615,7 +8615,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT05/bt05_063.png"
   },
@@ -8855,7 +8855,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT05/bt05_075.png"
   },
@@ -8955,7 +8955,7 @@
       "ゴブリン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT05/bt05_080.png"
   },
@@ -10335,7 +10335,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_057.png"
   },
@@ -10375,7 +10375,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_059.png"
   },
@@ -10715,7 +10715,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_076.png"
   },
@@ -10915,7 +10915,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_086.png"
   },
@@ -11095,7 +11095,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_095.png"
   },
@@ -11235,7 +11235,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT06/bt06_102.png"
   },
@@ -12715,7 +12715,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT07/bt07_062.png"
   },
@@ -12735,7 +12735,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT07/bt07_063.png"
   },
@@ -13015,7 +13015,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT07/bt07_077.png"
   },
@@ -13275,7 +13275,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT07/bt07_090.png"
   },
@@ -14855,7 +14855,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT08/bt08_055.png"
   },
@@ -15175,7 +15175,7 @@
       "ドリアード"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT08/bt08_071.png"
   },
@@ -15435,7 +15435,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT08/bt08_084.png"
   },
@@ -15655,7 +15655,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT08/bt08_095.png"
   },
@@ -17135,7 +17135,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT09/bt09_055.png"
   },
@@ -17255,7 +17255,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT09/bt09_061.png"
   },
@@ -17955,7 +17955,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT09/bt09_096.png"
   },
@@ -18035,7 +18035,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT09/bt09_100.png"
   },
@@ -19275,7 +19275,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT10/bt10_048.png"
   },
@@ -19515,7 +19515,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT10/bt10_060.png"
   },
@@ -19835,7 +19835,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT10/bt10_076.png"
   },
@@ -19855,7 +19855,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT10/bt10_077.png"
   },
@@ -20075,7 +20075,7 @@
       "ウイングドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT10/bt10_088.png"
   },
@@ -21655,7 +21655,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT11/bt11_053.png"
   },
@@ -22035,7 +22035,7 @@
       "フレイムドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT11/bt11_072.png"
   },
@@ -22315,7 +22315,7 @@
       "ディノドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT11/bt11_086.png"
   },
@@ -22635,7 +22635,7 @@
       "アクアロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT11/bt11_102.png"
   },
@@ -23875,7 +23875,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT12/bt12_050.png"
   },
@@ -24015,7 +24015,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT12/bt12_057.png"
   },
@@ -24355,7 +24355,7 @@
       "サイバーフェアリー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT12/bt12_074.png"
   },
@@ -24615,7 +24615,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT12/bt12_087.png"
   },
@@ -24895,7 +24895,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT12/bt12_101.png"
   },
@@ -26375,7 +26375,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT13/bt13_060.png"
   },
@@ -26535,7 +26535,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT13/bt13_068.png"
   },
@@ -26715,7 +26715,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT13/bt13_077.png"
   },
@@ -28515,7 +28515,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT14/bt14_052.png"
   },
@@ -28755,7 +28755,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT14/bt14_064.png"
   },
@@ -29195,7 +29195,7 @@
       "ウイングドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT14/bt14_086.png"
   },
@@ -29315,7 +29315,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT14/bt14_092.png"
   },
@@ -29515,7 +29515,7 @@
       "バイオロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT14/bt14_102.png"
   },
@@ -31115,7 +31115,7 @@
       "サラマンダー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT15/bt15_067.png"
   },
@@ -31315,7 +31315,7 @@
       "サイバーゴーレム"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT15/bt15_077.png"
   },
@@ -31655,7 +31655,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT15/bt15_094.png"
   },
@@ -31835,7 +31835,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT15/bt15_103.png"
   },
@@ -33235,7 +33235,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT16/bt16_052.png"
   },
@@ -33395,7 +33395,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT16/bt16_060.png"
   },
@@ -33675,7 +33675,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT16/bt16_074.png"
   },
@@ -33955,7 +33955,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT16/bt16_088.png"
   },
@@ -35755,7 +35755,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT17/bt17_056.png"
   },
@@ -36055,7 +36055,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT17/bt17_071.png"
   },
@@ -36175,7 +36175,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT17/bt17_077.png"
   },
@@ -36455,7 +36455,7 @@
       "サイバロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT17/bt17_091.png"
   },
@@ -36595,7 +36595,7 @@
       "ゾンビ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/BT17/bt17_098.png"
   },
@@ -37255,7 +37255,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/CG01/cg01_013.png"
   },
@@ -186968,7 +186968,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/DG01/dg01_016.png"
   },
@@ -329691,7 +329691,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB01/eb01_020.png"
   },
@@ -329771,7 +329771,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB01/eb01_024.png"
   },
@@ -330591,7 +330591,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB02/eb02_029.png"
   },
@@ -330611,7 +330611,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB02/eb02_030.png"
   },
@@ -331171,7 +331171,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB03/eb03_021.png"
   },
@@ -331291,7 +331291,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB03/eb03_027.png"
   },
@@ -332251,7 +332251,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB04/eb04_034.png"
   },
@@ -332271,7 +332271,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB04/eb04_035.png"
   },
@@ -332951,7 +332951,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB05/eb05_032.png"
   },
@@ -333691,7 +333691,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB06/eb06_032.png"
   },
@@ -333751,7 +333751,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB06/eb06_035.png"
   },
@@ -334511,7 +334511,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB07/eb07_032.png"
   },
@@ -335331,7 +335331,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB08/eb08_034.png"
   },
@@ -335351,7 +335351,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB08/eb08_035.png"
   },
@@ -336071,7 +336071,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB09/EB09_032.png"
   },
@@ -336131,7 +336131,7 @@
       "サラマンダー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB09/EB09_035.png"
   },
@@ -337511,7 +337511,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB10/eb10_065.png"
   },
@@ -337531,7 +337531,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB10/eb10_066.png"
   },
@@ -337591,7 +337591,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB10/eb10_069.png"
   },
@@ -337611,7 +337611,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB10/eb10_070.png"
   },
@@ -338591,7 +338591,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB11/eb11_035.png"
   },
@@ -338631,7 +338631,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB11/eb11_037.png"
   },
@@ -339411,7 +339411,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB12/eb12_033.png"
   },
@@ -339491,7 +339491,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/EB12/eb12_037.png"
   },
@@ -342187,7 +342187,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_051.png"
   },
@@ -342467,7 +342467,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_065.png"
   },
@@ -342747,7 +342747,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_079.png"
   },
@@ -343067,7 +343067,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_094.png"
   },
@@ -343107,7 +343107,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_096.png"
   },
@@ -343267,7 +343267,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT01/gbt01_103.png"
   },
@@ -344783,7 +344783,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT02/gbt02_060.png"
   },
@@ -344963,7 +344963,7 @@
       "ギアビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT02/gbt02_069.png"
   },
@@ -345443,7 +345443,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT02/gbt02_092.png"
   },
@@ -347059,7 +347059,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT03/gbt03_054.png"
   },
@@ -347339,7 +347339,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT03/gbt03_068.png"
   },
@@ -347619,7 +347619,7 @@
       "アビスドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT03/gbt03_081.png"
   },
@@ -347779,7 +347779,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT03/gbt03_089.png"
   },
@@ -348079,7 +348079,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT03/gbt03_103.png"
   },
@@ -349595,7 +349595,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT04/gbt04_062.png"
   },
@@ -349995,7 +349995,7 @@
       "コスモドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT04/gbt04_082.png"
   },
@@ -350335,7 +350335,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT04/gbt04_099.png"
   },
@@ -352591,7 +352591,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT05/gbt05_090.png"
   },
@@ -352851,7 +352851,7 @@
       "ギアロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT05/gbt05_103.png"
   },
@@ -354109,7 +354109,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_050.png"
   },
@@ -354409,7 +354409,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_065.png"
   },
@@ -354649,7 +354649,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_077.png"
   },
@@ -354669,7 +354669,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_078.png"
   },
@@ -354989,7 +354989,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_094.png"
   },
@@ -355169,7 +355169,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT06/gbt06_103.png"
   },
@@ -356627,7 +356627,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT07/gbt07_055.png"
   },
@@ -356787,7 +356787,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT07/gbt07_063.png"
   },
@@ -357007,7 +357007,7 @@
       "フレイムドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT07/gbt07_074.png"
   },
@@ -357267,7 +357267,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT07/gbt07_087.png"
   },
@@ -357447,7 +357447,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT07/gbt07_096.png"
   },
@@ -359425,7 +359425,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT08/gbt08_053.png"
   },
@@ -359705,7 +359705,7 @@
       "ノーブル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT08/gbt08_067.png"
   },
@@ -362426,7 +362426,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT09/gbt09_056.png"
   },
@@ -362626,7 +362626,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT09/gbt09_066.png"
   },
@@ -362846,7 +362846,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT09/gbt09_077.png"
   },
@@ -363166,7 +363166,7 @@
       "ギアビースト/十二支刻獣"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT09/gbt09_093.png"
   },
@@ -363406,7 +363406,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT09/gbt09_105.png"
   },
@@ -365543,7 +365543,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT10/gbt10_076.png"
   },
@@ -365803,7 +365803,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT10/gbt10_089.png"
   },
@@ -366063,7 +366063,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT10/gbt10_102.png"
   },
@@ -367903,7 +367903,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT11/gbt11_064.png"
   },
@@ -368163,7 +368163,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT11/gbt11_077.png"
   },
@@ -368323,7 +368323,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT11/gbt11_085.png"
   },
@@ -368523,7 +368523,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT11/gbt11_095.png"
   },
@@ -368723,7 +368723,7 @@
       "ギアロイド/十二支刻獣"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT11/gbt11_105.png"
   },
@@ -370761,7 +370761,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT12/gbt12_063.png"
   },
@@ -371261,7 +371261,7 @@
       "サンダードラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT12/gbt12_088.png"
   },
@@ -371601,7 +371601,7 @@
       "バイオロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT12/gbt12_105.png"
   },
@@ -373213,7 +373213,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT13/gbt13_063.png"
   },
@@ -373973,7 +373973,7 @@
       "ワーカロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT13/gbt13_101.png"
   },
@@ -374153,7 +374153,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT13/gbt13_110.png"
   },
@@ -375945,7 +375945,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT14/gbt14_074.png"
   },
@@ -376105,7 +376105,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT14/gbt14_082.png"
   },
@@ -376305,7 +376305,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT14/gbt14_092.png"
   },
@@ -376445,7 +376445,7 @@
       "ギアビースト/十二支刻獣"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-BT14/gbt14_099.png"
   },
@@ -377391,7 +377391,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB01/gcb01_029.png"
   },
@@ -377751,7 +377751,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB01/gcb01_045.png"
   },
@@ -378851,7 +378851,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB02/gcb02_040.png"
   },
@@ -379571,7 +379571,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB03/gcb03_029.png"
   },
@@ -381451,7 +381451,7 @@
       "ギアロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB04/gcb04_046.png"
   },
@@ -383112,7 +383112,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB05/gcb05_064.png"
   },
@@ -385232,7 +385232,7 @@
       "サイバーゴーレム"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB06/gcb06_043.png"
   },
@@ -385312,7 +385312,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB06/gcb06_047.png"
   },
@@ -386550,7 +386550,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CB07/gcb07_053.png"
   },
@@ -388110,7 +388110,7 @@
       "エンジェル"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB01/gchb_056.png"
   },
@@ -388310,7 +388310,7 @@
       "ギアビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB01/gchb_066.png"
   },
@@ -388550,7 +388550,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB01/gchb_078.png"
   },
@@ -389490,7 +389490,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB02/gchb02_031.png"
   },
@@ -389630,7 +389630,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB02/gchb02_038.png"
   },
@@ -390430,7 +390430,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB02/gchb02_078.png"
   },
@@ -391972,7 +391972,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB03/gchb03_046.png"
   },
@@ -391992,7 +391992,7 @@
       "ゴブリン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB03/gchb03_047.png"
   },
@@ -392292,7 +392292,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CHB03/gchb03_062.png"
   },
@@ -393232,7 +393232,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CMB01/gcmb01_034.png"
   },
@@ -393412,7 +393412,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-CMB01/gcmb01_043.png"
   },
@@ -394652,7 +394652,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB01/geb01_035.png"
   },
@@ -395650,7 +395650,7 @@
       "ドリアード"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "R",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB02/geb02_043.png"
   },
@@ -395870,7 +395870,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB02/geb02_054.png"
   },
@@ -396090,7 +396090,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB02/geb02_065.png"
   },
@@ -397688,7 +397688,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB03/geb03_054.png"
   },
@@ -397988,7 +397988,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-EB03/geb03_069.png"
   },
@@ -403168,7 +403168,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "FTD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-FTD01/gftd01_017.png"
   },
@@ -404912,7 +404912,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TB01/gtb01_038.png"
   },
@@ -404966,7 +404966,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TB01/gtb01_041.png"
   },
@@ -404984,7 +404984,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TB01/gtb01_042.png"
   },
@@ -405902,7 +405902,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TB02/gtb02_046.png"
   },
@@ -407112,7 +407112,7 @@
       "ウイングドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB01/gtcb01_053.png"
   },
@@ -407312,7 +407312,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB01/gtcb01_063.png"
   },
@@ -407552,7 +407552,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB01/gtcb01_075.png"
   },
@@ -408912,7 +408912,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB02/gtcb02_056.png"
   },
@@ -409132,7 +409132,7 @@
       "インセクト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB02/gtcb02_067.png"
   },
@@ -409352,7 +409352,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TCB02/gtcb02_078.png"
   },
@@ -409933,7 +409933,7 @@
       "ギアビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD01/gtd01_017.png"
   },
@@ -410313,7 +410313,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD02/gtd02_017.png"
   },
@@ -410693,7 +410693,7 @@
       "バイオロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD03/gtd03_017.png"
   },
@@ -410733,7 +410733,7 @@
       "バイオロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD03/gtd03_019.png"
   },
@@ -411073,7 +411073,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD04/gtd04_017.png"
   },
@@ -411113,7 +411113,7 @@
       "アクアロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD04/gtd04_019.png"
   },
@@ -411474,7 +411474,7 @@
       "サイバロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD05/gtd05_017.png"
   },
@@ -411855,7 +411855,7 @@
       "ギアドラゴン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD06/gtd06_017.png"
   },
@@ -411895,7 +411895,7 @@
       "ギアビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD06/gtd06_019.png"
   },
@@ -412216,7 +412216,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD07/gtd07_016.png"
   },
@@ -412276,7 +412276,7 @@
       "エルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD07/gtd07_019.png"
   },
@@ -412597,7 +412597,7 @@
       "ゾンビ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD08/gtd08_016.png"
   },
@@ -412657,7 +412657,7 @@
       "ゴースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD08/gtd08_019.png"
   },
@@ -413017,7 +413017,7 @@
       "ギアビースト/十二支刻獣"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD09/gtd09_017.png"
   },
@@ -413378,7 +413378,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD10/gtd10_016.png"
   },
@@ -413738,7 +413738,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD11/gtd11_016.png"
   },
@@ -414098,7 +414098,7 @@
       "バイオロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD12/gtd12_016.png"
   },
@@ -414458,7 +414458,7 @@
       "ワービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD13/gtd13_016.png"
   },
@@ -414838,7 +414838,7 @@
       "マーメイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD14/gtd14_017.png"
   },
@@ -415219,7 +415219,7 @@
       "サイバロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TD15/gtd15_016.png"
   },
@@ -415547,7 +415547,7 @@
       "刀剣男士-打刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-THD0102/thd01_016.png"
   },
@@ -415961,7 +415961,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-THD0102/thd01_039.png"
   },
@@ -416375,7 +416375,7 @@
       "刀剣男士-短刀"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-TTD01/gttd01_015.png"
   },
@@ -416713,7 +416713,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/HS05/hs05_016.png"
   },
@@ -417053,7 +417053,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/HS06/hs06_016.png"
   },
@@ -417393,7 +417393,7 @@
       "サイバロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/HS07/hs07_016.png"
   },
@@ -417753,7 +417753,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/HS08/hs08_017.png"
   },
@@ -418253,7 +418253,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/KAD03/kad03_008.png"
   },
@@ -418433,7 +418433,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/KAD03/kad03_017.png"
   },
@@ -418673,7 +418673,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/KAD5/kad5_011.png"
   },
@@ -420669,7 +420669,7 @@
       "サイバーフェアリー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/MBD1/mbd1_013.png"
   },
@@ -420949,7 +420949,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/MBD1/mbd1_027.png"
   },
@@ -422049,7 +422049,7 @@
       "サラマンダー"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "C",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/MBT01/mbt01_044.png"
   },
@@ -422865,7 +422865,7 @@
       "エイリアン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/MTD01/mtd01_016.png"
   },
@@ -440589,7 +440589,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD01/td01_016.png"
   },
@@ -440869,7 +440869,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD02/td02_014.png"
   },
@@ -441169,7 +441169,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD03/td03_013.png"
   },
@@ -441209,7 +441209,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD03/td03_015.png"
   },
@@ -441849,7 +441849,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD05/td05_017.png"
   },
@@ -442209,7 +442209,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD06/td06_017.png"
   },
@@ -442569,7 +442569,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD07/td07_017.png"
   },
@@ -442909,7 +442909,7 @@
       "シルフ"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD08/td08_016.png"
   },
@@ -443249,7 +443249,7 @@
       "デーモン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD09/td09_016.png"
   },
@@ -443589,7 +443589,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD10/td10_016.png"
   },
@@ -443929,7 +443929,7 @@
       "サイバロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD11/td11_016.png"
   },
@@ -444269,7 +444269,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD12/td12_016.png"
   },
@@ -444609,7 +444609,7 @@
       "バトロイド"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD13/td13_016.png"
   },
@@ -444989,7 +444989,7 @@
       "ヒューマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD14/td14_016.png"
   },
@@ -445329,7 +445329,7 @@
       "ドラゴンマン"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD15/td15_016.png"
   },
@@ -445709,7 +445709,7 @@
       "ジャイアント"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD16/td16_016.png"
   },
@@ -446049,7 +446049,7 @@
       "サイバービースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "TD",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/TD17/td17_016.png"
   },
@@ -532573,7 +532573,7 @@
       "ハイビースト"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "スタンドトリガー",
     "rarity": "-",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/VZ/vz01_018.png"
   },
