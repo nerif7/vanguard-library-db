@@ -234982,7 +234982,7 @@
       "Elemental"
     ],
     "grade": 0,
-    "trigger": null,
+    "trigger": "Heal",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt13/dzbt13_154.png"
   },
