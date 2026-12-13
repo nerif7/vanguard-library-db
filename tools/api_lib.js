@@ -39,8 +39,14 @@ async function fetchCard(cardNo) {
   return j.card;
 }
 
-// API memakai "-" atau "" untuk kosong; DB lama memakai null / []
-const clean = (v) => (v && String(v).trim() !== "-" && String(v).trim() !== "" ? String(v).trim() : null);
+// API memakai "-", tanda hubung Unicode (‐ ‑ ‒ – — ― − －), atau string kosong untuk "kosong";
+// DB lama memakai null / []. "ー" (pemanjang vokal Jepang, U+30FC) TIDAK termasuk.
+const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
+const clean = (v) => {
+  if (v === null || v === undefined) return null;
+  const s = String(v).trim();
+  return DASH_ONLY.test(s) ? null : s;
+};
 
 // API menulis trigger seperti "Draw +10000" / "Front Trigger +10,000";
 // DB lama menyimpan hanya nama trigger-nya ("Draw", "Front", dst).

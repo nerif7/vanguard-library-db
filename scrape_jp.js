@@ -68,11 +68,13 @@ const normNo = (no) => String(no).replace(/\s+/g, "");
 /** Kunci dedup: tanpa spasi dan tanpa akhiran salinan "_2", "_3". */
 const keyNo = (no) => normNo(no).replace(/_\d+$/, "");
 
-// API memakai "-" atau "" untuk kosong; DB lama memakai null / []
+// API memakai "-", tanda hubung Unicode (‐ ‑ ‒ – — ― − －), atau string kosong untuk "kosong";
+// DB lama memakai null / []. "ー" (pemanjang vokal Jepang, U+30FC) TIDAK termasuk.
+const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
 const clean = (v) => {
   if (v === null || v === undefined) return null;
   const s = String(v).trim();
-  return s === "" || s === "-" ? null : s;
+  return DASH_ONLY.test(s) ? null : s;
 };
 
 // ── HTTP ─────────────────────────────────────────────────────────────────────
@@ -614,4 +616,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, parseJpCardCode, normNo, keyNo };
+module.exports = { run, parseJpCardCode, normNo, keyNo, clean };
