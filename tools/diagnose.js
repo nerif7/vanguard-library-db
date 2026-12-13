@@ -139,39 +139,55 @@ for (const f of fields) {
   console.log(`  ${f.padEnd(12)} ${bar} ${pct.padStart(5)}%  (${filled}/${en.length})`);
 }
 
-// ── 2. Kartu dengan field kosong (incomplete) ────────────────────────────────
-// Hanya count Normal Unit / G Unit yang nations-nya kosong sebagai "incomplete".
-// Order/Token/Others memang sering nationless secara valid.
+// ── 2. Unit tanpa nation & field yang kemungkinan hilang ─────────────────────
+// Unit tanpa nation hampir selalu sah: kartu kolaborasi (BanG Dream, Touken Ranbu, ...),
+// Elemental, Hydragrum, Messiah, atau kartu promo/event/karakter tanpa clan & races.
+// Yang benar-benar mencurigakan: unitType kosong, atau races kosong padahal kartu lain
+// dengan nama yang sama punya races (salinan SP/TD yang kehilangan data saat scrape).
 
 console.log("\n═══════════════════════════════════════════════════");
-console.log("  2. Kartu dengan field kosong (kemungkinan fetch gagal)");
+console.log("  2. Unit tanpa nation & field yang kemungkinan hilang");
 console.log("═══════════════════════════════════════════════════");
 
 const isUnitCard = (c) => c.unitType === cfg.unitTypeNormal || c.unitType === cfg.unitTypeG;
-const incomplete = en.filter((c) => {
-  // Card definitely needs investigation if unitType is null
-  if (!c.unitType) return true;
-  // For unit cards (Normal/G), missing nations = likely fetch failure
-  if (isUnitCard(c) && (c.nations ?? []).length === 0) return true;
-  return false;
-});
-console.log(`  Total: ${incomplete.length} kartu`);
-console.log(`  (Order/Token/Others dengan nations kosong tidak dihitung — mereka memang nationless valid)\n`);
+const isEmpty = (v) => !Array.isArray(v) || v.length === 0;
+const nationless = en.filter((c) => isUnitCard(c) && isEmpty(c.nations));
+const nationlessWithGroup = nationless.filter((c) => !isEmpty(c.clan) || !isEmpty(c.races));
+const nationlessBare = nationless.filter((c) => isEmpty(c.clan) && isEmpty(c.races));
 
-const byPrefix = {};
-for (const c of incomplete) {
-  const rawNum = (c[cfg.primaryKey] ?? "").split("/")[1] ?? "";
-  const prefix = rawNum.replace(/\d+[A-Z\s]*$/, "") || "NUM";
-  byPrefix[prefix] = (byPrefix[prefix] || 0) + 1;
-}
-console.log("  Breakdown by card number prefix:");
-for (const [pfx, count] of Object.entries(byPrefix).sort((a, b) => b[1] - a[1])) {
-  console.log(`    ${(pfx || "reguler").padEnd(10)} ${count} kartu`);
-}
+const topGroups = (cards, n) => {
+  const m = {};
+  for (const c of cards) {
+    const k = [...(c.clan ?? []), ...(c.races ?? [])][0] ?? "-";
+    m[k] = (m[k] ?? 0) + 1;
+  }
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k}×${v}`).join(", ");
+};
+const topSets = (cards, n) => {
+  const m = {};
+  for (const c of cards) m[c.setCode] = (m[c.setCode] ?? 0) + 1;
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${k}×${v}`).join(", ");
+};
 
-console.log("\n  Sample 10:");
-for (const c of incomplete.slice(0, 10)) {
-  console.log(`    ${(c[cfg.primaryKey] ?? "").padEnd(22)} "${c[cfg.nameField] ?? ""}"`);
+console.log(`  Unit tanpa nation: ${nationless.length} (normal, tidak perlu dicek)`);
+console.log(`    - punya clan/races (kolaborasi, Elemental, dll.): ${nationlessWithGroup.length}`);
+if (nationlessWithGroup.length) console.log(`        ${topGroups(nationlessWithGroup, 8)}`);
+console.log(`    - tanpa clan & races (promo/event/karakter): ${nationlessBare.length}`);
+if (nationlessBare.length) console.log(`        ${topSets(nationlessBare, 8)}`);
+
+const nullUnitTypeCards = en.filter((c) => !c.unitType);
+
+// races kosong, padahal kartu lain (seluruh DB, bukan hanya filter --set) bernama sama punya races
+const racesByName = new Map();
+for (const c of allCards) if (!isEmpty(c.races)) racesByName.set(c[cfg.nameField], c.races);
+const missingRaces = en.filter((c) => isUnitCard(c) && isEmpty(c.races) && racesByName.has(c[cfg.nameField]));
+
+console.log(`\n  Perlu dicek:`);
+console.log(`    - unitType kosong: ${nullUnitTypeCards.length}`);
+for (const c of nullUnitTypeCards.slice(0, 10)) console.log(`        ${(c[cfg.primaryKey] ?? "").padEnd(22)} "${c[cfg.nameField] ?? ""}"`);
+console.log(`    - races kosong, padahal kartu bernama sama punya races: ${missingRaces.length}`);
+for (const c of missingRaces.slice(0, 15)) {
+  console.log(`        ${(c[cfg.primaryKey] ?? "").padEnd(22)} "${c[cfg.nameField] ?? ""}" → ${JSON.stringify(racesByName.get(c[cfg.nameField]))}`);
 }
 
 // ── 3. unitType distribution ─────────────────────────────────────────────────
@@ -296,9 +312,8 @@ const issues = [];
 const nullUnitType = en.filter((c) => !c.unitType).length;
 if (nullUnitType > 0) issues.push(`⚠️  ${nullUnitType} kartu tanpa unitType`);
 
-// Only count unit cards (Normal Unit / G Unit) without nations as problematic
-const incompleteUnits = en.filter((c) => isUnitCard(c) && (c.nations ?? []).length === 0).length;
-if (incompleteUnits > 0) issues.push(`⚠️  ${incompleteUnits} unit cards tanpa nations (kemungkinan fetch gagal)`);
+if (missingRaces.length > 0) issues.push(`⚠️  ${missingRaces.length} unit tanpa races padahal kartu bernama sama punya races (lihat bagian 2)`);
+if (nationless.length > 0) issues.push(`ℹ️  ${nationless.length} unit tanpa nation (normal: kolaborasi, Elemental, promo/event; lihat bagian 2)`);
 
 const nullImage = en.filter((c) => !c[cfg.imageField]).length;
 if (nullImage > 0) issues.push(`⚠️  ${nullImage} kartu tanpa ${cfg.imageField}`);
