@@ -7,13 +7,13 @@ const path = require("node:path");
 
 const load = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", f), "utf-8").replace(/^﻿/, ""));
 
-// Set yang SUDAH diketahui punya trigger di kartu grade 1+ dan memang dibiarkan:
-//   D-VS*, V-SS10, DZ-PS*: Trigger Unit grade 3 yang sah (Bug C)
-//   D-PR: D-PR/741EN & 742EN, grade salah di sumber (Bug D)
-//   PR (JP): promo PR/0759… grade 3; belum diverifikasi ke API, dipantau lewat diagnose.js
+// Set yang SUDAH diketahui punya trigger di kartu grade 1+ dan memang sah (Trigger Unit grade 3,
+// Bug C di bug-audit.md), diverifikasi manual 2026-12-13:
+//   D-VS*, V-SS10, DZ-PS*: EN dan JP
+//   PR (JP): promo PR/0759… (Majesty Lord Blaster dkk.), versi trigger dari unit grade 3
 // Set baru yang muncul di sini hampir pasti regresi Bug A.
 const KNOWN_HIGH_GRADE_TRIGGER_SETS = {
-  en: new Set(["D-VS01", "D-VS02", "D-VS05", "D-VS06", "V-SS10", "DZ-PS01", "DZ-PS02", "DZ-PS03", "D-PR"]),
+  en: new Set(["D-VS01", "D-VS02", "D-VS05", "D-VS06", "V-SS10", "DZ-PS01", "DZ-PS02", "DZ-PS03"]),
   jp: new Set(["D-VS01", "D-VS02", "D-VS05", "D-VS06", "DZ-PS01", "DZ-PS02", "DZ-PS03", "PR"]),
 };
 

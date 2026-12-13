@@ -121,7 +121,7 @@ Contoh kartu yang terdeteksi:
 ---
 
 ### Bug D — Data error di sumber (Bushiroad site salah)
-**Status: ⚠️ DIBIARKAN** — Tidak bisa difix via re-scrape karena data di sumber memang salah.
+**Status: ✅ DIKOREKSI MANUAL (2026-12-13)** — Tidak bisa difix via re-scrape karena data di sumber memang salah.
 **Penyebab:** Scraper membaca data yang benar dari situs, tapi situs Bushiroad sendiri punya data yang salah. Re-scrape hanya akan menghasilkan data yang sama.
 
 | enCardNo | Nama | Field bermasalah | Data di situs | Seharusnya |
@@ -130,7 +130,10 @@ Contoh kartu yang terdeteksi:
 | D-PR/741EN | Yumenokessho PASTEL | grade | 1 | 0 |
 | D-PR/742EN | Yumenokessho HALO | grade | 1 | 0 |
 
-> Keputusan: dibiarkan sesuai data sumber. Kalau Bushiroad mengkoreksi situs mereka di masa depan, re-scrape kartu ini akan otomatis fix.
+> ~~Keputusan: dibiarkan sesuai data sumber.~~
+> **Update 2026-12-13: ✅ dikoreksi manual.** Sumber masih salah, tapi `cards.json` sekarang memakai nilai yang benar
+> (D-PR/741EN & 742EN grade 0, V-EB06/045EN trigger Draw; versi JP V-EB06/045 juga Draw). Scraper hanya menambah kartu
+> baru, jadi koreksi ini tidak akan ditimpa.
 
 ---
 
@@ -166,9 +169,24 @@ Audit 132 S-variant lainnya: hanya 1 mismatch ditemukan. Semua S-variant lain UR
 | A — DZ Normal Unit false trigger | ✅ FIXED | ~7 kartu | Tercover oleh rescrape Bug A/B |
 | B — Fallback full-page false trigger | ✅ FIXED | ~41 kartu | Fallback dihapus dari scraper |
 | C — V-era Trigger Unit missing trigger | ✅ FIXED | 48 kartu | D-VS + V-BT/EB/SS/TD/PR |
-| D — Bushiroad source error | ⚠️ DIBIARKAN | 3 kartu | V-EB06/045, D-PR/741, D-PR/742 |
+| D — Bushiroad source error | ✅ DIKOREKSI MANUAL (2026-12) | 3 kartu | V-EB06/045, D-PR/741, D-PR/742; sumber masih salah |
 | E — Sentinel schema limitation | ⏸️ DEFERRED | — | Keputusan: skip untuk sekarang |
 | F — S-variant image URL mismatch | ✅ FIXED | 1 kartu | D-PR/797EN-S |
 
 **Total kartu difix di `cards.json`:** 96 (via `rescrape_triggers.js`) + 1 (manual fix Bug F)  
 **Commit:** `8bd5ae5` → merged ke `main` 2026-05-30
+
+---
+
+## Verifikasi manual 2026-12-13
+
+Dicek satu per satu lewat API/halaman resmi (checklist di Claude Sheets):
+
+| Kelompok | Kartu | Hasil |
+|---|---|---|
+| JP promo `PR/0759…` grade 3 dengan trigger | 90 | ✅ Trigger Unit, sah (seperti Bug C) |
+| DZ-BT08 trigger dikembalikan ke `null` (regresi Bug A) | 31 | ✅ Normal Unit, `null` benar |
+| D-VS01/02/05/06, V-SS10, DZ-PS01–03 (Bug C) | 104 (EN+JP) | ✅ Trigger Unit, sah |
+| DZ-BT06/T01EN, T02EN | 2 | unitType diubah ke `Token` |
+| JP G-FC03/049 (diisi dari versi EN) | 1 | ✅ sesuai |
+| Bug D | 3 | dikoreksi manual (lihat di atas) |
