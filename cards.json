@@ -112356,7 +112356,7 @@
     "races": [
       "Yumenokessho"
     ],
-    "grade": 1,
+    "grade": 0,
     "trigger": "Heal",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_741.png"
@@ -112372,7 +112372,7 @@
     "races": [
       "Yumenokessho"
     ],
-    "grade": 1,
+    "grade": 0,
     "trigger": "Critical",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_742.png"
@@ -202345,7 +202345,7 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -202359,7 +202359,7 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T02",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -437824,7 +437824,7 @@
       "Cyber Fairy"
     ],
     "grade": 0,
-    "trigger": "Critical",
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/veb06/veb06_045.png"
   },
