@@ -28,6 +28,14 @@ Kartu yang teridentifikasi:
 
 ---
 
+**Regresi 2026-12 (✅ FIXED lagi):** commit `c2711df` (`tools/fill_empty.js`, isi trigger dari API) memberi trigger lagi ke
+31 Normal Unit grade 1–3 di DZ-BT08, karena `card_trigger` di API berisi teks gift yang sama. Perbaikan:
+- `canHaveTrigger()` di `tools/common.js`, dipakai `mapCard()` (EN), `mapJpCard()` (JP), dan `fill_empty.js`.
+- `fill_empty.js` tidak lagi mengisi trigger kartu grade 1+ (DB tidak menyimpan "Trigger Unit", jadi dilaporkan untuk dicek manual).
+- 31 kartu dikembalikan ke `trigger: null` (nilai sebelum `c2711df`).
+
+---
+
 ### Bug B — False positive: Fallback scanner scan seluruh halaman HTML
 **Status: ✅ FIXED** — `scrape_en.js` dan `cards.json` sudah dikoreksi via rescrape.
 **Penyebab:** Fallback di `scrape_en.js:370-378` scan `stripTags(html)` dari seluruh halaman, bukan hanya `div.effect`. Teks "Heal Trigger"/"Critical Trigger"/"Draw Trigger" dari section lain (product listing, tabel kartu terkait) ikut ter-pick up.  
