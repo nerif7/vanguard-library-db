@@ -107,13 +107,16 @@ function runDiagnose() {
   return r.status === 0;
 }
 
+/** Nilai GITHUB_OUTPUT harus satu baris (setCode berasal dari data API). */
+const oneLine = (s) => String(s).replace(/[\r\n]+/g, " ");
+
 function writeGithubOutput(result, failed) {
   if (!process.env.GITHUB_OUTPUT) return;
   fs.appendFileSync(
     process.env.GITHUB_OUTPUT,
     `new_expansions=${result.addedSets.length}\n` +
     `new_cards=${result.added.length}\n` +
-    `new_set_codes=${result.addedSets.join(",")}\n` +
+    `new_set_codes=${oneLine(result.addedSets.join(","))}\n` +
     `failed=${failed}\n`
   );
 }
