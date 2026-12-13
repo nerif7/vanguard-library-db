@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { mapCard, parseCardCode, normTrigger, cardImageUrl } = require("../tools/api_lib");
 const { keyNo: keyNoEn } = require("../scrape_en");
+const { resolveUnitType } = require("../tools/common");
 const { parseJpCardCode, mapJpCard, buildKnown, keyNo: keyNoJp } = require("../scrape_jp");
 
 // Peringatan guard trigger tidak perlu memenuhi output test
@@ -86,4 +87,23 @@ test("mapJpCard (JP): guard trigger sama dengan EN", () => {
   const ok = mapJpCard({ ...base, grade: "0", card_kind_name: "トリガーユニット" }, known, true);
   assert.equal(ok.trigger, "クリティカルトリガー");
   assert.equal(ok.unitType, "ノーマルユニット");
+});
+
+test("resolveUnitType: token EN dari nomor T## atau nama yang sudah Token, kecuali Energy", () => {
+  assert.equal(resolveUnitType("Others", "DZ-BT06/T01EN", "Plant"), "Token");
+  assert.equal(resolveUnitType("Others", "DZ-TBP02/T＋01EN", "Orpheus (Male)"), "Token");
+  assert.equal(resolveUnitType("Others", "DZ-BT17/T01EN", "Energy"), "Others");
+  assert.equal(resolveUnitType("Others", "D-PR/772EN", "Persona Shield", new Set(["Persona Shield"])), "Token");
+  assert.equal(resolveUnitType("Others", "D-PR/772EN", "Persona Shield"), "Others");
+  assert.equal(resolveUnitType("Others", "V-GM/0001EN", "Imaginary Gift Force"), "Others");
+  assert.equal(resolveUnitType("Normal Unit", "DZ-BT01/T01EN", "X"), "Normal Unit");
+});
+
+test("mapCard (EN): token bernomor T## disimpan sebagai Token", () => {
+  const tok = mapCard(enItem({ card_number: "ZZ-BT01/T01EN", card_name: "Plant", card_kind_name: "Others", grade: "0", card_trigger: "" }));
+  assert.equal(tok.unitType, "Token");
+  const energy = mapCard(enItem({ card_number: "ZZ-BT01/T02EN", card_name: "Energy", card_kind_name: "Others", grade: "-", card_trigger: "" }));
+  assert.equal(energy.unitType, "Others");
+  const pr = mapCard(enItem({ card_number: "D-PR/999EN", card_name: "Plant", card_kind_name: "Others", grade: "0", card_trigger: "" }), undefined, undefined, { tokenNames: new Set(["Plant"]) });
+  assert.equal(pr.unitType, "Token");
 });

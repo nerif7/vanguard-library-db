@@ -2,7 +2,7 @@
 const SITE = "https://en.cf-vanguard.com";
 const API = SITE + "/manage/en-api/";
 const IMAGE_BASE = SITE + "/wordpress/wp-content/images/cardlist/";
-const { sleep, clean, canHaveTrigger, makeApiGet } = require("./common");
+const { sleep, clean, canHaveTrigger, makeApiGet, resolveUnitType } = require("./common");
 
 const apiGet = makeApiGet(API);
 
@@ -63,11 +63,13 @@ function parseCardCode(no) {
  *                string    → imageBase + picture; null → imageUrlEn = null
  *  - kindName  : nama jenis kartu; dibutuhkan untuk item dari endpoint `cards`
  *                (item daftar hanya punya kode angka, bukan card_kind_name)
+ *  - opts.tokenNames : Set nama kartu yang sudah Token di DB (lihat resolveUnitType)
  */
-function mapCard(c, imageBase, kindName) {
+function mapCard(c, imageBase, kindName, opts = {}) {
   const { setCode, cardNumber } = parseCardCode(c.card_number);
   const rawKind = kindName || c.card_kind_name || null;
-  const unitType = rawKind === "Trigger Unit" ? "Normal Unit" : rawKind; // enum DB lama tidak punya "Trigger Unit"
+  const kind = rawKind === "Trigger Unit" ? "Normal Unit" : rawKind; // enum DB lama tidak punya "Trigger Unit"
+  const unitType = resolveUnitType(kind, c.card_number, c.card_name, opts.tokenNames);
   const grade = clean(c.grade);
   const gradeNum = grade === null ? null : Number(grade);
 

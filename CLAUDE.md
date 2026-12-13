@@ -65,7 +65,7 @@ vanguard-library-db/
 }
 ```
 
-"Trigger Unit" from the API is stored as `Normal Unit` (`ノーマルユニット`). Sentinel is not stored (Bug E).
+"Trigger Unit" from the API is stored as `Normal Unit` (`ノーマルユニット`). Sentinel is not stored (Bug E). EN tokens: the API files most of them as "Others"; `resolveUnitType()` in `tools/common.js` stores an "Others" card as `Token` when its number is `T##`/`T＋##` or its name is already a Token in the DB, except `Energy` (stays `Others`).
 
 ---
 

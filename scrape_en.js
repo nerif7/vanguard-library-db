@@ -186,7 +186,7 @@ async function scrapeExpansion(target, ctx) {
     if (String(it.disp_flg) === "0") continue; // disembunyikan oleh situs
     const kind = await ctx.kinds.name(it, ctx.delay);
     if (!kind) console.warn(`   ⚠️  jenis kartu tidak diketahui: ${it.card_number} (card_kind=${it.card_kind})`);
-    fresh.push(mapCard(it, undefined, kind));
+    fresh.push(mapCard(it, undefined, kind, { tokenNames: ctx.tokenNames }));
     ctx.have.add(key);
   }
 
@@ -253,6 +253,7 @@ async function run(opts = {}) {
     cards, format,
     have: new Set(cards.map((c) => keyNo(c.enCardNo))),
     existingSets: new Set(cards.map((c) => c.setCode).filter(Boolean)), // snapshot sebelum run
+    tokenNames: new Set(cards.filter((c) => c.unitType === "Token").map((c) => c.name)),
     kinds: new KindResolver(),
     added: [],
     delay: o.delay, maxNew: o.maxNew, maxExisting: o.maxExisting, force: o.force, dryRun: o.dryRun,

@@ -68,4 +68,22 @@ function makeApiGet(baseUrl, { userAgent = "vanguard-library-db/3.0", backoffMs 
   };
 }
 
-module.exports = { sleep, DASH_ONLY, clean, canHaveTrigger, TRIGGER_UNIT_KINDS, makeApiGet };
+// Kartu bernomor T## (T01, T＋01, ...) yang BUKAN token, walau nomornya seperti token.
+const NOT_TOKEN_NAMES = new Set(["Energy"]);
+
+/**
+ * unitType EN untuk token. Situs resmi tidak konsisten: sebagian besar token tercatat "Others".
+ * Diverifikasi manual 2026-12-13 (lihat bug-audit.md): kartu "Others" adalah Token kalau
+ *   - nomornya T## / T＋## (DZ-BT06/T01EN, DZ-TBP02/T＋01EN), atau
+ *   - namanya sudah tercatat sebagai Token di DB (salinan PR/EX dari token yang sama),
+ * kecuali namanya ada di NOT_TOKEN_NAMES (Energy).
+ */
+function resolveUnitType(unitType, cardNo, name, knownTokenNames) {
+  if (unitType !== "Others" || NOT_TOKEN_NAMES.has(name)) return unitType;
+  const num = String(cardNo).split("/")[1] || "";
+  if (/^T[＋+]?\d/.test(num)) return "Token";
+  if (knownTokenNames && knownTokenNames.has(name)) return "Token";
+  return unitType;
+}
+
+module.exports = { sleep, DASH_ONLY, clean, canHaveTrigger, TRIGGER_UNIT_KINDS, makeApiGet, resolveUnitType, NOT_TOKEN_NAMES };

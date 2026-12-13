@@ -63,3 +63,14 @@ test("version.json cocok dengan jumlah kartu", () => {
   assert.equal(v.cardCount, load("cards.json").length);
   assert.equal(v.cardCountJp, load("cards_jp.json").length);
 });
+
+test("cards.json: token konsisten (verifikasi manual 2026-12-13)", () => {
+  const { NOT_TOKEN_NAMES } = require("../tools/common");
+  const cards = load("cards.json");
+  const tokenNames = new Set(cards.filter((c) => c.unitType === "Token").map((c) => c.name));
+  const bad = cards.filter((c) => c.unitType === "Others" && !NOT_TOKEN_NAMES.has(c.name) &&
+    (/^T[＋+]?\d/.test(c.enCardNo.split("/")[1]) || tokenNames.has(c.name)));
+  assert.deepEqual(bad.map((c) => `${c.enCardNo} (${c.name})`), []);
+  const energyTokens = cards.filter((c) => c.unitType === "Token" && NOT_TOKEN_NAMES.has(c.name));
+  assert.deepEqual(energyTokens.map((c) => c.enCardNo), []);
+});
