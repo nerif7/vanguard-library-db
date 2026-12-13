@@ -306,6 +306,28 @@ if (nullImage > 0) issues.push(`⚠️  ${nullImage} kartu tanpa ${cfg.imageFiel
 const nullGrade = en.filter((c) => c.grade === null).length;
 if (nullGrade > 0) issues.push(`ℹ️  ${nullGrade} kartu tanpa grade (normal untuk Order/Token)`);
 
+const emptyCardNumber = en.filter((c) => !c.cardNumber).length;
+if (emptyCardNumber > 0) issues.push(`⚠️  ${emptyCardNumber} kartu tanpa cardNumber`);
+
+const pk = cfg.primaryKey;
+const seenKeys = new Set();
+const dupKeys = [];
+for (const c of en) {
+  if (seenKeys.has(c[pk])) dupKeys.push(c[pk]);
+  seenKeys.add(c[pk]);
+}
+if (dupKeys.length > 0) issues.push(`❌ ${dupKeys.length} ${pk} ganda: ${dupKeys.slice(0, 5).join(", ")}`);
+
+// Trigger di kartu grade 1+ (Bug A). Sebagian sah: Trigger Unit grade 3 di D-VS/V-era (Bug C)
+// dan data sumber yang memang salah (Bug D). Ditampilkan per set supaya regresi mudah terlihat.
+const triggerHighGrade = en.filter((c) => c.trigger && c.grade > 0 && !/^sentinel/i.test(c.trigger));
+if (triggerHighGrade.length > 0) {
+  const bySet = {};
+  for (const c of triggerHighGrade) bySet[c.setCode] = (bySet[c.setCode] ?? 0) + 1;
+  const list = Object.entries(bySet).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s}×${n}`).join(", ");
+  issues.push(`ℹ️  ${triggerHighGrade.length} kartu grade 1+ punya trigger — cek bila ada set baru di sini (lihat Bug A/C di bug-audit.md): ${list}`);
+}
+
 if (issues.length === 0) {
   console.log("  ✅ Tidak ada masalah yang terdeteksi");
 } else {
