@@ -143,6 +143,12 @@ Contoh kartu yang terdeteksi:
 **Opsi yang ada:** `isSentinel: boolean` (field baru) vs `trigger: string[]` (schema breaking change) vs dibiarkan.  
 **Alasan defer:** Cost implementasi tidak sebanding dengan frekuensi kebutuhan filter Sentinel. Bisa di-revisit kalau ada consumer yang butuh.
 
+**Ditinjau ulang 2026-12-13: tetap DEFERRED** (keputusan owner). Catatan kalau suatu hari mau ditambahkan:
+- **Bentuk yang disarankan:** field baru `isSentinel: true/false` di EN dan JP. Field ini additive: `trigger` tetap `"Draw"`, jadi consumer dan viewer lama tidak rusak. Mengubah `trigger` jadi array (`["Draw","Sentinel"]`) lebih rapi tapi breaking change.
+- **Langkah pertama:** cari field API yang menandai sentinel. Buka respons detail kartu sentinel yang sudah diketahui, misalnya `en-api/card?cardno=V-BT01%2F024EN` (Twin Blader), lalu bandingkan dengan Draw trigger yang bukan sentinel.
+- **Implementasi:** isi `isSentinel` di `mapCard()` (EN) dan `mapJpCard()` (JP) untuk kartu baru. Tambahkan juga tool sekali jalan, mengikuti pola `audit_fill.js` → `fill_empty.js`, untuk mengisi kartu lama. Cukup kartu trigger grade 0 (±1.500 per region, ±40 menit dengan jeda 1,5 detik).
+- **Lalu:** tambahkan `isSentinel` ke skema di README dan CLAUDE.md, invarian di `test/data.test.js` (sentinel hanya di kartu trigger), dan filter di viewer kalau perlu.
+
 Contoh:
 | enCardNo | Nama | Trigger sekarang | Seharusnya |
 |---|---|---|---|
