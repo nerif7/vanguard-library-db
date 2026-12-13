@@ -60,22 +60,13 @@ const MAX_EXPANSION_TOTAL = 3000;   // anomali: satu expansion tidak mungkin seb
 const CHECKPOINT_EVERY = 100;
 const PREFLIGHT_CARD = "DZ-BT15/001"; // kartu yang diketahui punya `tribe`
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep, clean, canHaveTrigger } = require("./tools/common");
 const hidden = (it) => it.disp_flg === false || it.disp_flg === 0 || it.disp_flg === "0";
 
 /** Nomor tanpa spasi apa pun: "D-PR/ 999" → "D-PR/999". */
 const normNo = (no) => String(no).replace(/\s+/g, "");
 /** Kunci dedup: tanpa spasi dan tanpa akhiran salinan "_2", "_3". */
 const keyNo = (no) => normNo(no).replace(/_\d+$/, "");
-
-// API memakai "-", tanda hubung Unicode (‐ ‑ ‒ – — ― − －), atau string kosong untuk "kosong";
-// DB lama memakai null / []. "ー" (pemanjang vokal Jepang, U+30FC) TIDAK termasuk.
-const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
-const clean = (v) => {
-  if (v === null || v === undefined) return null;
-  const s = String(v).trim();
-  return DASH_ONLY.test(s) ? null : s;
-};
 
 // ── HTTP ─────────────────────────────────────────────────────────────────────
 
@@ -160,14 +151,21 @@ function mapJpCard(c, known, quiet = false) {
   const cardNo = normNo(c.card_number); // spasi dibuang, sama seperti DB lama
   const { setCode, cardNumber } = parseJpCardCode(cardNo);
 
-  let unitType = clean(c.card_kind_name);
+  const rawKind = clean(c.card_kind_name);
+  let unitType = rawKind;
   if (unitType === "トリガーユニット") unitType = "ノーマルユニット"; // DB lama tidak punya nilai ini
   if (unitType && !known.kinds.has(unitType)) warnNew(known, "unitType", unitType);
 
-  const trigger = normTrigger(c.card_trigger);
+  const grade = clean(c.grade);
+  const gradeNum = grade === null ? null : Number(grade);
+
+  let trigger = normTrigger(c.card_trigger);
+  if (trigger && !canHaveTrigger(gradeNum, rawKind, trigger)) {
+    if (!quiet) console.warn(`   ⚠️  ${cardNo}: trigger "${trigger}" diabaikan (grade ${gradeNum}, bukan trigger unit)`);
+    trigger = null;
+  }
   if (trigger && !known.triggers.has(trigger)) warnNew(known, "trigger", trigger);
 
-  const grade = clean(c.grade);
   const picture = imageUrl(c.picture);
   if (!picture && !quiet) console.warn(`   ⚠️  ${cardNo}: picture kosong`);
 
@@ -180,7 +178,7 @@ function mapJpCard(c, known, quiet = false) {
     nations: [clean(c.country), clean(c.country2)].filter(Boolean),
     clan: [clean(c.clan)].filter(Boolean),
     races: [clean(c.tribe)].filter(Boolean), // satu string, tidak dipecah (sama seperti DB lama)
-    grade: grade === null ? null : Number(grade),
+    grade: gradeNum,
     trigger,
     rarity: c.rare === undefined ? null : c.rare,
     imageUrlJp: picture,

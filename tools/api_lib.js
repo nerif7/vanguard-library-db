@@ -2,7 +2,7 @@
 const SITE = "https://en.cf-vanguard.com";
 const API = SITE + "/manage/en-api/";
 const IMAGE_BASE = SITE + "/wordpress/wp-content/images/cardlist/";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep, clean, canHaveTrigger } = require("./common");
 
 /**
  * GET JSON dari API.
@@ -38,15 +38,6 @@ async function fetchCard(cardNo) {
   if (!j.card) throw new Error("Respons tanpa 'card': " + JSON.stringify(j).slice(0, 150));
   return j.card;
 }
-
-// API memakai "-", tanda hubung Unicode (‐ ‑ ‒ – — ― − －), atau string kosong untuk "kosong";
-// DB lama memakai null / []. "ー" (pemanjang vokal Jepang, U+30FC) TIDAK termasuk.
-const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
-const clean = (v) => {
-  if (v === null || v === undefined) return null;
-  const s = String(v).trim();
-  return DASH_ONLY.test(s) ? null : s;
-};
 
 // API menulis trigger seperti "Draw +10000" / "Front Trigger +10,000";
 // DB lama menyimpan hanya nama trigger-nya ("Draw", "Front", dst).
@@ -104,6 +95,13 @@ function mapCard(c, imageBase, kindName) {
   const rawKind = kindName || c.card_kind_name || null;
   const unitType = rawKind === "Trigger Unit" ? "Normal Unit" : rawKind; // enum DB lama tidak punya "Trigger Unit"
   const grade = clean(c.grade);
+  const gradeNum = grade === null ? null : Number(grade);
+
+  let trigger = normTrigger(c.card_trigger);
+  if (trigger && !canHaveTrigger(gradeNum, rawKind, trigger)) {
+    console.warn(`  ⚠️ ${c.card_number}: trigger "${trigger}" diabaikan (grade ${gradeNum}, bukan trigger unit)`);
+    trigger = null;
+  }
 
   let imageUrlEn;
   if (imageBase === undefined) imageUrlEn = cardImageUrl(c.picture);
@@ -118,8 +116,8 @@ function mapCard(c, imageBase, kindName) {
     nations: [clean(c.country), clean(c.country2)].filter(Boolean),
     clan: [clean(c.clan)].filter(Boolean),
     races: [clean(c.tribe)].filter(Boolean), // jangan dipecah: DB lama menyimpan "A/B" sebagai satu string
-    grade: grade === null ? null : Number(grade),
-    trigger: normTrigger(c.card_trigger),
+    grade: gradeNum,
+    trigger,
     rarity: c.rare,
     imageUrlEn,
   };
