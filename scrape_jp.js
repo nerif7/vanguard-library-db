@@ -1,926 +1,617 @@
 #!/usr/bin/env node
 /**
- * scrape_jp.js — Vanguard JP card database builder
+ * scrape_jp.js — JP card scraper berbasis API resmi (cf-vanguard.com/manage)
  *
- * Single source of truth: cf-vanguard.com only (JP official site).
- * Zero external NPM packages — stdlib https/fs only.
+ * Situs JP tidak lagi menyajikan daftar kartu lewat HTML. Endpoint yang dipakai:
+ *   card-list-user/products   → daftar expansion
+ *   card-list-user/list       → daftar kartu per expansion (maks 100 per halaman)
+ *   card-list-user/detail     → detail satu kartu (satu-satunya sumber `tribe` = races)
+ *   card-pr-user/list         → daftar kartu promo (hanya nomor & nama; detail lewat endpoint detail)
  *
- * Two scrape paths:
- *   1. Expansion galleries  → /cardlist/cardsearch/?expansion=N&page=P
- *   2. PR/stamped promos    → /cardlist/card-pr?page=P  (table format)
+ * Prinsip: HANYA MENAMBAH. Kartu yang sudah ada di cards_jp.json tidak pernah diubah atau dihapus.
+ * Kartu dianggap baru kalau jpCardNo-nya (setelah spasi dibuang) belum ada.
+ * Format file (indentasi, CRLF/LF) dipertahankan.
  *
- * For every discovered card: fetch detail page /cardlist/?cardno=XXXX
- * for unitType, nations[], clan[], grade, trigger, rarity, imageUrlJp.
+ * Catatan nomor: API menulis nomor promo lama dengan spasi ("D-PR/ 999"), DB lama tanpa spasi
+ * ("D-PR/999"). Semua perbandingan memakai nomor tanpa spasi, dan jpCardNo ditulis tanpa spasi.
  *
- * Output:
- *   cards_jp.json      — full JP card database (all fields)
+ * Pakai:
+ *   node scrape_jp.js                    # expansion 180 hari terakhir + promo
+ *   node scrape_jp.js --expansion 296    # satu expansion (ID dari API products; 0 = promo)
+ *   node scrape_jp.js --promo            # hanya promo
+ *   node scrape_jp.js --all              # semua expansion + promo
  *
- * Usage:
- *   node scrape_jp.js                          # scrape all expansions + PR table
- *   node scrape_jp.js --expansion 295          # single expansion (for testing)
- *   node scrape_jp.js --pr-only                # only scrape card-pr table
- *   node scrape_jp.js --resume                 # continue interrupted scrape
- *   node scrape_jp.js --retry-failed           # re-fetch cards with empty fields
- *   node scrape_jp.js --delay 400              # ms between requests (default 350)
+ * Opsi:
+ *   --dry-run            tampilkan kartu baru (dari data daftar), jangan tulis apa pun
+ *   --delay 1500         jeda ms antar request (minimum 1000; di bawah itu dinaikkan otomatis)
+ *   --recent-days 180    jendela "terbaru" untuk mode default
+ *   --max-new 5000       batas total kartu baru per run
+ *   --max-existing 100   batas kartu baru per expansion yang masuk ke set YANG SUDAH ADA di DB
+ *   --max-promo 600      batas kartu promo baru per run
+ *   --force              abaikan ketiga batas di atas
+ *   --skip-image-check   lewati pemeriksaan format URL gambar
+ *
+ * Catatan: opsi lama --resume dan --retry-failed sudah tidak ada (proses ini idempotent;
+ * kemajuan disimpan tiap 100 kartu, jadi cukup jalankan ulang).
+ *
+ * Exit code: 0 = selesai, 2 = ada error / target gagal.
  */
 
-const fs    = require("fs");
-const path  = require("path");
-const https = require("https");
-const http  = require("http");
+const fs = require("fs");
+const path = require("path");
 
-// ── Config ────────────────────────────────────────────────────────────────────
+const SITE = "https://cf-vanguard.com";
+const API = SITE + "/manage/";
+const IMAGE_BASE = SITE + "/wordpress/wp-content/images/cardlist/";
+const EP = {
+  products: "card-list-user/products",
+  list: "card-list-user/list",
+  detail: "card-list-user/detail",
+  pr: "card-pr-user/list",
+};
 
-const BASE_URL   = "https://cf-vanguard.com";
-const OUT_FULL   = path.join(__dirname, "cards_jp.json");
-const RESUME_FILE = path.join(__dirname, ".scrape_jp_progress.json");
+const CARDS_PATH = path.join(__dirname, "cards_jp.json");
+const BACKUP_PATH = CARDS_PATH + ".backup";
+const MIN_VALID_CARD_COUNT = 20000;
+const LIST_PER_PAGE = 100;
+const PR_PER_PAGE = 50;
+const MIN_DELAY = 1000;
+const MAX_EXPANSION_TOTAL = 3000;   // anomali: satu expansion tidak mungkin sebesar ini
+const CHECKPOINT_EVERY = 100;
+const PREFLIGHT_CARD = "DZ-BT15/001"; // kartu yang diketahui punya `tribe`
 
-const args             = process.argv.slice(2);
-const ARG_EXP          = getArg("--expansion");
-const ARG_PR_ONLY      = args.includes("--pr-only");
-const ARG_RESUME       = args.includes("--resume");
-const ARG_RETRY_FAILED = args.includes("--retry-failed");
-const DELAY_MS         = Number(getArg("--delay") ?? 350);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const hidden = (it) => it.disp_flg === false || it.disp_flg === 0 || it.disp_flg === "0";
 
-function getArg(flag) {
-  const i = args.indexOf(flag);
-  return i !== -1 ? args[i + 1] : null;
-}
+/** Nomor tanpa spasi apa pun: "D-PR/ 999" → "D-PR/999". */
+const normNo = (no) => String(no).replace(/\s+/g, "");
+/** Kunci dedup: tanpa spasi dan tanpa akhiran salinan "_2", "_3". */
+const keyNo = (no) => normNo(no).replace(/_\d+$/, "");
 
-// ── JP trigger keywords (matched against div.gift text) ───────────────────────
+// API memakai "-" atau "" untuk kosong; DB lama memakai null / []
+const clean = (v) => {
+  if (v === null || v === undefined) return null;
+  const s = String(v).trim();
+  return s === "" || s === "-" ? null : s;
+};
 
-// Stored as-is in Japanese — not normalized to English.
-const JP_TRIGGER_KEYWORDS = [
-  "ヒールトリガー",
-  "クリティカルトリガー",
-  "ドロートリガー",
-  "フロントトリガー",
-  "オーバートリガー",
-  "センチネル",
-];
+// ── HTTP ─────────────────────────────────────────────────────────────────────
 
-// ── HTTP fetch (no external deps) ────────────────────────────────────────────
-
-function fetchUrl(url, retries = 3) {
-  return new Promise((resolve, reject) => {
-    const lib = url.startsWith("https") ? https : http;
-    const attempt = (n) => {
-      const req = lib.get(url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) vanguard-library-db/2.0",
-          "Accept":     "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        },
-      }, (res) => {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          const redirectUrl = res.headers.location.startsWith("http")
-            ? res.headers.location
-            : BASE_URL + res.headers.location;
-          res.resume();
-          return fetchUrl(redirectUrl, retries).then(resolve).catch(reject);
-        }
-
-        if (res.statusCode !== 200) {
-          res.resume();
-          if (n > 0) {
-            setTimeout(() => attempt(n - 1), 1000);
-          } else {
-            reject(new Error(`HTTP ${res.statusCode} for ${url}`));
-          }
-          return;
-        }
-
-        const chunks = [];
-        res.on("data", (c) => chunks.push(c));
-        res.on("end",  () => resolve(Buffer.concat(chunks).toString("utf-8")));
-        res.on("error", reject);
+/**
+ * GET JSON dari API.
+ * - 404            → null
+ * - 429 / 5xx / body bukan JSON / jaringan error → retry dengan back-off, lalu throw
+ */
+async function apiGet(pathAndQuery, retries = 4) {
+  let lastErr;
+  for (let n = 0; n <= retries; n++) {
+    try {
+      const res = await fetch(API + pathAndQuery, {
+        headers: { "User-Agent": "vanguard-library-db/3.0", Accept: "application/json" },
       });
-      req.on("error", (err) => {
-        if (n > 0) setTimeout(() => attempt(n - 1), 1000);
-        else reject(err);
-      });
-      req.setTimeout(15000, () => { req.destroy(); });
-    };
-    attempt(retries);
-  });
-}
-
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-// ── Simple HTML parser helpers (no deps) ─────────────────────────────────────
-
-function between(html, open, close, fromIndex = 0) {
-  const start = html.indexOf(open, fromIndex);
-  if (start === -1) return null;
-  const end = html.indexOf(close, start + open.length);
-  if (end === -1) return null;
-  return html.slice(start + open.length, end);
-}
-
-function allBetween(html, open, close) {
-  const results = [];
-  let pos = 0;
-  while (true) {
-    const result = between(html, open, close, pos);
-    if (result === null) break;
-    results.push(result);
-    pos = html.indexOf(open, pos) + open.length;
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error("Body bukan JSON: " + text.slice(0, 100).replace(/\s+/g, " "));
+      }
+    } catch (e) {
+      lastErr = e;
+      if (n < retries) await sleep(2000 * 2 ** n); // 2s, 4s, 8s, 16s
+    }
   }
-  return results;
+  throw lastErr;
 }
 
-function attr(tag, name) {
-  const patterns = [
-    new RegExp(`${name}="([^"]*)"`, "i"),
-    new RegExp(`${name}='([^']*)'`, "i"),
-  ];
-  for (const p of patterns) {
-    const m = tag.match(p);
-    if (m) return decodeHtmlEntities(m[1]);
+// ── Pemetaan ke skema cards_jp.json ──────────────────────────────────────────
+
+/** DZ-BT15/001 → DZ-BT15 + 001 ; DZ-BT15/15thSP01 → DZ-BT15 + SP01 */
+function parseJpCardCode(no) {
+  const s = normNo(no);
+  const i = s.indexOf("/");
+  if (i < 0) return { setCode: s, cardNumber: "" };
+  return {
+    setCode: s.slice(0, i),
+    cardNumber: s.slice(i + 1).replace(/^\d+(?:st|nd|rd|th)(?=[A-Za-z])/i, ""),
+  };
+}
+
+// API: "クリティカルトリガー＋10000" → DB: "クリティカルトリガー"
+function normTrigger(v) {
+  const s = clean(v);
+  if (!s) return null;
+  return s.replace(/[＋+].*$/, "").trim() || null;
+}
+
+function imageUrl(picture) {
+  const s = clean(picture);
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith("//")) return "https:" + s;
+  if (s.startsWith("/")) return SITE + s;
+  return IMAGE_BASE + s;
+}
+
+function buildKnown(cards) {
+  return {
+    kinds: new Set(cards.map((c) => c.unitType).filter(Boolean)),
+    triggers: new Set(cards.map((c) => c.trigger).filter(Boolean)),
+    warned: new Set(),
+  };
+}
+
+function warnNew(known, field, value) {
+  const k = field + ":" + value;
+  if (known.warned.has(k)) return;
+  known.warned.add(k);
+  console.warn(`   ⚠️  nilai dari API yang belum ada di DB — ${field}: "${value}" (dipakai apa adanya)`);
+}
+
+/**
+ * c = objek card dari endpoint detail (punya tribe & picture) atau dari list.
+ * quiet = true: jangan memperingatkan picture kosong (dipakai di dry-run promo, karena
+ * daftar promo memang tidak memuat gambar; saat penulisan data diambil dari endpoint detail).
+ */
+function mapJpCard(c, known, quiet = false) {
+  const cardNo = normNo(c.card_number); // spasi dibuang, sama seperti DB lama
+  const { setCode, cardNumber } = parseJpCardCode(cardNo);
+
+  let unitType = clean(c.card_kind_name);
+  if (unitType === "トリガーユニット") unitType = "ノーマルユニット"; // DB lama tidak punya nilai ini
+  if (unitType && !known.kinds.has(unitType)) warnNew(known, "unitType", unitType);
+
+  const trigger = normTrigger(c.card_trigger);
+  if (trigger && !known.triggers.has(trigger)) warnNew(known, "trigger", trigger);
+
+  const grade = clean(c.grade);
+  const picture = imageUrl(c.picture);
+  if (!picture && !quiet) console.warn(`   ⚠️  ${cardNo}: picture kosong`);
+
+  return {
+    jpCardNo: cardNo,
+    setCode,
+    cardNumber,
+    nameJp: c.card_name,
+    unitType,
+    nations: [clean(c.country), clean(c.country2)].filter(Boolean),
+    clan: [clean(c.clan)].filter(Boolean),
+    races: [clean(c.tribe)].filter(Boolean), // satu string, tidak dipecah (sama seperti DB lama)
+    grade: grade === null ? null : Number(grade),
+    trigger,
+    rarity: c.rare === undefined ? null : c.rare,
+    imageUrlJp: picture,
+  };
+}
+
+// ── File helpers (format file dipertahankan persis) ──────────────────────────
+
+function loadCards() {
+  const raw = fs.readFileSync(CARDS_PATH, "utf-8");
+  const bom = raw.charCodeAt(0) === 0xfeff;
+  const text = bom ? raw.slice(1) : raw;
+  const cards = JSON.parse(text);
+  if (!Array.isArray(cards)) throw new Error("cards_jp.json bukan array");
+  const format = {
+    pretty: /^\[\s*\r?\n/.test(text),
+    eol: text.includes("\r\n") ? "\r\n" : "\n",
+    trailingNewline: /\n\s*$/.test(text),
+    bom,
+    lines: text.split("\n").length,
+  };
+  return { cards, format };
+}
+
+function saveCards(cards, format) {
+  if (cards.length < MIN_VALID_CARD_COUNT) {
+    throw new Error(`Menolak menulis: hanya ${cards.length} kartu (minimum ${MIN_VALID_CARD_COUNT})`);
+  }
+  let out = JSON.stringify(cards, null, format.pretty ? 2 : 0);
+  if (format.eol === "\r\n") out = out.replace(/\n/g, "\r\n");
+  if (format.trailingNewline) out += format.eol;
+  if (format.bom) out = "\ufeff" + out;
+
+  const lines = out.split("\n").length;
+  if (format.lines > 1000 && lines < format.lines * 0.9) {
+    throw new Error(
+      `Menolak menulis: format keluaran berbeda dari file asli (${lines} baris, aslinya ${format.lines}). Tidak ada yang ditulis.`
+    );
+  }
+
+  const tmp = CARDS_PATH + ".tmp";
+  fs.writeFileSync(tmp, out);
+  const check = JSON.parse(fs.readFileSync(tmp, "utf-8").replace(/^\uFEFF/, ""));
+  if (!Array.isArray(check) || check.length !== cards.length) {
+    fs.unlinkSync(tmp);
+    throw new Error("Verifikasi hasil tulis gagal");
+  }
+  fs.renameSync(tmp, CARDS_PATH);
+}
+
+// ── API helpers ──────────────────────────────────────────────────────────────
+
+async function fetchProducts() {
+  const data = await apiGet(EP.products);
+  const items = (data && data.items) || [];
+  if (data && Number(data.total) > items.length) {
+    console.warn(`  ⚠️  products: total ${data.total} tapi hanya ${items.length} item diterima`);
+  }
+  return items
+    .map((i) => ({
+      id: Number(i.id),
+      name: i.name || "",
+      releaseDate: i.release_date || "",
+      category: String(i.category === undefined ? "" : i.category),
+    }))
+    .filter((p) => Number.isFinite(p.id));
+}
+
+/** Semua kartu satu expansion (paginasi 100 per halaman). */
+async function fetchExpansionItems(expId, delay) {
+  const all = new Map();
+  let total = null;
+  for (let page = 1; page <= 100; page++) {
+    const q = new URLSearchParams({ expansion: String(expId), page: String(page), per_page: String(LIST_PER_PAGE) });
+    const data = await apiGet(EP.list + "?" + q);
+    await sleep(delay);
+    if (!data || !Array.isArray(data.items)) {
+      throw new Error(`Respons 'list' tidak valid (expansion ${expId}, halaman ${page})`);
+    }
+    if (total === null) {
+      total = Number(data.total) || 0;
+      if (total > MAX_EXPANSION_TOTAL) {
+        throw Object.assign(
+          new Error(`expansion ${expId} melaporkan ${total} kartu (batas wajar ${MAX_EXPANSION_TOTAL}); filter expansion kemungkinan tidak bekerja`),
+          { blocked: true }
+        );
+      }
+    }
+    if (!data.items.length) break;
+    for (const it of data.items) all.set(it.card_number, it);
+    if (all.size >= total) break;
+  }
+  return { items: [...all.values()], total: total || 0 };
+}
+
+/** Semua kartu promo (50 per halaman). Item hanya berisi nomor & nama. */
+async function fetchPromoItems(delay) {
+  const all = new Map();
+  let total = null, pages = null;
+  for (let page = 1; page <= 200; page++) {
+    const data = await apiGet(`${EP.pr}?page=${page}&per_page=${PR_PER_PAGE}`);
+    await sleep(delay);
+    if (!data || !Array.isArray(data.items)) throw new Error(`Respons promo tidak valid (halaman ${page})`);
+    if (total === null) { total = Number(data.total) || 0; pages = Number(data.pages) || null; }
+    if (!data.items.length) break;
+    for (const it of data.items) all.set(it.card_number, it);
+    if (all.size >= total || (pages && page >= pages)) break;
+  }
+  return { items: [...all.values()], total: total || 0 };
+}
+
+/** Detail satu kartu. Mencoba nomor persis seperti dari API, lalu versi tanpa spasi. */
+async function fetchDetail(cardNo, delay) {
+  const tries = [...new Set([cardNo, normNo(cardNo)])];
+  for (let i = 0; i < tries.length; i++) {
+    const j = await apiGet(`${EP.detail}?cardno=${encodeURIComponent(tries[i])}&defer_nav=1`);
+    if (j && !j.error && j.card) return j.card;
+    if (i < tries.length - 1) await sleep(delay);
   }
   return null;
 }
 
-function decodeHtmlEntities(str) {
-  return str
-    .replace(/&amp;/g,  "&")
-    .replace(/&lt;/g,   "<")
-    .replace(/&gt;/g,   ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
-}
-
-function stripTags(html) {
-  return html.replace(/<[^>]*>/g, "").trim();
-}
-
-// ── Gallery parser ────────────────────────────────────────────────────────────
-
 /**
- * Parse JP gallery page HTML.
- * Returns array of { jpCardNo, nameJp, imageUrlJp }
- *
- * JP gallery structure (plain li, no ex-item class):
- *   <li>
- *     <a href="/cardlist/?cardno=DZ-SS16/001&expansion=295&view=image">
- *       <img src="/wordpress/wp-content/images/cardlist/DZ-SS16/dzss16_001.png"
- *            class="object-fit-img"
- *            alt="ドラグリッター ラティーファ"
- *            title="ドラグリッター ラティーファ">
- *     </a>
- *   </li>
+ * Pastikan aturan URL gambar sama dengan imageUrlJp di DB lama: ambil satu kartu DZ dan
+ * satu kartu D-PR dari DB, minta detailnya, bandingkan. Hanya beberapa request.
  */
-function parseGalleryHtml(html) {
-  const cards = [];
-  const seenCardNos = new Set();
-
-  // Match all <li> items that contain a cardno href
-  const liMatches = html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi);
-
-  for (const m of liMatches) {
-    const item = m[1];
-    if (!item.includes("cardno=")) continue;
-
-    const aTag   = between(item, "<a", ">");
-    const href   = aTag ? attr(aTag, "href") : null;
-    const imgTag = between(item, "<img", ">");
-    const src    = imgTag ? (attr(imgTag, "src") ?? "") : "";
-    const title  = imgTag ? (attr(imgTag, "title") ?? attr(imgTag, "alt") ?? "") : "";
-
-    if (!href || !src) continue;
-
-    const cardnoMatch = href.match(/[?&]cardno=([^&]+)/);
-    if (!cardnoMatch) continue;
-    const jpCardNo = decodeURIComponent(cardnoMatch[1]);
-
-    if (seenCardNos.has(jpCardNo)) continue;
-    seenCardNos.add(jpCardNo);
-
-    const imageUrlJp = src.startsWith("http") ? src : BASE_URL + src;
-
-    cards.push({ jpCardNo, nameJp: title, imageUrlJp });
-  }
-
-  return cards;
-}
-
-// ── PR table parser ───────────────────────────────────────────────────────────
-
-/**
- * Parse /cardlist/card-pr table page.
- * Returns array of { jpCardNo, nameJp }  (no imageUrlJp — derive later)
- *
- * Table row format:
- *   <tr class="card_pr*">
- *     <td>D-PR/1681</td>                      ← may have <br> inside: "D<br/>-PR/1681"
- *     <td><a href="/cardlist/?cardno=...">カード名</a></td>
- *     ...
- *   </tr>
- */
-function parsePrTableHtml(html) {
-  const cards = [];
-
-  const trMatches = html.matchAll(/<tr[^>]*class="card_pr[^"]*"[^>]*>([\s\S]*?)<\/tr>/gi);
-
-  for (const m of trMatches) {
-    const row = m[1];
-
-    // Extract cells
-    const tds = allBetween(row, "<td", "</td>").map((td) => {
-      const inner = td.replace(/^[^>]*>/, ""); // strip opening tag attrs
-      return stripTags(inner).replace(/\s+/g, " ").trim();
-    });
-
-    if (tds.length < 2) continue;
-
-    // First <td> is the card number — strip any injected whitespace
-    const jpCardNo = tds[0].replace(/\s+/g, "");
-    if (!jpCardNo || !jpCardNo.includes("/")) continue;
-
-    // Second <td> has the card name in an anchor (strip any <span class="new"> etc.)
-    const aContent = between(row, "<a", "</a>");
-    if (!aContent) continue;
-    const nameJp = stripTags(aContent.replace(/^[^>]*>/, "")).trim();
-    if (!nameJp) continue;
-
-    cards.push({ jpCardNo, nameJp, imageUrlJp: null });
-  }
-
-  return cards;
-}
-
-// ── Detail page parser ────────────────────────────────────────────────────────
-
-/**
- * Parse JP detail page HTML.
- *
- * JP site uses the same CSS classes as EN:
- *   div.type        → unitType  (ノーマルユニット, Gユニット, トリガーユニット, ...)
- *   div.nation      → nation    (ドラゴンエンパイア, ...)  or "-"
- *   div.group       → clan      (Gユニットのクラン名, old era)
- *   div.race        → race
- *   div.grade       → "グレード N"
- *   div.rarity      → rarity code
- *   div.gift        → trigger info ("ヒールトリガー＋10000") or "-"
- *   span.face       → card name (JP name)
- *   div.image img   → imageUrlJp
- *
- * unitType normalization (parallel to EN):
- *   "トリガーユニット" → "ノーマルユニット"
- *
- * Returns { nameJp, unitType, nations[], clan[], races[], grade, trigger, rarity, imageUrlJp }
- */
-function parseDetailHtml(html, jpCardNo) {
-  const result = {
-    nameJp:    null,
-    unitType:  null,
-    nations:   [],
-    clan:      [],
-    races:     [],
-    grade:     null,
-    trigger:   null,
-    rarity:    null,
-    imageUrlJp: null,
+async function imageSelfCheck(cards, delay) {
+  const decode = (s) => { try { return decodeURI(s); } catch { return s; } };
+  const pickLast = (re) => {
+    for (let i = cards.length - 1; i >= 0; i--) {
+      const c = cards[i];
+      if (c.imageUrlJp && re.test(normNo(c.jpCardNo))) return c;
+    }
+    return null;
   };
-
-  // ── Name from span.face ────────────────────────────────────────────────────
-  const faceMatch = html.match(/<span class="face">([^<]+)<\/span>/);
-  if (faceMatch) {
-    result.nameJp = decodeHtmlEntities(faceMatch[1].trim());
-  }
-
-  // Fallback: name from <title> (before first ｜)
-  if (!result.nameJp) {
-    const titleTag = between(html, "<title>", "</title>");
-    if (titleTag) {
-      const namePart = decodeHtmlEntities(titleTag.split("｜")[0].trim());
-      if (namePart.length > 0) result.nameJp = namePart;
+  const samples = [pickLast(/^DZ-[A-Z0-9]+\/\d+$/), pickLast(/^D-PR\/\d+$/)].filter(Boolean);
+  const bad = [];
+  let checked = 0;
+  for (const c of samples) {
+    const d = await fetchDetail(c.jpCardNo, delay);
+    await sleep(delay);
+    if (!d || !d.picture) continue;
+    checked++;
+    const expected = imageUrl(d.picture);
+    if (!(expected === c.imageUrlJp || decode(expected) === decode(c.imageUrlJp))) {
+      bad.push({ card: c.jpCardNo, local: c.imageUrlJp, expected });
     }
   }
+  return { checked, bad };
+}
 
-  // ── Image URL from div.image div.main img ─────────────────────────────────
-  const imageSection = between(html, '<div class="image">', '</div>');
-  if (imageSection) {
-    const imgTag = between(imageSection, "<img", ">");
-    if (imgTag) {
-      const src = attr(imgTag, "src");
-      if (src) result.imageUrlJp = src.startsWith("http") ? src : BASE_URL + src;
+// ── Inti ─────────────────────────────────────────────────────────────────────
+
+async function scrapeTarget(t, ctx) {
+  const promo = t.kind === "promo";
+  const label = promo ? "promo (card-pr)" : `expansion=${t.id} ${String(t.name).slice(0, 46)}`;
+  const { items, total } = promo
+    ? await fetchPromoItems(ctx.delay)
+    : await fetchExpansionItems(t.id, ctx.delay);
+
+  if (!items.length) {
+    console.log(`  • ${label} → API tidak mengembalikan kartu`);
+    return { empty: true, added: 0 };
+  }
+
+  const fresh = [];
+  const seen = new Set();
+  for (const it of items) {
+    if (hidden(it)) continue;
+    const key = keyNo(it.card_number);
+    if (ctx.have.has(key) || seen.has(key)) continue;
+    seen.add(key);
+    fresh.push(it);
+  }
+  // API promo menyajikan dari terbaru ke terlama; DB menyimpan dari lama ke baru
+  if (promo) fresh.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
+
+  const bySet = {};
+  for (const it of fresh) {
+    const s = parseJpCardCode(it.card_number).setCode;
+    bySet[s] = (bySet[s] || 0) + 1;
+  }
+  const newSets = Object.keys(bySet).filter((s) => !ctx.existingSets.has(s));
+  const grown = Object.entries(bySet).filter(([s]) => ctx.existingSets.has(s));
+  const note = [];
+  if (newSets.length) note.push(`set baru: ${newSets.slice(0, 6).join(", ")}${newSets.length > 6 ? "…" : ""}`);
+  if (grown.length) note.push(`tambahan di set lama: ${grown.slice(0, 6).map(([s, n]) => `${s}+${n}`).join(", ")}${grown.length > 6 ? "…" : ""}`);
+
+  // Pengaman (target yang melanggar DIBLOKIR, target lain tetap jalan)
+  if (!ctx.force) {
+    if (promo && fresh.length > ctx.maxPromo) {
+      throw Object.assign(new Error(
+        `${fresh.length} promo "baru" melebihi batas --max-promo ${ctx.maxPromo}. ` +
+        `Periksa dengan --dry-run (kemungkinan selisih format nomor); pakai --force kalau memang benar.`
+      ), { blocked: true });
     }
-  }
-
-  // ── Class-based extraction helper ─────────────────────────────────────────
-  const extractByClass = (className) => {
-    const re = new RegExp(`<div class="${className}"[^>]*>([\\s\\S]*?)<\\/div>`, "gi");
-    const matches = [];
-    let m;
-    while ((m = re.exec(html)) !== null) {
-      const text = decodeHtmlEntities(stripTags(m[1]).trim());
-      if (text.length > 0) matches.push(text);
-    }
-    return matches;
-  };
-
-  // ── unitType (div.type) ───────────────────────────────────────────────────
-  const types = extractByClass("type");
-  if (types.length > 0) {
-    let raw = types[0];
-    if (raw === "トリガーユニット") raw = "ノーマルユニット";
-    result.unitType = raw;
-  }
-
-  // ── nations (div.nation) ──────────────────────────────────────────────────
-  const nationDivs = extractByClass("nation");
-  for (const n of nationDivs) {
-    if (n === "" || /^[\-\‐\–\—\−]+$/.test(n)) continue;
-    if (!result.nations.includes(n)) result.nations.push(n);
-  }
-
-  // ── clan (div.group) and races (div.race) ─────────────────────────────────
-  // JP site: div.group = clan (same as EN)
-  // div.race = race (no BanG Dream edge case on JP — band names don't appear in JP as clan via race)
-  const groupDivs = extractByClass("group");
-  for (const g of groupDivs) {
-    if (g === "-" || g === "") continue;
-    if (result.nations.includes(g)) continue; // skip nation duplicates (G era)
-    if (!result.clan.includes(g)) result.clan.push(g);
-  }
-
-  const raceDivs = extractByClass("race");
-  for (const r of raceDivs) {
-    if (r === "-" || r === "") continue;
-    if (!result.races.includes(r)) result.races.push(r);
-  }
-
-  // ── grade (div.grade) ─────────────────────────────────────────────────────
-  const grades = extractByClass("grade");
-  if (grades.length > 0) {
-    const gm = grades[0].match(/グレード\s*(\d+)/);
-    if (gm) result.grade = parseInt(gm[1], 10);
-  }
-
-  // ── rarity (div.rarity) ───────────────────────────────────────────────────
-  const rarities = extractByClass("rarity");
-  if (rarities.length > 0) result.rarity = rarities[0];
-
-  // ── trigger (div.gift) ────────────────────────────────────────────────────
-  const gifts = extractByClass("gift");
-  if (gifts.length > 0 && gifts[0] !== "-") {
-    for (const kw of JP_TRIGGER_KEYWORDS) {
-      if (gifts[0].includes(kw)) {
-        result.trigger = kw;
-        break;
-      }
-    }
-    // Fallback: scan full body for trigger keywords
-    if (!result.trigger) {
-      const fullText = stripTags(html);
-      for (const kw of JP_TRIGGER_KEYWORDS) {
-        if (fullText.includes(kw)) {
-          result.trigger = kw;
-          break;
+    if (!promo) {
+      for (const [setCode, n] of grown) {
+        if (n > ctx.maxExisting) {
+          throw Object.assign(new Error(
+            `${n} kartu "baru" masuk ke set ${setCode} yang SUDAH ada di DB (batas ${ctx.maxExisting}). ` +
+            `Kemungkinan format nomor kartu API berbeda dari DB lama (akan menggandakan data). ` +
+            `Periksa dengan --dry-run; pakai --force kalau memang benar.`
+          ), { blocked: true });
         }
       }
     }
+    if (ctx.added.length + fresh.length > ctx.maxNew) {
+      throw Object.assign(new Error(
+        `${ctx.added.length + fresh.length} kartu baru melebihi batas --max-new ${ctx.maxNew}. ` +
+        `Periksa dengan --dry-run; naikkan --max-new atau pakai --force kalau memang benar.`
+      ), { blocked: true });
+    }
   }
 
-  // ── Post-parse fallbacks ──────────────────────────────────────────────────
-  if (!result.unitType) {
-    if (result.trigger)                                     result.unitType = "ノーマルユニット";
-    else if ((jpCardNo ?? "").match(/\/T\d+[A-Z]*$/i))    result.unitType = "トークン";
-    else if (result.grade !== null)                        result.unitType = "ノーマルユニット";
+  // Dry-run promo: uji endpoint detail pada beberapa kartu baru (daftar promo tidak punya data lengkap)
+  if (ctx.dryRun && promo && fresh.length) {
+    for (const it of fresh.slice(0, 3)) {
+      const d = await fetchDetail(it.card_number, ctx.delay);
+      await sleep(ctx.delay);
+      console.log(
+        `      uji detail ${normNo(it.card_number)}: ` +
+        (d ? `OK (unitType=${d.card_kind_name || "-"}, tribe=${d.tribe || "-"}, picture=${d.picture || "-"})` : "TIDAK ADA — kartu promo seperti ini akan dilewati")
+      );
+    }
   }
 
-  // races[] only applies to Normal Unit and G Unit — clear for orders/tokens/etc.
-  const isUnitCard = result.unitType === "ノーマルユニット" || result.unitType === "Gユニット";
-  if (!isUnitCard) {
-    result.races = [];
-  }
+  let added = 0, skipped = 0, sinceSave = 0;
+  try {
+    for (let i = 0; i < fresh.length; i++) {
+      const it = fresh[i];
+      let card;
 
-  return result;
-}
-
-// ── Derive imageUrlJp from jpCardNo (formula fallback) ───────────────────────
-
-/**
- * Construct JP CDN image URL from card number.
- *
- * Standard sets:
- *   DZ-SS16/001  → .../cardlist/DZ-SS16/dzss16_001.png
- *   G-BT01/001   → .../cardlist/G-BT01/gbt01_001.png
- *   D-PR/1681    → .../cardlist/D-PR/dpr_1681.png
- *
- * Folder uses original setCode with hyphens (uppercase).
- * File prefix is setCode lowercased with hyphens removed.
- *
- * NOTE: Stamped promo copies (G-TCB01/026 PR) use a different
- * non-standard path — always prefer URL from detail page HTML.
- */
-function deriveImageUrlJp(jpCardNo) {
-  if (!jpCardNo) return null;
-
-  // Strip trailing " PR" or "_N" copy suffix from the cardNo portion
-  const cleaned = jpCardNo.replace(/\s+PR$/i, "").replace(/_\d+$/, "");
-
-  const match = cleaned.match(/^([A-Z0-9-]+)\/([A-Z]*)(\d+)/i);
-  if (!match) return null;
-
-  const [, prefix, letterPfx, numStr] = match;
-  const folder     = prefix;                              // DZ-SS16 (original case)
-  const folderLow  = prefix.replace(/-/g, "").toLowerCase(); // dzss16
-  const fileNum    = letterPfx
-    ? `${letterPfx.toLowerCase()}${numStr}`
-    : numStr.padStart(Math.max(3, numStr.length), "0");
-
-  return `${BASE_URL}/wordpress/wp-content/images/cardlist/${folder}/${folderLow}_${fileNum}.png`;
-}
-
-// ── Expansion list fetcher ────────────────────────────────────────────────────
-
-/**
- * Fetch expansion IDs from the JP card list page.
- * JP site has no <select name="expansion"> — extract from href patterns.
- * Returns sorted array of numeric expansion IDs.
- */
-async function fetchExpansionList() {
-  console.log("Fetching expansion list...");
-  const html = await fetchUrl(`${BASE_URL}/cardlist/`);
-
-  const ids = new Set();
-  const hrefMatches = html.matchAll(/expansion=(\d+)/g);
-  for (const m of hrefMatches) ids.add(Number(m[1]));
-
-  const maxKnown = ids.size > 0 ? Math.max(...ids) : 200;
-  console.log(`  Found ${ids.size} expansion IDs in navigation (max=${maxKnown})`);
-
-  // Probe IDs above the known max — the site navigation may not list recent expansions.
-  // Stop after 5 consecutive empty galleries or 50 probes, whichever comes first.
-  let consecutiveEmpty = 0;
-  for (let id = maxKnown + 1; consecutiveEmpty < 5 && id <= maxKnown + 50; id++) {
-    const url = `${BASE_URL}/cardlist/cardsearch/?expansion=${id}&page=1`;
-    try {
-      const testHtml = await fetchUrl(url);
-      const cards = parseGalleryHtml(testHtml);
-      if (cards.length > 0) {
-        ids.add(id);
-        consecutiveEmpty = 0;
-        console.log(`  Probed expansion ${id}: ${cards.length} cards`);
+      if (ctx.dryRun) {
+        // dari data daftar; races & (untuk promo) gambar baru terisi saat penulisan
+        card = mapJpCard(it, ctx.known, promo);
       } else {
-        consecutiveEmpty++;
-      }
-    } catch {
-      consecutiveEmpty++;
-    }
-    await sleep(DELAY_MS);
-  }
-
-  const sorted = [...ids].sort((a, b) => a - b);
-  console.log(`  Total after probing: ${sorted.length} expansions (max=${sorted[sorted.length - 1] ?? 0})`);
-  return sorted;
-}
-
-// ── Gallery scraper ───────────────────────────────────────────────────────────
-
-async function scrapeGallery(expansionId) {
-  const cards = [];
-  let   page  = 1;
-
-  while (true) {
-    const url = `${BASE_URL}/cardlist/cardsearch/?expansion=${expansionId}&page=${page}`;
-    let html;
-    try {
-      html = await fetchUrl(url);
-    } catch (err) {
-      console.warn(`  [gallery] HTTP error page ${page}: ${err.message}`);
-      break;
-    }
-
-    const parsed = parseGalleryHtml(html);
-    if (parsed.length === 0) break;
-
-    cards.push(...parsed);
-    process.stdout.write(`  [gallery] exp=${expansionId} page=${page} (+${parsed.length} cards, total=${cards.length})\r`);
-    page++;
-    await sleep(DELAY_MS);
-  }
-
-  process.stdout.write("\n");
-  return cards;
-}
-
-// ── PR table scraper ──────────────────────────────────────────────────────────
-
-/**
- * Scrape /cardlist/card-pr table.
- * Reads last page from pagination on page 1, then iterates.
- * Only returns cards NOT already in seenCardNos (avoids redundant detail fetches
- * for cards already picked up via yearly expansion galleries).
- */
-async function scrapePrTable(seenCardNos) {
-  const cards = [];
-
-  // Get last page number from page 1
-  let lastPage = 1;
-  try {
-    const page1Html = await fetchUrl(`${BASE_URL}/cardlist/card-pr`);
-    const pageLinks = page1Html.matchAll(/card-pr\?page=(\d+)/g);
-    for (const m of pageLinks) {
-      const n = Number(m[1]);
-      if (n > lastPage) lastPage = n;
-    }
-    // Parse page 1 cards
-    const parsed = parsePrTableHtml(page1Html);
-    for (const c of parsed) {
-      if (!seenCardNos.has(c.jpCardNo)) {
-        cards.push(c);
-        seenCardNos.add(c.jpCardNo);
-      }
-    }
-    process.stdout.write(`  [card-pr] page=1 last=${lastPage} (+${cards.length} new)\r`);
-    await sleep(DELAY_MS);
-  } catch (err) {
-    console.warn(`  [card-pr] Failed to fetch page 1: ${err.message}`);
-    return cards;
-  }
-
-  for (let page = 2; page <= lastPage; page++) {
-    let html;
-    try {
-      html = await fetchUrl(`${BASE_URL}/cardlist/card-pr?page=${page}`);
-    } catch (err) {
-      console.warn(`  [card-pr] HTTP error page ${page}: ${err.message}`);
-      break;
-    }
-
-    const parsed = parsePrTableHtml(html);
-    if (parsed.length === 0) break;
-
-    let newCount = 0;
-    for (const c of parsed) {
-      if (!seenCardNos.has(c.jpCardNo)) {
-        cards.push(c);
-        seenCardNos.add(c.jpCardNo);
-        newCount++;
-      }
-    }
-
-    process.stdout.write(`  [card-pr] page=${page}/${lastPage} (+${newCount} new, pr-total=${cards.length})\r`);
-    await sleep(DELAY_MS);
-  }
-
-  process.stdout.write("\n");
-  return cards;
-}
-
-// ── Detail scraper ────────────────────────────────────────────────────────────
-
-async function scrapeDetail(jpCardNo) {
-  const url = `${BASE_URL}/cardlist/?cardno=${encodeURIComponent(jpCardNo)}`;
-  let html;
-  try {
-    html = await fetchUrl(url);
-  } catch (err) {
-    console.warn(`  [detail] Failed ${jpCardNo}: ${err.message}`);
-    return null;
-  }
-  return parseDetailHtml(html, jpCardNo);
-}
-
-// ── Progress tracking ─────────────────────────────────────────────────────────
-
-function loadProgress() {
-  try {
-    if (fs.existsSync(RESUME_FILE)) {
-      return JSON.parse(fs.readFileSync(RESUME_FILE, "utf-8"));
-    }
-  } catch { /* ignore */ }
-  return { done: [], cards: [] };
-}
-
-function saveProgress(progress) {
-  fs.writeFileSync(RESUME_FILE, JSON.stringify(progress, null, 2));
-}
-
-// ── Parse setCode + cardNumber from jpCardNo ─────────────────────────────────
-
-/**
- * Parse setCode and cardNumber from a JP card number.
- *
- * Examples:
- *   DZ-SS16/001      → setCode="DZ-SS16", cardNumber="001"
- *   D-PR/1681        → setCode="D-PR",    cardNumber="1681"
- *   G-BT01/EX01      → setCode="G-BT01",  cardNumber="EX01"
- *   G-TCB01/026 PR   → setCode="G-TCB01", cardNumber="026"
- *   PR/0054          → setCode="PR",       cardNumber="0054"
- *   V-PR/0260        → setCode="V-PR",     cardNumber="0260"
- */
-function parseCardCodeJp(jpCardNo) {
-  if (!jpCardNo || typeof jpCardNo !== "string") {
-    return { setCode: "", cardNumber: "" };
-  }
-
-  const normalized = jpCardNo.trim();
-  const parts = normalized.split("/");
-  if (parts.length < 2) return { setCode: normalized, cardNumber: "" };
-
-  const setCode = parts[0];
-  let cardId    = parts.slice(1).join("/"); // rejoin in case of extra slashes
-
-  // Strip trailing " PR" (stamped promo suffix) and "_N" (copy index)
-  cardId = cardId.replace(/\s+PR$/i, "").replace(/_\d+$/, "");
-
-  // Extract first alphanumeric sequence as cardNumber
-  const numMatch = cardId.match(/^([A-Z]*\d+)/i);
-  const cardNumber = numMatch ? numMatch[1] : "";
-
-  return { setCode, cardNumber };
-}
-
-// ── Build final card entry ────────────────────────────────────────────────────
-
-function buildCardEntry(galleryCard, detail) {
-  const jpCardNo    = galleryCard.jpCardNo;
-  const imageUrlJp  = detail?.imageUrlJp ?? galleryCard.imageUrlJp ?? deriveImageUrlJp(jpCardNo);
-  const nameJp      = detail?.nameJp ?? galleryCard.nameJp;
-
-  const { setCode, cardNumber } = parseCardCodeJp(jpCardNo);
-
-  return {
-    jpCardNo,
-    setCode,
-    cardNumber,
-    nameJp,
-    unitType: detail?.unitType  ?? null,
-    nations:  detail?.nations?.length ? detail.nations : [],
-    clan:     detail?.clan?.length    ? detail.clan    : [],
-    races:    detail?.races?.length   ? detail.races   : [],
-    grade:    detail?.grade    ?? null,
-    trigger:  detail?.trigger  ?? null,
-    rarity:   detail?.rarity   ?? null,
-    imageUrlJp,
-  };
-}
-
-// ── Identify failed cards ─────────────────────────────────────────────────────
-
-function identifyFailedCards(cards) {
-  return cards.filter((c) => {
-    const isToken = (c.jpCardNo ?? "").match(/\/T\d+[A-Z]*$/i);
-    if (isToken) return false;
-
-    // Nationless triggers: valid — grade=0, nations empty, trigger set
-    const isNationlessTrigger = c.trigger !== null
-      && c.grade === 0
-      && (c.nations ?? []).length === 0;
-    if (isNationlessTrigger) return false;
-
-    return (c.nations ?? []).length === 0 || !c.unitType;
-  });
-}
-
-// ── Retry failed cards ────────────────────────────────────────────────────────
-
-async function retryFailed() {
-  if (!fs.existsSync(OUT_FULL)) {
-    console.error("cards_jp.json not found — run a full scrape first.");
-    process.exit(1);
-  }
-
-  const allCards  = JSON.parse(fs.readFileSync(OUT_FULL, "utf-8"));
-  const failed    = identifyFailedCards(allCards);
-  const cardIndex = new Map(allCards.map((c, i) => [c.jpCardNo, i]));
-
-  console.log(`Found ${failed.length} cards to retry out of ${allCards.length} total.`);
-  if (failed.length === 0) {
-    console.log("Nothing to retry. ✅");
-    return;
-  }
-
-  const prefixCounts = {};
-  for (const c of failed) {
-    const pfx = (c.jpCardNo ?? "").split("/")[0] || "?";
-    prefixCounts[pfx] = (prefixCounts[pfx] || 0) + 1;
-  }
-  console.log("  By setCode:", Object.entries(prefixCounts).map(([k, v]) => `${k}(${v})`).join(", "));
-  console.log(`  Delay: ${DELAY_MS}ms per request\n`);
-
-  let fixed      = 0;
-  let stillFailed = 0;
-
-  const saveCurrent = () => {
-    const sorted = [...allCards].sort((a, b) => {
-      const sc = (a.setCode ?? "").localeCompare(b.setCode ?? "");
-      if (sc !== 0) return sc;
-      return (a.cardNumber ?? "").localeCompare(b.cardNumber ?? "", undefined, { numeric: true });
-    });
-    fs.writeFileSync(OUT_FULL, JSON.stringify(sorted, null, 2));
-  };
-
-  const onInterrupt = () => {
-    process.stdout.write("\n  [interrupted — saving progress...]\n");
-    saveCurrent();
-    console.log(`  Saved ${fixed} fixes so far.`);
-    process.exit(0);
-  };
-  process.on("SIGINT", onInterrupt);
-
-  for (let i = 0; i < failed.length; i++) {
-    const card = failed[i];
-    process.stdout.write(`  [${i + 1}/${failed.length}] Retrying ${card.jpCardNo}...          \r`);
-
-    const detail = await scrapeDetail(card.jpCardNo);
-    await sleep(DELAY_MS);
-
-    if (!detail) { stillFailed++; continue; }
-
-    const galleryData = { jpCardNo: card.jpCardNo, nameJp: card.nameJp, imageUrlJp: card.imageUrlJp };
-    const updated     = buildCardEntry(galleryData, detail);
-
-    const gotBetter = (updated.nations?.length > 0) || updated.unitType || updated.grade !== null;
-    if (gotBetter) {
-      const idx = cardIndex.get(card.jpCardNo);
-      if (idx !== undefined) { allCards[idx] = updated; fixed++; }
-    } else {
-      stillFailed++;
-    }
-
-    if ((i + 1) % 50 === 0) {
-      saveCurrent();
-      process.stdout.write(`\n  [progress saved — ${fixed} fixed so far]\n`);
-    }
-  }
-
-  process.stdout.write("\n");
-  process.off("SIGINT", onInterrupt);
-  saveCurrent();
-
-  console.log("\n═══════════════════════════════════════════════════");
-  console.log(`✅  Retry complete.`);
-  console.log(`   Fixed        : ${fixed}`);
-  console.log(`   Still failed : ${stillFailed}`);
-  console.log(`   cards_jp.json: ${OUT_FULL} (${(fs.statSync(OUT_FULL).size / 1024).toFixed(0)} KB)`);
-  console.log("═══════════════════════════════════════════════════");
-}
-
-// ── Main ──────────────────────────────────────────────────────────────────────
-
-async function main() {
-  console.log("═══════════════════════════════════════════════════");
-  console.log("  Vanguard JP Database Builder — scrape_jp.js");
-  console.log("═══════════════════════════════════════════════════");
-
-  const progress = ARG_RESUME ? loadProgress() : { done: [], cards: [] };
-  const doneSet  = new Set(progress.done);
-  let   allCards = progress.cards;
-
-  // Merge with existing cards_jp.json so multiple --expansion runs accumulate
-  if (!ARG_RESUME && fs.existsSync(OUT_FULL)) {
-    try {
-      const existing = JSON.parse(fs.readFileSync(OUT_FULL, "utf-8"));
-      if (Array.isArray(existing) && existing.length > 0) {
-        allCards = existing;
-        console.log(`Loaded ${existing.length} existing cards from ${OUT_FULL}`);
-      }
-    } catch (err) {
-      console.warn(`Could not read existing cards_jp.json: ${err.message}`);
-    }
-  }
-
-  const seenCardNos = new Set(allCards.map((c) => c.jpCardNo));
-  let totalNew = 0;
-
-  // ── Phase 1: Expansion galleries ─────────────────────────────────────────
-
-  if (!ARG_PR_ONLY) {
-    let expansions;
-    if (ARG_EXP) {
-      expansions = [Number(ARG_EXP)];
-      console.log(`Mode: single expansion ${ARG_EXP}`);
-    } else {
-      expansions = await fetchExpansionList();
-      console.log(`Found ${expansions.length} expansion IDs: ${expansions.slice(0, 8).join(", ")}...`);
-      await sleep(DELAY_MS);
-    }
-
-    for (const expId of expansions) {
-      if (doneSet.has(`exp:${expId}`) && ARG_RESUME) {
-        console.log(`⏭  Expansion ${expId} — already done, skipping`);
-        continue;
-      }
-
-      console.log(`\n▶  Expansion ${expId}`);
-
-      const galleryCards = await scrapeGallery(expId);
-      if (galleryCards.length === 0) {
-        console.log(`  (no cards found)`);
-        doneSet.add(`exp:${expId}`);
-        continue;
-      }
-      console.log(`  ${galleryCards.length} cards in gallery`);
-
-      let newInExp = 0;
-      for (let i = 0; i < galleryCards.length; i++) {
-        const gCard = galleryCards[i];
-
-        if (seenCardNos.has(gCard.jpCardNo)) {
-          process.stdout.write(`  [${i + 1}/${galleryCards.length}] ${gCard.jpCardNo} — already in DB, skip\r`);
+        const detail = await fetchDetail(it.card_number, ctx.delay);
+        await sleep(ctx.delay);
+        if (detail) {
+          card = mapJpCard({ ...detail, card_number: it.card_number }, ctx.known);
+        } else if (!promo) {
+          ctx.warnings.push(`${normNo(it.card_number)}: detail tidak ada, dipakai data daftar (races kosong)`);
+          card = mapJpCard(it, ctx.known);
+        } else {
+          ctx.warnings.push(`${normNo(it.card_number)}: detail promo tidak ada, dilewati`);
+          skipped++;
           continue;
         }
-
-        process.stdout.write(`  [${i + 1}/${galleryCards.length}] Scraping ${gCard.jpCardNo}...          \r`);
-
-        const detail = await scrapeDetail(gCard.jpCardNo);
-        await sleep(DELAY_MS);
-
-        const card = buildCardEntry(gCard, detail);
-        allCards.push(card);
-        seenCardNos.add(gCard.jpCardNo);
-        newInExp++;
-        totalNew++;
-
-        if (totalNew % 50 === 0) {
-          saveProgress({ done: [...doneSet], cards: allCards });
-          process.stdout.write("\n  [progress saved]\n");
-        }
       }
 
-      process.stdout.write("\n");
-      console.log(`  ✓ ${newInExp} new cards added from expansion ${expId}`);
+      ctx.cards.push(card);
+      ctx.added.push(card);
+      ctx.have.add(keyNo(it.card_number));
+      added++;
+      sinceSave++;
 
-      doneSet.add(`exp:${expId}`);
-      saveProgress({ done: [...doneSet], cards: allCards });
+      if (!ctx.dryRun) {
+        if (sinceSave >= CHECKPOINT_EVERY) { saveCards(ctx.cards, ctx.format); sinceSave = 0; }
+        if ((i + 1) % 50 === 0) console.log(`      ... ${i + 1}/${fresh.length}`);
+      }
+    }
+  } finally {
+    if (!ctx.dryRun && sinceSave > 0) saveCards(ctx.cards, ctx.format);
+  }
 
-      await sleep(DELAY_MS * 2);
+  console.log(
+    `  • ${label} → ${total} kartu di API, ${added} baru` +
+    (skipped ? `, ${skipped} dilewati` : "") +
+    (note.length ? ` (${note.join("; ")})` : "")
+  );
+  return { empty: false, added, skipped };
+}
+
+async function run(opts = {}) {
+  const o = {
+    mode: "recent", expansion: null, delay: 1500, recentDays: 180,
+    dryRun: false, maxNew: 5000, maxExisting: 100, maxPromo: 600, force: false,
+    skipImageCheck: false,
+    ...opts,
+  };
+  const requested = Number(o.delay) || 1500;
+  o.delay = Math.max(MIN_DELAY, requested);
+  if (requested < MIN_DELAY) console.log(`ℹ️  --delay ${requested} ms terlalu cepat; dipakai ${MIN_DELAY} ms`);
+
+  const { cards, format } = loadCards();
+  console.log(
+    `Loaded ${cards.length} kartu dari cards_jp.json ` +
+    `(format: ${format.pretty ? "indentasi 2 spasi" : "satu baris"}, ${format.eol === "\r\n" ? "CRLF" : "LF"})` +
+    `${o.dryRun ? " [DRY-RUN: tidak menulis apa pun]" : ""}`
+  );
+
+  const ctx = {
+    cards, format,
+    have: new Set(cards.map((c) => keyNo(c.jpCardNo))),
+    existingSets: new Set(cards.map((c) => c.setCode).filter(Boolean)), // snapshot sebelum run
+    known: buildKnown(cards),
+    added: [], warnings: [],
+    delay: o.delay, dryRun: o.dryRun, force: o.force,
+    maxNew: o.maxNew, maxExisting: o.maxExisting, maxPromo: o.maxPromo,
+  };
+
+  // Pemeriksaan format URL gambar
+  if (!o.skipImageCheck) {
+    const chk = await imageSelfCheck(cards, o.delay);
+    if (chk.bad.length) {
+      const lines = chk.bad
+        .map((b) => `     ${b.card}\n       DB     : ${b.local}\n       scraper: ${b.expected}`)
+        .join("\n");
+      const msg = `Format URL gambar berbeda dari DB lama:\n${lines}\n   Kartu baru akan punya URL gambar berbeda.`;
+      if (o.dryRun) console.warn(`  ⚠️  ${msg}`);
+      else throw Object.assign(new Error(msg + " Hentikan dan kirim baris di atas."), { fatal: true });
+    } else if (chk.checked) {
+      console.log(`  ✅ Format URL gambar cocok dengan DB (${chk.checked} kartu dicek)`);
+    } else {
+      console.warn("  ⚠️  Pemeriksaan URL gambar dilewati (tidak ada kartu pembanding)");
     }
   }
 
-  // ── Phase 2: PR table (stamped promos + any missed PR cards) ─────────────
-
-  if (!ARG_EXP) {
-    console.log("\n▶  PR/promo table (/cardlist/card-pr)");
-    const prCards = await scrapePrTable(seenCardNos);
-    console.log(`  ${prCards.length} new cards from card-pr table`);
-
-    let prNew = 0;
-    for (let i = 0; i < prCards.length; i++) {
-      const gCard = prCards[i];
-
-      process.stdout.write(`  [${i + 1}/${prCards.length}] Scraping ${gCard.jpCardNo}...          \r`);
-
-      const detail = await scrapeDetail(gCard.jpCardNo);
-      await sleep(DELAY_MS);
-
-      const card = buildCardEntry(gCard, detail);
-      allCards.push(card);
-      prNew++;
-      totalNew++;
-
-      if (totalNew % 50 === 0) {
-        saveProgress({ done: [...doneSet], cards: allCards });
-        process.stdout.write("\n  [progress saved]\n");
-      }
+  // Target
+  let targets;
+  if (o.mode === "expansion") {
+    targets = [{ kind: "expansion", id: o.expansion, name: `expansion ${o.expansion}` }];
+  } else if (o.mode === "promo") {
+    targets = [{ kind: "promo", id: 0, name: "PR cards" }];
+  } else {
+    const products = await fetchProducts();
+    await sleep(o.delay);
+    if (products.length < 50) {
+      throw Object.assign(new Error(`Hanya ${products.length} expansion dari API 'products' (biasanya 290+). Struktur API mungkin berubah.`), { fatal: true });
     }
-
-    process.stdout.write("\n");
-    console.log(`  ✓ ${prNew} new PR/promo cards added`);
-    saveProgress({ done: [...doneSet], cards: allCards });
+    const cutoff = new Date(Date.now() - o.recentDays * 86400000).toISOString().slice(0, 10);
+    let list = products.filter((p) => p.category !== "5"); // kategori 5 = PR per tahun, ditangani lewat promo
+    if (o.mode !== "all") list = list.filter((p) => p.releaseDate && p.releaseDate >= cutoff);
+    list.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+    console.log(`API: ${products.length} expansion; mengecek ${list.length} + promo (mode: ${o.mode}${o.mode === "recent" ? `, rilis ≥ ${cutoff}` : ""})`);
+    targets = [...list.map((p) => ({ kind: "expansion", id: p.id, name: p.name })), { kind: "promo", id: 0, name: "PR cards" }];
   }
 
-  // ── Sort and write ────────────────────────────────────────────────────────
+  // Preflight: pastikan endpoint detail memang memberi `tribe` (sumber races)
+  if (!o.dryRun) {
+    const d = await fetchDetail(PREFLIGHT_CARD, o.delay);
+    await sleep(o.delay);
+    if (d && !clean(d.tribe)) {
+      throw Object.assign(new Error(`Endpoint detail tidak mengembalikan 'tribe' untuk ${PREFLIGHT_CARD}; races akan kosong. Berhenti.`), { fatal: true });
+    }
+    if (!d) console.warn(`  ⚠️  Preflight dilewati: ${PREFLIGHT_CARD} tidak ditemukan di API`);
+    fs.copyFileSync(CARDS_PATH, BACKUP_PATH);
+  }
 
-  allCards.sort((a, b) => {
-    const sc = (a.setCode ?? "").localeCompare(b.setCode ?? "");
-    if (sc !== 0) return sc;
-    return (a.cardNumber ?? "").localeCompare(b.cardNumber ?? "", undefined, { numeric: true });
-  });
+  const failed = [];
+  const empty = [];
+  let streak = 0;
+  console.log("");
+  for (const t of targets) {
+    const label = t.kind === "promo" ? "promo" : `expansion=${t.id}`;
+    try {
+      const r = await scrapeTarget(t, ctx);
+      streak = 0;
+      if (r.empty) empty.push(label);
+    } catch (err) {
+      if (err.fatal) throw err;
+      failed.push({ target: label, error: err.message, blocked: !!err.blocked });
+      console.error(`  ✗ ${label} ${err.blocked ? "DIBLOKIR" : "gagal"}: ${err.message}`);
+      if (!err.blocked && ++streak >= 3) {
+        throw Object.assign(new Error("3 target berturut-turut gagal — jaringan atau API bermasalah. Berhenti."), { fatal: true });
+      }
+    }
+  }
 
-  fs.writeFileSync(OUT_FULL, JSON.stringify(allCards, null, 2));
+  const addedSets = [...new Set(ctx.added.map((c) => c.setCode))];
+  return {
+    checked: targets.length, added: ctx.added, addedSets,
+    failed, empty, warnings: ctx.warnings, total: ctx.cards.length,
+  };
+}
+
+// ── CLI ──────────────────────────────────────────────────────────────────────
+
+function getArg(args, flag) {
+  const i = args.indexOf(flag);
+  return i !== -1 && args[i + 1] !== undefined && !args[i + 1].startsWith("--") ? args[i + 1] : null;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const opts = {
+    delay: Number(getArg(args, "--delay") || 1500),
+    recentDays: Number(getArg(args, "--recent-days") || 180),
+    maxNew: Number(getArg(args, "--max-new") || 5000),
+    maxExisting: Number(getArg(args, "--max-existing") || 100),
+    maxPromo: Number(getArg(args, "--max-promo") || 600),
+    dryRun: args.includes("--dry-run"),
+    force: args.includes("--force"),
+    skipImageCheck: args.includes("--skip-image-check"),
+    mode: "recent",
+  };
+  const exp = getArg(args, "--expansion");
+  if (exp !== null) {
+    const id = Number(exp);
+    if (!Number.isInteger(id) || id < 0) { console.error("--expansion harus angka ≥ 0"); process.exit(2); }
+    opts.mode = id === 0 ? "promo" : "expansion";
+    opts.expansion = id;
+  } else if (args.includes("--promo") || args.includes("--pr-only")) opts.mode = "promo";
+  else if (args.includes("--all")) opts.mode = "all";
+
+  console.log("═══════════════════════════════════════════════════");
+  console.log("  Vanguard JP Database Builder — scrape_jp.js (API)");
+  console.log("═══════════════════════════════════════════════════");
+
+  const r = await run(opts);
 
   console.log("\n═══════════════════════════════════════════════════");
-  console.log(`✅  Done. ${allCards.length} total cards (+${totalNew} new this run).`);
-  console.log(`   cards_jp.json: ${OUT_FULL} (${(fs.statSync(OUT_FULL).size / 1024).toFixed(0)} KB)`);
-  console.log("═══════════════════════════════════════════════════");
-
-  if (!ARG_EXP && !ARG_PR_ONLY && fs.existsSync(RESUME_FILE)) {
-    fs.unlinkSync(RESUME_FILE);
+  console.log(`  Dicek: ${r.checked} target | kartu baru: ${r.added.length} | gagal/diblokir: ${r.failed.length} | total DB: ${r.total}`);
+  if (r.added.length) {
+    console.log(`  Set baru/terisi: ${r.addedSets.join(", ")}`);
+    for (const c of r.added.slice(0, 30)) console.log(`     + ${c.jpCardNo.padEnd(18)} ${c.nameJp}`);
+    if (r.added.length > 30) console.log(`     ... dan ${r.added.length - 30} lagi`);
   }
+  if (r.warnings.length) {
+    console.log(`  Peringatan: ${r.warnings.length}`);
+    for (const w of r.warnings.slice(0, 10)) console.log(`     ! ${w}`);
+  }
+  if (opts.dryRun && r.added.length) console.log("\n  (dry-run) Jalankan tanpa --dry-run untuk menyimpan.");
+  console.log("═══════════════════════════════════════════════════");
+  process.exit(r.failed.length > 0 ? 2 : 0);
 }
 
-// ── Entry point ───────────────────────────────────────────────────────────────
-
-if (ARG_RETRY_FAILED) {
-  console.log("═══════════════════════════════════════════════════");
-  console.log("  Vanguard JP Database Builder — retry-failed mode");
-  console.log("═══════════════════════════════════════════════════");
-  retryFailed().catch((err) => {
-    console.error("\n💥 Fatal error:", err);
-    process.exit(1);
-  });
-} else {
+if (require.main === module) {
   main().catch((err) => {
-    console.error("\n💥 Fatal error:", err);
-    process.exit(1);
+    console.error("\n💥 Fatal:", err.message);
+    process.exit(2);
   });
 }
+
+module.exports = { run, parseJpCardCode, normNo, keyNo };
