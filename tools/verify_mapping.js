@@ -8,6 +8,7 @@ const N = Number(process.argv[2] || 60);
 const DELAY = Number(process.argv[3] || 1500);
 
 const cards = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "cards.json"), "utf-8"));
+const tokenNames = new Set(cards.filter((c) => c.unitType === "Token").map((c) => c.name));
 
 // Sampel acak + pastikan ada kartu multi-nation dan bertrigger
 const pick = new Map();
@@ -52,7 +53,7 @@ let ok = 0, done = 0;
       imgOk = false;
     }
 
-    const m = mapCard(api, base);
+    const m = mapCard(api, base, undefined, { tokenNames });
     let same = imgOk;
     if (!imgOk) (diffs.imageUrlEn ||= []).push({ no: local.enCardNo, local: local.imageUrlEn, api: api.picture });
 

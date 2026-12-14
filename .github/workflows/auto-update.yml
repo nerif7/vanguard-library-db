@@ -51,7 +51,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
 
       # ------------------------------------------------------------
       # 3. Run auto-updater (API based, default delay 1500 ms)
@@ -103,6 +103,13 @@ jobs:
             echo "cards.json changed - total: $CARD_COUNT cards"
           fi
 
+      # Data invariants (test/data.test.js). Non-blocking: a failure here shows up as a
+      # warning in the run so a human can check it (e.g. a regression of Bug A), but valid
+      # new cards are still committed. Bot commits use [skip ci], so tests.yml won't run on them.
+      - name: Run tests (EN, non-blocking)
+        continue-on-error: true
+        run: node --test
+
       # ------------------------------------------------------------
       # 5. Commit + push (if there are changes)
       # ------------------------------------------------------------
@@ -127,11 +134,15 @@ jobs:
           git add cards.json version.json
           git commit -m "$MSG" -m "Total: $CARD_COUNT kartu" -m "Triggered by: $EVENT" -m "[skip ci]"
 
-          # Sync with remote before pushing to avoid non-fast-forward errors
-          git pull --rebase origin "$BRANCH" || {
-            echo "Rebase failed - trying plain git pull"
+          # Sync with remote before pushing. A failed rebase leaves the repo mid-rebase,
+          # so abort it before falling back to a merge.
+          sync_remote() {
+            git pull --rebase origin "$BRANCH" && return 0
+            echo "Rebase failed - aborting and trying merge"
+            git rebase --abort 2>/dev/null || true
             git pull --no-rebase origin "$BRANCH"
           }
+          sync_remote
 
           # Retry push up to 3 times (handles race conditions)
           PUSHED=false
@@ -142,7 +153,7 @@ jobs:
               break
             fi
             echo "Push attempt $i failed, retrying..."
-            git pull --rebase origin "$BRANCH"
+            sync_remote || true
             sleep 2
           done
           if [ "$PUSHED" = "false" ]; then
@@ -155,29 +166,40 @@ jobs:
       # ------------------------------------------------------------
       - name: Generate summary
         if: always()
+        # Values come from step outputs (partly from API data): pass them through env,
+        # never interpolate ${{ }} directly into the script.
+        env:
+          HAS_CHANGES: ${{ steps.git_check.outputs.has_changes }}
+          CARD_COUNT: ${{ steps.git_check.outputs.card_count }}
+          NEW_CARDS: ${{ steps.update.outputs.new_cards }}
+          NEW_SETS: ${{ steps.update.outputs.new_set_codes }}
+          FAILED: ${{ steps.update.outputs.failed }}
+          EXIT_CODE: ${{ steps.update.outputs.exit_code }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          echo "## Vanguard Library Auto-Update (EN)" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-
-          if [ "${{ steps.git_check.outputs.has_changes }}" = "true" ]; then
-            echo "**cards.json updated**" >> $GITHUB_STEP_SUMMARY
-            echo "" >> $GITHUB_STEP_SUMMARY
-            echo "- Total cards: \`${{ steps.git_check.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
-            echo "- New cards: \`${{ steps.update.outputs.new_cards || 0 }}\`" >> $GITHUB_STEP_SUMMARY
-            if [ -n "${{ steps.update.outputs.new_set_codes }}" ]; then
-              echo "- Set codes: \`${{ steps.update.outputs.new_set_codes }}\`" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Vanguard Library Auto-Update (EN)"
+            echo ""
+            if [ "$HAS_CHANGES" = "true" ]; then
+              echo "**cards.json updated**"
+              echo ""
+              echo "- Total cards: \`$CARD_COUNT\`"
+              echo "- New cards: \`${NEW_CARDS:-0}\`"
+              if [ -n "$NEW_SETS" ]; then
+                echo "- Set codes: \`$NEW_SETS\`"
+              fi
+              if [ -n "$FAILED" ] && [ "$FAILED" != "0" ]; then
+                echo "- WARNING failed expansions: \`$FAILED\`"
+              fi
+            else
+              echo "Database is up to date (no changes committed)."
             fi
-            if [ "${{ steps.update.outputs.failed }}" != "0" ] && [ -n "${{ steps.update.outputs.failed }}" ]; then
-              echo "- WARNING failed expansions: \`${{ steps.update.outputs.failed }}\`" >> $GITHUB_STEP_SUMMARY
-            fi
-          else
-            echo "Database is up to date (no changes committed)." >> $GITHUB_STEP_SUMMARY
-          fi
-
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**update.js exit code:** \`${{ steps.update.outputs.exit_code }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**Trigger:** \`${{ github.event_name }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
+            echo ""
+            echo "**update.js exit code:** \`$EXIT_CODE\`"
+            echo "**Trigger:** \`$EVENT\`"
+            echo "**Branch:** \`$BRANCH\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # ------------------------------------------------------------
       # 7. Mark the job failed if update.js reported errors
@@ -185,8 +207,10 @@ jobs:
       # ------------------------------------------------------------
       - name: Fail job if update reported errors
         if: always() && steps.update.outputs.exit_code != '0'
+        env:
+          EXIT_CODE: ${{ steps.update.outputs.exit_code }}
         run: |
-          echo "update.js exited with code ${{ steps.update.outputs.exit_code }} - see the 'Run update orchestrator' step."
+          echo "update.js exited with code $EXIT_CODE - see the 'Run update orchestrator' step."
           exit 1
 
   # ------------------------------------------------------------------
@@ -209,7 +233,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
 
       # Pull latest (EN job may have pushed)
       - name: Pull latest from remote
@@ -262,6 +286,13 @@ jobs:
             echo "cards_jp.json changed - total: $CARD_COUNT cards"
           fi
 
+      # Data invariants (test/data.test.js). Non-blocking: a failure here shows up as a
+      # warning in the run so a human can check it (e.g. a regression of Bug A), but valid
+      # new cards are still committed. Bot commits use [skip ci], so tests.yml won't run on them.
+      - name: Run tests (JP, non-blocking)
+        continue-on-error: true
+        run: node --test
+
       - name: Commit and push JP changes
         if: steps.git_check_jp.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'
         env:
@@ -283,10 +314,15 @@ jobs:
           git add cards_jp.json version.json
           git commit -m "$MSG" -m "Total: $CARD_COUNT kartu JP" -m "Triggered by: $EVENT" -m "[skip ci]"
 
-          git pull --rebase origin "$BRANCH" || {
-            echo "Rebase failed - trying plain git pull"
+          # Sync with remote before pushing. A failed rebase leaves the repo mid-rebase,
+          # so abort it before falling back to a merge.
+          sync_remote() {
+            git pull --rebase origin "$BRANCH" && return 0
+            echo "Rebase failed - aborting and trying merge"
+            git rebase --abort 2>/dev/null || true
             git pull --no-rebase origin "$BRANCH"
           }
+          sync_remote
 
           PUSHED=false
           for i in 1 2 3; do
@@ -296,7 +332,7 @@ jobs:
               break
             fi
             echo "JP push attempt $i failed, retrying..."
-            git pull --rebase origin "$BRANCH"
+            sync_remote || true
             sleep 2
           done
           if [ "$PUSHED" = "false" ]; then
@@ -306,32 +342,43 @@ jobs:
 
       - name: Generate JP summary
         if: always()
+        env:
+          HAS_CHANGES: ${{ steps.git_check_jp.outputs.has_changes }}
+          CARD_COUNT: ${{ steps.git_check_jp.outputs.card_count }}
+          NEW_CARDS: ${{ steps.update_jp.outputs.new_cards_jp }}
+          NEW_SETS: ${{ steps.update_jp.outputs.new_set_codes_jp }}
+          FAILED: ${{ steps.update_jp.outputs.failed_jp }}
+          EXIT_CODE: ${{ steps.update_jp.outputs.exit_code }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          echo "## Vanguard Library JP Auto-Update" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-
-          if [ "${{ steps.git_check_jp.outputs.has_changes }}" = "true" ]; then
-            echo "**cards_jp.json updated**" >> $GITHUB_STEP_SUMMARY
-            echo "" >> $GITHUB_STEP_SUMMARY
-            echo "- Total JP cards: \`${{ steps.git_check_jp.outputs.card_count }}\`" >> $GITHUB_STEP_SUMMARY
-            echo "- New cards: \`${{ steps.update_jp.outputs.new_cards_jp || 0 }}\`" >> $GITHUB_STEP_SUMMARY
-            if [ -n "${{ steps.update_jp.outputs.new_set_codes_jp }}" ]; then
-              echo "- Set codes: \`${{ steps.update_jp.outputs.new_set_codes_jp }}\`" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Vanguard Library JP Auto-Update"
+            echo ""
+            if [ "$HAS_CHANGES" = "true" ]; then
+              echo "**cards_jp.json updated**"
+              echo ""
+              echo "- Total JP cards: \`$CARD_COUNT\`"
+              echo "- New cards: \`${NEW_CARDS:-0}\`"
+              if [ -n "$NEW_SETS" ]; then
+                echo "- Set codes: \`$NEW_SETS\`"
+              fi
+              if [ -n "$FAILED" ] && [ "$FAILED" != "0" ]; then
+                echo "- WARNING failed targets: \`$FAILED\`"
+              fi
+            else
+              echo "JP database is up to date (no changes committed)."
             fi
-            if [ "${{ steps.update_jp.outputs.failed_jp }}" != "0" ] && [ -n "${{ steps.update_jp.outputs.failed_jp }}" ]; then
-              echo "- WARNING failed targets: \`${{ steps.update_jp.outputs.failed_jp }}\`" >> $GITHUB_STEP_SUMMARY
-            fi
-          else
-            echo "JP database is up to date (no changes committed)." >> $GITHUB_STEP_SUMMARY
-          fi
-
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**update_jp.js exit code:** \`${{ steps.update_jp.outputs.exit_code }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**Trigger:** \`${{ github.event_name }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**Branch:** \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
+            echo ""
+            echo "**update_jp.js exit code:** \`$EXIT_CODE\`"
+            echo "**Trigger:** \`$EVENT\`"
+            echo "**Branch:** \`$BRANCH\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fail job if JP update reported errors
         if: always() && steps.update_jp.outputs.exit_code != '0'
+        env:
+          EXIT_CODE: ${{ steps.update_jp.outputs.exit_code }}
         run: |
-          echo "update_jp.js exited with code ${{ steps.update_jp.outputs.exit_code }} - see the 'Run JP update orchestrator' step."
+          echo "update_jp.js exited with code $EXIT_CODE - see the 'Run JP update orchestrator' step."
           exit 1

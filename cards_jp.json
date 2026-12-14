@@ -55852,7 +55852,9 @@
       "ダークステイツ"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "ヒューマン"
+    ],
     "grade": 0,
     "trigger": "ヒールトリガー",
     "rarity": "SP",
@@ -55868,7 +55870,9 @@
       "ブラントゲート"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "サイバロイド"
+    ],
     "grade": 0,
     "trigger": "ヒールトリガー",
     "rarity": "SP",
@@ -55884,7 +55888,9 @@
       "ケテルサンクチュアリ"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "エルフ"
+    ],
     "grade": 0,
     "trigger": "ヒールトリガー",
     "rarity": "SP",
@@ -55900,7 +55906,9 @@
       "ストイケイア"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "シルフ"
+    ],
     "grade": 0,
     "trigger": "ヒールトリガー",
     "rarity": "SP",
@@ -151553,7 +151561,7 @@
   {
     "jpCardNo": "D-TB02/MSR極01",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極01",
     "nameJp": "壮烈なる楽園の守護者 ガブリエル",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151571,7 +151579,7 @@
   {
     "jpCardNo": "D-TB02/MSR極02",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極02",
     "nameJp": "神の光を賜り天国を開く者 ウリエル",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151589,7 +151597,7 @@
   {
     "jpCardNo": "D-TB02/MSR極03",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極03",
     "nameJp": "歌を紡ぎし者 小野小町",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151607,7 +151615,7 @@
   {
     "jpCardNo": "D-TB02/MSR極04",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極04",
     "nameJp": "絶対無敵の恐怖の大王 ノストラダムス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151625,7 +151633,7 @@
   {
     "jpCardNo": "D-TB02/MSR極05",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極05",
     "nameJp": "祝福を受けし少女 アベル",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151643,7 +151651,7 @@
   {
     "jpCardNo": "D-TB02/MSR極06",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極06",
     "nameJp": "異彩の名探偵 シャーロック・ホームズ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151661,7 +151669,7 @@
   {
     "jpCardNo": "D-TB02/MSR極07",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極07",
     "nameJp": "光をもたらす者 ルシファー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -151679,7 +151687,7 @@
   {
     "jpCardNo": "D-TB02/MSR極08",
     "setCode": "D-TB02",
-    "cardNumber": "",
+    "cardNumber": "MSR極08",
     "nameJp": "不滅なる円卓の騎士王 アーサー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -163681,7 +163689,7 @@
   {
     "jpCardNo": "D-TB06/MSR極01",
     "setCode": "D-TB06",
-    "cardNumber": "",
+    "cardNumber": "MSR極01",
     "nameJp": "光の先へ導く者 ルシファー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -163699,7 +163707,7 @@
   {
     "jpCardNo": "D-TB06/MSR極02",
     "setCode": "D-TB06",
-    "cardNumber": "",
+    "cardNumber": "MSR極02",
     "nameJp": "聖なる癒しを与えし大天使 ラファエル",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -163717,7 +163725,7 @@
   {
     "jpCardNo": "D-TB06/MSR極03",
     "setCode": "D-TB06",
-    "cardNumber": "",
+    "cardNumber": "MSR極03",
     "nameJp": "ネオ：リバース・モード",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -163735,7 +163743,7 @@
   {
     "jpCardNo": "D-TB06/MSR極04",
     "setCode": "D-TB06",
-    "cardNumber": "",
+    "cardNumber": "MSR極04",
     "nameJp": "新生なる希望の器 ビナー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -163753,7 +163761,7 @@
   {
     "jpCardNo": "D-TB06/MSR極05",
     "setCode": "D-TB06",
-    "cardNumber": "",
+    "cardNumber": "MSR極05",
     "nameJp": "怪盗アルセーヌ：アナーキーモード",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -172475,7 +172483,7 @@
   {
     "jpCardNo": "D-TTD02/MSR極01",
     "setCode": "D-TTD02",
-    "cardNumber": "",
+    "cardNumber": "MSR極01",
     "nameJp": "真なる絆の聖剣 エクスカリバー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -173043,7 +173051,7 @@
   {
     "jpCardNo": "D-TTD03/MSR極01",
     "setCode": "D-TTD03",
-    "cardNumber": "",
+    "cardNumber": "MSR極01",
     "nameJp": "因果律の悪魔 ラプラス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -210772,7 +210780,9 @@
       "ドラゴンエンパイア"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "ウインドドラゴン"
+    ],
     "grade": 3,
     "trigger": null,
     "rarity": "SR",
@@ -211581,7 +211591,7 @@
   {
     "jpCardNo": "DZ-BT06/SER＋01",
     "setCode": "DZ-BT06",
-    "cardNumber": "",
+    "cardNumber": "SER＋01",
     "nameJp": "エネルギー",
     "unitType": "その他",
     "nations": [],
@@ -211595,7 +211605,7 @@
   {
     "jpCardNo": "DZ-BT06/SER＋02",
     "setCode": "DZ-BT06",
-    "cardNumber": "",
+    "cardNumber": "SER＋02",
     "nameJp": "エネルギー",
     "unitType": "その他",
     "nations": [],
@@ -270455,7 +270465,7 @@
   {
     "jpCardNo": "DZ-BT17/SIR＋01",
     "setCode": "DZ-BT17",
-    "cardNumber": "",
+    "cardNumber": "SIR＋01",
     "nameJp": "赫月光",
     "unitType": "ノーマルオーダー",
     "nations": [],
@@ -280493,7 +280503,7 @@
   {
     "jpCardNo": "DZ-LBT02/TGR＋01",
     "setCode": "DZ-LBT02",
-    "cardNumber": "",
+    "cardNumber": "TGR＋01",
     "nameJp": "珠玉の一曲 エドウィージュ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -280511,7 +280521,7 @@
   {
     "jpCardNo": "DZ-LBT02/TGR＋02",
     "setCode": "DZ-LBT02",
-    "cardNumber": "",
+    "cardNumber": "TGR＋02",
     "nameJp": "澄み渡る雪夜 ベレトア",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -280529,7 +280539,7 @@
   {
     "jpCardNo": "DZ-LBT02/TGR＋03",
     "setCode": "DZ-LBT02",
-    "cardNumber": "",
+    "cardNumber": "TGR＋03",
     "nameJp": "スノウスキップ パルヴィ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -312968,7 +312978,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 01",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR01",
     "nameJp": "三日月宗近 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -312986,7 +312996,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 02",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR02",
     "nameJp": "小狐丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313004,7 +313014,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 03",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR03",
     "nameJp": "石切丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313022,7 +313032,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 04",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR04",
     "nameJp": "岩融 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313040,7 +313050,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 05",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR05",
     "nameJp": "今剣 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313058,7 +313068,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 06",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR06",
     "nameJp": "大典太光世 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313076,7 +313086,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 07",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR07",
     "nameJp": "ソハヤノツルキ 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313094,7 +313104,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 08",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR08",
     "nameJp": "数珠丸恒次 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313112,7 +313122,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 09",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR09",
     "nameJp": "にっかり青江 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313130,7 +313140,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 10",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR10",
     "nameJp": "鬼丸国綱 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313148,7 +313158,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 11",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR11",
     "nameJp": "鬼丸国綱 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313166,7 +313176,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 12",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR12",
     "nameJp": "鬼丸国綱 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313184,7 +313194,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 13",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR13",
     "nameJp": "鬼丸国綱 初の姿",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313202,7 +313212,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 14",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR14",
     "nameJp": "鳴狐 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313220,7 +313230,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 15",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR15",
     "nameJp": "一期一振 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313238,7 +313248,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 16",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR16",
     "nameJp": "鯰尾藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313256,7 +313266,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 17",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR17",
     "nameJp": "骨喰藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313274,7 +313284,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 18",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR18",
     "nameJp": "平野藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313292,7 +313302,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 19",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR19",
     "nameJp": "厚藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313310,7 +313320,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 20",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR20",
     "nameJp": "後藤藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313328,7 +313338,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 21",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR21",
     "nameJp": "信濃藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313346,7 +313356,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 22",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR22",
     "nameJp": "前田藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313364,7 +313374,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 23",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR23",
     "nameJp": "秋田藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313382,7 +313392,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 24",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR24",
     "nameJp": "博多藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313400,7 +313410,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 25",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR25",
     "nameJp": "乱藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313418,7 +313428,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 26",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR26",
     "nameJp": "五虎退 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313436,7 +313446,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 27",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR27",
     "nameJp": "薬研藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313454,7 +313464,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 28",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR28",
     "nameJp": "包丁藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313472,7 +313482,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 29",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR29",
     "nameJp": "大包平 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313490,7 +313500,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 30",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR30",
     "nameJp": "鶯丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313508,7 +313518,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 31",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR31",
     "nameJp": "明石国行 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313526,7 +313536,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 32",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR32",
     "nameJp": "蛍丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313544,7 +313554,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 33",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR33",
     "nameJp": "愛染国俊 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313562,7 +313572,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 34",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR34",
     "nameJp": "千子村正 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313580,7 +313590,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 35",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR35",
     "nameJp": "蜻蛉切 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313598,7 +313608,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 36",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR36",
     "nameJp": "物吉貞宗 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313616,7 +313626,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 37",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR37",
     "nameJp": "太鼓鐘貞宗 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313634,7 +313644,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 38",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR38",
     "nameJp": "亀甲貞宗 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313652,7 +313662,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 39",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR39",
     "nameJp": "燭台切光忠 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313670,7 +313680,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 40",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR40",
     "nameJp": "大般若長光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313688,7 +313698,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 41",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR41",
     "nameJp": "小竜景光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313706,7 +313716,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 42",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR42",
     "nameJp": "江雪左文字 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313724,7 +313734,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 43",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR43",
     "nameJp": "宗三左文字 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313742,7 +313752,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 44",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR44",
     "nameJp": "小夜左文字 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313760,7 +313770,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 45",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR45",
     "nameJp": "加州清光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313778,7 +313788,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 46",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR46",
     "nameJp": "加州清光 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313796,7 +313806,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 47",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR47",
     "nameJp": "加州清光 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313814,7 +313824,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 48",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR48",
     "nameJp": "大和守安定 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313832,7 +313842,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 49",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR49",
     "nameJp": "歌仙兼定 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313850,7 +313860,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 50",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR50",
     "nameJp": "歌仙兼定 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313868,7 +313878,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 51",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR51",
     "nameJp": "歌仙兼定 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313886,7 +313896,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 52",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR52",
     "nameJp": "和泉守兼定 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313904,7 +313914,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 53",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR53",
     "nameJp": "陸奥守吉行 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313922,7 +313932,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 54",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR54",
     "nameJp": "陸奥守吉行 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313940,7 +313950,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 55",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR55",
     "nameJp": "陸奥守吉行 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313958,7 +313968,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 56",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR56",
     "nameJp": "山姥切国広 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313976,7 +313986,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 57",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR57",
     "nameJp": "山姥切国広 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -313994,7 +314004,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 58",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR58",
     "nameJp": "山姥切国広 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314012,7 +314022,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 59",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR59",
     "nameJp": "山伏国広 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314030,7 +314040,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 60",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR60",
     "nameJp": "堀川国広 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314048,7 +314058,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 61",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR61",
     "nameJp": "蜂須賀虎徹 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314066,7 +314076,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 62",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR62",
     "nameJp": "蜂須賀虎徹 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314084,7 +314094,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 63",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR63",
     "nameJp": "蜂須賀虎徹 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314102,7 +314112,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 64",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR64",
     "nameJp": "浦島虎徹 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314120,7 +314130,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 65",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR65",
     "nameJp": "長曽祢虎徹 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314138,7 +314148,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 66",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR66",
     "nameJp": "髭切 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314156,7 +314166,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 67",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR67",
     "nameJp": "膝丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314174,7 +314184,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 68",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR68",
     "nameJp": "大倶利伽羅 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314192,7 +314202,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 69",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR69",
     "nameJp": "へし切長谷部 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314210,7 +314220,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 70",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR70",
     "nameJp": "不動行光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314228,7 +314238,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 71",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR71",
     "nameJp": "獅子王 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314246,7 +314256,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 72",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR72",
     "nameJp": "小烏丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314264,7 +314274,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 73",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR73",
     "nameJp": "抜丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314282,7 +314292,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 74",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR74",
     "nameJp": "同田貫正国 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314300,7 +314310,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 75",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR75",
     "nameJp": "鶴丸国永 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314318,7 +314328,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 76",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR76",
     "nameJp": "太郎太刀 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314336,7 +314346,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 77",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR77",
     "nameJp": "次郎太刀 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314354,7 +314364,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 78",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR78",
     "nameJp": "日本号 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314372,7 +314382,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 79",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR79",
     "nameJp": "御手杵 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314390,7 +314400,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 80",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR80",
     "nameJp": "巴形薙刀 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314408,7 +314418,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 81",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR81",
     "nameJp": "毛利藤四郎 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314426,7 +314436,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 82",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR82",
     "nameJp": "篭手切江 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314444,7 +314454,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 83",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR83",
     "nameJp": "謙信景光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314462,7 +314472,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 84",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR84",
     "nameJp": "小豆長光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314480,7 +314490,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 85",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR85",
     "nameJp": "日向正宗 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314498,7 +314508,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 86",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR86",
     "nameJp": "静形薙刀 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314516,7 +314526,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 87",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR87",
     "nameJp": "南泉一文字 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314534,7 +314544,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 88",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR88",
     "nameJp": "千代金丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314552,7 +314562,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 89",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR89",
     "nameJp": "山姥切長義 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314570,7 +314580,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 90",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR90",
     "nameJp": "豊前江 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314588,7 +314598,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 91",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR91",
     "nameJp": "豊前江 特",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314606,7 +314616,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 92",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR92",
     "nameJp": "豊前江 戦闘",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314624,7 +314634,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 93",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR93",
     "nameJp": "豊前江 初の姿",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314642,7 +314652,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 94",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR94",
     "nameJp": "祢々切丸 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314660,7 +314670,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 95",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR95",
     "nameJp": "白山吉光 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314678,7 +314688,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 96",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR96",
     "nameJp": "南海太郎朝尊 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314696,7 +314706,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 97",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR97",
     "nameJp": "肥前忠広 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314714,7 +314724,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 98",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR98",
     "nameJp": "北谷菜切 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -314732,7 +314742,7 @@
   {
     "jpCardNo": "DZ-TB02/TRR 99",
     "setCode": "DZ-TB02",
-    "cardNumber": "",
+    "cardNumber": "TRR99",
     "nameJp": "桑名江 祝装",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324280,7 +324290,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋01",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋01",
     "nameJp": "[私たちのCiRCLE] 戸山 香澄",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324298,7 +324308,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋02",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋02",
     "nameJp": "[もっといい音に] 花園 たえ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324316,7 +324326,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋03",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋03",
     "nameJp": "[Toy Friends] 牛込 りみ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324334,7 +324344,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋04",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋04",
     "nameJp": "[看板娘] 山吹 沙綾",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324352,7 +324362,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋05",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋05",
     "nameJp": "[暴走は止められない！] 市ヶ谷 有咲",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324370,7 +324380,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋06",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋06",
     "nameJp": "[最果ての誓い] 美竹 蘭",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324388,7 +324398,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋07",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋07",
     "nameJp": "[ヒーローがくれたパン] 青葉 モカ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324406,7 +324416,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋08",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋08",
     "nameJp": "[叫] 上原 ひまり",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324424,7 +324434,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋09",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋09",
     "nameJp": "[澄み切ったオレンジ] 宇田川 巴",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324442,7 +324452,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋10",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋10",
     "nameJp": "[私の言葉で] 羽沢 つぐみ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324460,7 +324470,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋11",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋11",
     "nameJp": "[生粋のアイドルバカ] 丸山 彩",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324478,7 +324488,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋12",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋12",
     "nameJp": "[アスレチックマスター] 氷川 日菜",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324496,7 +324506,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋13",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋13",
     "nameJp": "[支え合える存在] 白鷺 千聖",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324514,7 +324524,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋14",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋14",
     "nameJp": "[駆けたその先には] 大和 麻弥",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324532,7 +324542,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋15",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋15",
     "nameJp": "[どうか、この声が] 若宮 イヴ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324550,7 +324560,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋16",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋16",
     "nameJp": "[揺るぎない信頼] 湊 友希那",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324568,7 +324578,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋17",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋17",
     "nameJp": "[一音一音、積み上げて] 氷川 紗夜",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324586,7 +324596,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋18",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋18",
     "nameJp": "[これぞ運命！] 今井 リサ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324604,7 +324614,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋19",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋19",
     "nameJp": "[高みの先の頂点へ] 宇田川 あこ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324622,7 +324632,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋20",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋20",
     "nameJp": "[伝わる音色] 白金 燐子",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324640,7 +324650,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋21",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋21",
     "nameJp": "[世界を繋ぐ笑顔] 弦巻 こころ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324658,7 +324668,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋22",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋22",
     "nameJp": "[ランウェイマジック] 瀬田 薫",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324676,7 +324686,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋23",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋23",
     "nameJp": "[健やか笑顔の国際交流] 北沢 はぐみ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324694,7 +324704,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋24",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋24",
     "nameJp": "[重なる声、幾重] 松原 花音",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324712,7 +324722,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋25",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋25",
     "nameJp": "[世界を笑顔にする日々] 奥沢 美咲",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324730,7 +324740,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋26",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋26",
     "nameJp": "[フォーリン→ワンダー] 倉田 ましろ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324748,7 +324758,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋27",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋27",
     "nameJp": "[未来を引き寄せるのは] 桐ヶ谷 透子",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324766,7 +324776,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋28",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋28",
     "nameJp": "[来たれシークレット！] 広町 七深",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324784,7 +324794,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋29",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋29",
     "nameJp": "[輝ける学び舎で] 二葉 つくし",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324802,7 +324812,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋30",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋30",
     "nameJp": "[色彩溢れる、この世界] 八潮 瑠唯",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324820,7 +324830,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋31",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋31",
     "nameJp": "[昔からきみは] レイヤ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324838,7 +324848,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋32",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋32",
     "nameJp": "[All-in] ロック",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324856,7 +324866,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋33",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋33",
     "nameJp": "[お前が踏み出すなら] マスキング",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324874,7 +324884,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋34",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋34",
     "nameJp": "[世界が変わる朝] パレオ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324892,7 +324902,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋35",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋35",
     "nameJp": "[離してやんない] チュチュ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324910,7 +324920,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋36",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋36",
     "nameJp": "[路地裏を抜けて] 高松 燈",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324928,7 +324938,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋37",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋37",
     "nameJp": "[注文、いつもの] 千早 愛音",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324946,7 +324956,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋38",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋38",
     "nameJp": "[気の向くままに] 要 楽奈",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324964,7 +324974,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋39",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋39",
     "nameJp": "[雨はずっと] 長崎 そよ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -324982,7 +324992,7 @@
   {
     "jpCardNo": "DZ-TBP01/GPR＋40",
     "setCode": "DZ-TBP01",
-    "cardNumber": "",
+    "cardNumber": "GPR＋40",
     "nameJp": "[私と、取引しよう] 椎名 立希",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -358352,7 +358362,7 @@
   {
     "jpCardNo": "G-BT08/Re:01",
     "setCode": "G-BT08",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "創世竜 アムネスティ・メサイア",
     "unitType": "Gユニット",
     "nations": [
@@ -361213,7 +361223,7 @@
   {
     "jpCardNo": "G-BT09/Re:01",
     "setCode": "G-BT09",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "嵐を統べる者 コマンダー・サヴァス",
     "unitType": "Gユニット",
     "nations": [
@@ -361233,7 +361243,7 @@
   {
     "jpCardNo": "G-BT09/Re:02",
     "setCode": "G-BT09",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "征天覇竜 ドラゴニック・ヴァンキッシャー “VOLTAGE”",
     "unitType": "Gユニット",
     "nations": [
@@ -361253,7 +361263,7 @@
   {
     "jpCardNo": "G-BT09/Re:03",
     "setCode": "G-BT09",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "撃退者 レイジングフォーム・ドラゴン",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -361273,7 +361283,7 @@
   {
     "jpCardNo": "G-BT09/Re:04",
     "setCode": "G-BT09",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "抹消者 ドラゴニック・ディセンダント",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -361293,7 +361303,7 @@
   {
     "jpCardNo": "G-BT09/Re:05",
     "setCode": "G-BT09",
-    "cardNumber": "",
+    "cardNumber": "Re:05",
     "nameJp": "蒼嵐覇竜 グローリー・メイルストローム",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -363952,7 +363962,7 @@
   {
     "jpCardNo": "G-BT10/Re:01",
     "setCode": "G-BT10",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "覇道黒竜 オーラガイザー・ドラゴン",
     "unitType": "Gユニット",
     "nations": [
@@ -363972,7 +363982,7 @@
   {
     "jpCardNo": "G-BT10/Re:02",
     "setCode": "G-BT10",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "狼牙の解放者 ガルモール",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -363992,7 +364002,7 @@
   {
     "jpCardNo": "G-BT10/Re:03",
     "setCode": "G-BT10",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "ギャラクシー・ブラウクリューガー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -364012,7 +364022,7 @@
   {
     "jpCardNo": "G-BT10/Re:04",
     "setCode": "G-BT10",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "ブラウ・ドゥンケルハイト",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -366570,7 +366580,7 @@
   {
     "jpCardNo": "G-BT11/Re:01",
     "setCode": "G-BT11",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "聖水の魔女王 クローブ",
     "unitType": "Gユニット",
     "nations": [
@@ -366590,7 +366600,7 @@
   {
     "jpCardNo": "G-BT11/Re:02",
     "setCode": "G-BT11",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "忍竜 シラヌイ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -366610,7 +366620,7 @@
   {
     "jpCardNo": "G-BT11/Re:03",
     "setCode": "G-BT11",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "忍竜 ノロイ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -369468,7 +369478,7 @@
   {
     "jpCardNo": "G-BT12/Re:01",
     "setCode": "G-BT12",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "ドラゴニック・ヴァンキッシャー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -369488,7 +369498,7 @@
   {
     "jpCardNo": "G-BT12/Re:02",
     "setCode": "G-BT12",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "スチームテイマー アルカ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -371866,7 +371876,7 @@
   {
     "jpCardNo": "G-BT13/Re:01",
     "setCode": "G-BT13",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "黒衣の戦慄 ガウリール",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -371886,7 +371896,7 @@
   {
     "jpCardNo": "G-BT13/Re:02",
     "setCode": "G-BT13",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "帝竜 ガイアエンペラー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -371906,7 +371916,7 @@
   {
     "jpCardNo": "G-BT13/Re:03",
     "setCode": "G-BT13",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "蒼波帥竜 テトラボイル・ドラゴン",
     "unitType": "Gユニット",
     "nations": [
@@ -371926,7 +371936,7 @@
   {
     "jpCardNo": "G-BT13/Re:04",
     "setCode": "G-BT13",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "嵐を超える者 サヴァス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -371946,7 +371956,7 @@
   {
     "jpCardNo": "G-BT13/Re:05",
     "setCode": "G-BT13",
-    "cardNumber": "",
+    "cardNumber": "Re:05",
     "nameJp": "大戦士 ダッドリー・ジェロニモ",
     "unitType": "Gユニット",
     "nations": [
@@ -374400,7 +374410,7 @@
   {
     "jpCardNo": "G-BT14/Re:01",
     "setCode": "G-BT14",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "天命の騎士 アルトマイル",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -374420,7 +374430,7 @@
   {
     "jpCardNo": "G-BT14/Re:02",
     "setCode": "G-BT14",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "竜刻魔道士 モルフェッサ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -374440,7 +374450,7 @@
   {
     "jpCardNo": "G-BT14/Re:03",
     "setCode": "G-BT14",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "六道忍竜 ツクモラカン",
     "unitType": "Gユニット",
     "nations": [
@@ -378978,7 +378988,7 @@
   {
     "jpCardNo": "G-CB03/Re:01",
     "setCode": "G-CB03",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "学園の綺羅星 オリヴィア",
     "unitType": "Gユニット",
     "nations": [
@@ -380518,7 +380528,7 @@
   {
     "jpCardNo": "G-CB04/Re:01",
     "setCode": "G-CB04",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "クロノドラゴン・ネクステージ",
     "unitType": "Gユニット",
     "nations": [
@@ -381779,7 +381789,7 @@
   {
     "jpCardNo": "G-CB05/Re:01",
     "setCode": "G-CB05",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "Duo 空前絶後の妹 メーア",
     "unitType": "Gユニット",
     "nations": [
@@ -381799,7 +381809,7 @@
   {
     "jpCardNo": "G-CB05/Re:02",
     "setCode": "G-CB05",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "華踊る綺羅星 オリヴィア",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -381819,7 +381829,7 @@
   {
     "jpCardNo": "G-CB05/Re:03",
     "setCode": "G-CB05",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "夢への階段 シズク",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -384299,7 +384309,7 @@
   {
     "jpCardNo": "G-CB06/Re:01",
     "setCode": "G-CB06",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "滅星輝兵 カオスユニバース",
     "unitType": "Gユニット",
     "nations": [
@@ -384319,7 +384329,7 @@
   {
     "jpCardNo": "G-CB06/Re:02",
     "setCode": "G-CB06",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "星輝兵 カオスブレイカー・ドラゴン",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -384339,7 +384349,7 @@
   {
     "jpCardNo": "G-CB06/Re:03",
     "setCode": "G-CB06",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "真空に咲く花 コスモリース",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -384359,7 +384369,7 @@
   {
     "jpCardNo": "G-CB06/Re:04",
     "setCode": "G-CB06",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "ブリンクメサイア",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -385479,7 +385489,7 @@
   {
     "jpCardNo": "G-CB07/Re:01",
     "setCode": "G-CB07",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "とびきりの新入生 シズク",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386817,7 +386827,7 @@
   {
     "jpCardNo": "G-CHB01/Re:01",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "月桂の騎士 シシルス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386837,7 +386847,7 @@
   {
     "jpCardNo": "G-CHB01/Re:02",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "ホーリーナイト・ガーディアン",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386857,7 +386867,7 @@
   {
     "jpCardNo": "G-CHB01/Re:03",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "夢の運び手 ベレヌス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386877,7 +386887,7 @@
   {
     "jpCardNo": "G-CHB01/Re:04",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "スチームブレス・ドラゴン",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386897,7 +386907,7 @@
   {
     "jpCardNo": "G-CHB01/Re:05",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:05",
     "nameJp": "スチームメイデン アルリム",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386917,7 +386927,7 @@
   {
     "jpCardNo": "G-CHB01/Re:06",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:06",
     "nameJp": "ドキドキ・ワーカー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386937,7 +386947,7 @@
   {
     "jpCardNo": "G-CHB01/Re:07",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:07",
     "nameJp": "開墾の戦乙女 パドミニ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386957,7 +386967,7 @@
   {
     "jpCardNo": "G-CHB01/Re:08",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:08",
     "nameJp": "メイデン・オブ・パッションフラワー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -386977,7 +386987,7 @@
   {
     "jpCardNo": "G-CHB01/Re:09",
     "setCode": "G-CHB01",
-    "cardNumber": "",
+    "cardNumber": "Re:09",
     "nameJp": "花園の乙女 マイリス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -388797,7 +388807,7 @@
   {
     "jpCardNo": "G-CHB02/Re:01",
     "setCode": "G-CHB02",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "サイキック・バード",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -388817,7 +388827,7 @@
   {
     "jpCardNo": "G-CHB02/Re:02",
     "setCode": "G-CHB02",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "超次元ロボ ダイカイザー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -388837,7 +388847,7 @@
   {
     "jpCardNo": "G-CHB02/Re:03",
     "setCode": "G-CHB02",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "次元ロボ カイザーグレーダー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -388857,7 +388867,7 @@
   {
     "jpCardNo": "G-CHB02/Re:04",
     "setCode": "G-CHB02",
-    "cardNumber": "",
+    "cardNumber": "Re:04",
     "nameJp": "特別名誉博士 シャノアール",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -390977,7 +390987,7 @@
   {
     "jpCardNo": "G-CHB03/Re:01",
     "setCode": "G-CHB03",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "仮面の奇術師 ハリー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -390998,7 +391008,7 @@
   {
     "jpCardNo": "G-CHB03/Re:02",
     "setCode": "G-CHB03",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "夜霧の吸血姫 ナイトローゼ",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -394739,7 +394749,7 @@
   {
     "jpCardNo": "G-EB02/Re:01",
     "setCode": "G-EB02",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "鋏弾怪人 ボムシザー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -394759,7 +394769,7 @@
   {
     "jpCardNo": "G-EB02/Re:02",
     "setCode": "G-EB02",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "実践研究員 ポンベリー",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -394779,7 +394789,7 @@
   {
     "jpCardNo": "G-EB02/Re:03",
     "setCode": "G-EB02",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "花園の乙女 マイリス",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -396557,7 +396567,7 @@
   {
     "jpCardNo": "G-EB03/Re:01",
     "setCode": "G-EB03",
-    "cardNumber": "",
+    "cardNumber": "Re:01",
     "nameJp": "メチャバトラー ブチヌーク",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -396577,7 +396587,7 @@
   {
     "jpCardNo": "G-EB03/Re:02",
     "setCode": "G-EB03",
-    "cardNumber": "",
+    "cardNumber": "Re:02",
     "nameJp": "宇宙勇機 グランビート",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -396597,7 +396607,7 @@
   {
     "jpCardNo": "G-EB03/Re:03",
     "setCode": "G-EB03",
-    "cardNumber": "",
+    "cardNumber": "Re:03",
     "nameJp": "伴星の星輝兵 フォトン",
     "unitType": "ノーマルユニット",
     "nations": [
@@ -401293,13 +401303,17 @@
     "setCode": "G-FC03",
     "cardNumber": "049",
     "nameJp": "エアーエレメント シブリーズ",
-    "unitType": null,
+    "unitType": "Gユニット",
     "nations": [],
-    "clan": [],
-    "races": [],
-    "grade": null,
+    "clan": [
+      "クレイエレメンタル"
+    ],
+    "races": [
+      "エレメンタル"
+    ],
+    "grade": 4,
     "trigger": null,
-    "rarity": null,
+    "rarity": "RR",
     "imageUrlJp": "https://cf-vanguard.com/wordpress/wp-content/images/cardlist/G-FC03/gfc03_049.png"
   },
   {

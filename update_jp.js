@@ -103,13 +103,16 @@ function runDiagnose() {
   return r.status === 0;
 }
 
+/** Nilai GITHUB_OUTPUT harus satu baris (setCode berasal dari data API). */
+const oneLine = (s) => String(s).replace(/[\r\n]+/g, " ");
+
 function writeGithubOutput(result, failed) {
   if (!process.env.GITHUB_OUTPUT) return;
   fs.appendFileSync(
     process.env.GITHUB_OUTPUT,
     `new_expansions_jp=${result.addedSets.length}\n` +
     `new_cards_jp=${result.added.length}\n` +
-    `new_set_codes_jp=${result.addedSets.join(",")}\n` +
+    `new_set_codes_jp=${oneLine(result.addedSets.join(","))}\n` +
     `failed_jp=${failed}\n`
   );
 }
@@ -161,6 +164,8 @@ async function main() {
         console.log(restoreBackup() ? "  🔄 Rollback dari backup berhasil" : "  ❌ Rollback GAGAL — cards_jp.json mungkin korup!");
       } else {
         console.log("  ℹ️  cards_jp.json tetap valid; kemajuan sebelum error dipertahankan (jalankan ulang untuk melanjutkan).");
+        cleanupBackup();
+        updateVersionJson([], v.count);
       }
     }
     process.exit(2);

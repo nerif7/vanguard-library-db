@@ -28,6 +28,14 @@ Kartu yang teridentifikasi:
 
 ---
 
+**Regresi 2026-12 (✅ FIXED lagi):** commit `c2711df` (`tools/fill_empty.js`, isi trigger dari API) memberi trigger lagi ke
+31 Normal Unit grade 1–3 di DZ-BT08, karena `card_trigger` di API berisi teks gift yang sama. Perbaikan:
+- `canHaveTrigger()` di `tools/common.js`, dipakai `mapCard()` (EN), `mapJpCard()` (JP), dan `fill_empty.js`.
+- `fill_empty.js` tidak lagi mengisi trigger kartu grade 1+ (DB tidak menyimpan "Trigger Unit", jadi dilaporkan untuk dicek manual).
+- 31 kartu dikembalikan ke `trigger: null` (nilai sebelum `c2711df`).
+
+---
+
 ### Bug B — False positive: Fallback scanner scan seluruh halaman HTML
 **Status: ✅ FIXED** — `scrape_en.js` dan `cards.json` sudah dikoreksi via rescrape.
 **Penyebab:** Fallback di `scrape_en.js:370-378` scan `stripTags(html)` dari seluruh halaman, bukan hanya `div.effect`. Teks "Heal Trigger"/"Critical Trigger"/"Draw Trigger" dari section lain (product listing, tabel kartu terkait) ikut ter-pick up.  
@@ -113,7 +121,7 @@ Contoh kartu yang terdeteksi:
 ---
 
 ### Bug D — Data error di sumber (Bushiroad site salah)
-**Status: ⚠️ DIBIARKAN** — Tidak bisa difix via re-scrape karena data di sumber memang salah.
+**Status: ✅ DIKOREKSI MANUAL (2026-12-13)** — Tidak bisa difix via re-scrape karena data di sumber memang salah.
 **Penyebab:** Scraper membaca data yang benar dari situs, tapi situs Bushiroad sendiri punya data yang salah. Re-scrape hanya akan menghasilkan data yang sama.
 
 | enCardNo | Nama | Field bermasalah | Data di situs | Seharusnya |
@@ -122,7 +130,10 @@ Contoh kartu yang terdeteksi:
 | D-PR/741EN | Yumenokessho PASTEL | grade | 1 | 0 |
 | D-PR/742EN | Yumenokessho HALO | grade | 1 | 0 |
 
-> Keputusan: dibiarkan sesuai data sumber. Kalau Bushiroad mengkoreksi situs mereka di masa depan, re-scrape kartu ini akan otomatis fix.
+> ~~Keputusan: dibiarkan sesuai data sumber.~~
+> **Update 2026-12-13: ✅ dikoreksi manual.** Sumber masih salah, tapi `cards.json` sekarang memakai nilai yang benar
+> (D-PR/741EN & 742EN grade 0, V-EB06/045EN trigger Draw; versi JP V-EB06/045 juga Draw). Scraper hanya menambah kartu
+> baru, jadi koreksi ini tidak akan ditimpa.
 
 ---
 
@@ -131,6 +142,12 @@ Contoh kartu yang terdeteksi:
 **Penyebab:** Field `trigger` hanya menyimpan satu nilai. Kartu yang sekaligus Draw Trigger + Sentinel hanya tersimpan sebagai "Draw", Sentinel hilang. Total **0 kartu Sentinel** di seluruh database padahal ada 629+ Grade 0 Draw trigger yang berpotensi Sentinel.  
 **Opsi yang ada:** `isSentinel: boolean` (field baru) vs `trigger: string[]` (schema breaking change) vs dibiarkan.  
 **Alasan defer:** Cost implementasi tidak sebanding dengan frekuensi kebutuhan filter Sentinel. Bisa di-revisit kalau ada consumer yang butuh.
+
+**Ditinjau ulang 2026-12-13: tetap DEFERRED** (keputusan owner). Catatan kalau suatu hari mau ditambahkan:
+- **Bentuk yang disarankan:** field baru `isSentinel: true/false` di EN dan JP. Field ini additive: `trigger` tetap `"Draw"`, jadi consumer dan viewer lama tidak rusak. Mengubah `trigger` jadi array (`["Draw","Sentinel"]`) lebih rapi tapi breaking change.
+- **Langkah pertama:** cari field API yang menandai sentinel. Buka respons detail kartu sentinel yang sudah diketahui, misalnya `en-api/card?cardno=V-BT01%2F024EN` (Twin Blader), lalu bandingkan dengan Draw trigger yang bukan sentinel.
+- **Implementasi:** isi `isSentinel` di `mapCard()` (EN) dan `mapJpCard()` (JP) untuk kartu baru. Tambahkan juga tool sekali jalan, mengikuti pola `audit_fill.js` → `fill_empty.js`, untuk mengisi kartu lama. Cukup kartu trigger grade 0 (±1.500 per region, ±40 menit dengan jeda 1,5 detik).
+- **Lalu:** tambahkan `isSentinel` ke skema di README dan CLAUDE.md, invarian di `test/data.test.js` (sentinel hanya di kartu trigger), dan filter di viewer kalau perlu.
 
 Contoh:
 | enCardNo | Nama | Trigger sekarang | Seharusnya |
@@ -158,9 +175,28 @@ Audit 132 S-variant lainnya: hanya 1 mismatch ditemukan. Semua S-variant lain UR
 | A — DZ Normal Unit false trigger | ✅ FIXED | ~7 kartu | Tercover oleh rescrape Bug A/B |
 | B — Fallback full-page false trigger | ✅ FIXED | ~41 kartu | Fallback dihapus dari scraper |
 | C — V-era Trigger Unit missing trigger | ✅ FIXED | 48 kartu | D-VS + V-BT/EB/SS/TD/PR |
-| D — Bushiroad source error | ⚠️ DIBIARKAN | 3 kartu | V-EB06/045, D-PR/741, D-PR/742 |
+| D — Bushiroad source error | ✅ DIKOREKSI MANUAL (2026-12) | 3 kartu | V-EB06/045, D-PR/741, D-PR/742; sumber masih salah |
 | E — Sentinel schema limitation | ⏸️ DEFERRED | — | Keputusan: skip untuk sekarang |
 | F — S-variant image URL mismatch | ✅ FIXED | 1 kartu | D-PR/797EN-S |
 
 **Total kartu difix di `cards.json`:** 96 (via `rescrape_triggers.js`) + 1 (manual fix Bug F)  
 **Commit:** `8bd5ae5` → merged ke `main` 2026-05-30
+
+---
+
+## Verifikasi manual 2026-12-13
+
+Dicek satu per satu lewat API/halaman resmi (checklist di Claude Sheets):
+
+| Kelompok | Kartu | Hasil |
+|---|---|---|
+| JP promo `PR/0759…` grade 3 dengan trigger | 90 | ✅ Trigger Unit, sah (seperti Bug C) |
+| DZ-BT08 trigger dikembalikan ke `null` (regresi Bug A) | 31 | ✅ Normal Unit, `null` benar |
+| D-VS01/02/05/06, V-SS10, DZ-PS01–03 (Bug C) | 104 (EN+JP) | ✅ Trigger Unit, sah |
+| Token EN: 93 nama (Plant, Dragontree, Persona DZ-TBP02 T01–T50, dll.), lihat tab Token di checklist | 217 | unitType `Others` → `Token` (termasuk DZ-BT06/T01EN, T02EN) |
+| Energy | 96 | bukan token: semua `Others` (3 kartu yang tadinya `Token` ikut diubah) |
+| D-PR/203EN (Cliodhna), DZ-SS15/PGS01EN (Blaster Blade) | 2 | grade `null` → 2 |
+| Races kosong padahal kartu bernama sama punya races (EN 10, JP 5) | 15 | races diisi sesuai situs resmi |
+| D-VS06/063EN (Ogkhiboyaj) | 1 | races `Chost` (salah ketik) → `Ghost` |
+| JP G-FC03/049 (diisi dari versi EN) | 1 | ✅ sesuai |
+| Bug D | 3 | dikoreksi manual (lihat di atas) |

@@ -107,13 +107,16 @@ function runDiagnose() {
   return r.status === 0;
 }
 
+/** Nilai GITHUB_OUTPUT harus satu baris (setCode berasal dari data API). */
+const oneLine = (s) => String(s).replace(/[\r\n]+/g, " ");
+
 function writeGithubOutput(result, failed) {
   if (!process.env.GITHUB_OUTPUT) return;
   fs.appendFileSync(
     process.env.GITHUB_OUTPUT,
     `new_expansions=${result.addedSets.length}\n` +
     `new_cards=${result.added.length}\n` +
-    `new_set_codes=${result.addedSets.join(",")}\n` +
+    `new_set_codes=${oneLine(result.addedSets.join(","))}\n` +
     `failed=${failed}\n`
   );
 }
@@ -151,8 +154,20 @@ async function main() {
   try {
     result = await run(opts);
   } catch (err) {
+    // Sama seperti update_jp.js: scraper menyimpan checkpoint per expansion, jadi progres
+    // yang sudah tertulis dan valid dipertahankan. Backup hanya dipulihkan kalau file rusak.
     console.error("\n  ❌ Scrape gagal:", err.message);
-    if (!opts.dryRun && restoreBackup()) console.log("  🔄 cards.json dikembalikan dari backup");
+    if (!opts.dryRun) {
+      const v = validateCardsJson(MIN_VALID_CARD_COUNT);
+      if (!v.valid) {
+        console.error(`  ❌ cards.json TIDAK VALID: ${v.reason}`);
+        console.log(restoreBackup() ? "  🔄 Rollback dari backup berhasil" : "  ❌ Rollback GAGAL — cards.json mungkin korup!");
+      } else {
+        console.log("  ℹ️  cards.json tetap valid; kemajuan sebelum error dipertahankan (jalankan ulang untuk melanjutkan).");
+        cleanupBackup();
+        generateVersionJson([]);
+      }
+    }
     process.exit(2);
   }
 

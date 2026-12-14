@@ -38,7 +38,7 @@ Dua file output: **`cards.json`** (EN, ~12 MB, 26.886 kartu) dan **`cards_jp.jso
   "clan":       ["Nubatama"],           // Array; mostly kosong era V+
   "races":      ["Demon"],              // Array
   "grade":      4,                      // 0–10 (Grade 10 = Calamity card)
-  "trigger":    null,                   // Critical / Draw / Heal / Front / Over / Stand / Sentinel / null
+  "trigger":    null,                   // Critical / Draw / Heal / Front / Over / Stand / null
   "rarity":     "RRR",                  // RRR, RR, R, C, SP, SSR, FR, FFR, SCR, GR, PR, dll
   "imageUrlEn": "https://en.cf-vanguard.com/..."
 }
@@ -71,7 +71,7 @@ Dua file output: **`cards.json`** (EN, ~12 MB, 26.886 kartu) dan **`cards_jp.jso
 
 ### Enum `trigger`
 
-**EN:** `Critical` · `Draw` · `Heal` · `Front` · `Over` · `Stand` · `Sentinel` · `null`
+**EN:** `Critical` · `Draw` · `Heal` · `Front` · `Over` · `Stand` · `null`
 
 **JP:** `クリティカルトリガー` · `ドロートリガー` · `ヒールトリガー` · `フロントトリガー` · `オーバートリガー` · `スタンドトリガー` · `null`
 
@@ -82,8 +82,10 @@ Saat memetakan data API ke skema di atas, scraper menerapkan aturan berikut supa
 - **Nilai kosong**: `"-"`, semua tanda hubung Unicode (`‐ ‑ ‒ – — ― − －`), dan string kosong menjadi `null` atau `[]`. Pemanjang vokal Jepang `ー` tidak ikut dihapus.
 - **Trigger**: akhiran angka dibuang (`Draw +10000` → `Draw`, `クリティカルトリガー＋10000` → `クリティカルトリガー`).
 - **`unitType`**: `Trigger Unit` / `トリガーユニット` dari API ditulis sebagai `Normal Unit` / `ノーマルユニット`.
+- **Token (EN)**: situs resmi mencatat sebagian besar token sebagai `Others`. Kartu `Others` bernomor `T##`/`T＋##`, atau yang namanya sudah `Token` di DB, disimpan sebagai `Token`. Pengecualian: `Energy` tetap `Others` (`resolveUnitType()` di `tools/common.js`). JP tidak diubah: token tetap `その他`, sesuai data situs resmi JP.
 - **`races`**: disimpan sebagai satu string, tidak dipecah (`"Chrono Dragon/Zodiac Time Beast"` tetap satu entri).
-- **Nomor kartu JP**: spasi dibuang (`D-PR/ 999` → `D-PR/999`), dan awalan tahun dibuang dari `cardNumber` (`15thSP01` → `SP01`).
+- **Nomor kartu JP**: spasi dibuang (`D-PR/ 999` → `D-PR/999`), dan awalan tahun dibuang dari `cardNumber` (`15thSP01` → `SP01`). Selain itu `cardNumber` JP mengikuti nomor resmi: penanda rarity dan awalan tetap ada (`MSR極01`, `SER＋01`, `Re:01`). Ini berbeda dengan EN, yang membuangnya (`SER01`, `01`).
+- **Spasi di primary key lama** (`G-BT07/001EN SGR`, `DZ-TB02/TRR 01`) sengaja dibiarkan apa adanya supaya kode yang sudah dipakai consumer tidak berubah. Pencocokan kartu baru tetap mengabaikan spasi.
 - **Kartu tersembunyi** (`disp_flg` = false di situs) tidak ikut diambil.
 - **Kartu kolaborasi**: nama grup (mis. Morfonica, RAISE A SUILEN) kadang tercatat di `clan`, kadang di `races`. Kedua sumber tidak konsisten, jadi nilai ini tidak diubah otomatis.
 
@@ -201,18 +203,14 @@ Auto-deploy via GitHub Actions setiap push ke `viewer/`.
 | [`scrape_jp.js`](scrape_jp.js) | JP scraper, memakai API resmi cf-vanguard.com (`/manage`) |
 | [`update.js`](update.js) | EN auto-update orchestrator: scrape, validasi, diagnose, `version.json` |
 | [`update_jp.js`](update_jp.js) | JP auto-update orchestrator (cara kerja sama) |
-| [`tools/api_lib.js`](tools/api_lib.js) | Modul bersama EN: akses API (retry + back-off), pemetaan ke skema, `parseCardCode()` |
+| [`tools/api_lib.js`](tools/api_lib.js) | Modul EN: akses API (retry + back-off), pemetaan ke skema, `parseCardCode()` |
 | [`tools/diagnose.js`](tools/diagnose.js) | Quality checker: coverage report per field, per set |
 | [`tools/fix_data.js`](tools/fix_data.js) | In-place fixer untuk data yang sudah ada (no re-scrape) |
 | [`tools/verify_update.js`](tools/verify_update.js) | Bandingkan isi `cards*.json` dengan versi di git: kartu hilang, berubah, ganda, urutan |
 | [`tools/verify_mapping.js`](tools/verify_mapping.js) | Cocokkan pemetaan API ke `cards.json` pada sampel acak |
 | [`tools/audit_fill.js`](tools/audit_fill.js) | Audit field kosong terhadap data API (hanya membaca; menyimpan cache di `cache/`) |
 | [`tools/fill_empty.js`](tools/fill_empty.js) | Isi field `trigger` (EN & JP) dan `races` (EN) yang kosong dari cache audit; dry-run secara default |
-| [`tools/reset_cards.js`](tools/reset_cards.js) | ⚠️ Legacy: reset field untuk re-fetch dengan `--retry-failed`. Opsi itu sudah tidak ada di scraper baru |
-| [`tools/inspect_card.js`](tools/inspect_card.js) | ⚠️ Legacy: inspeksi HTML situs lama. Halaman kartu sekarang berupa kerangka, datanya dari API (lihat "Debug satu kartu") |
-| [`tools/debug_expansion.js`](tools/debug_expansion.js) | ⚠️ Legacy: debug gallery HTML. Belum diuji ulang setelah migrasi API |
-| [`tools/rescrape_triggers.js`](tools/rescrape_triggers.js) | *(one-off, legacy)* Targeted re-scrape untuk fix trigger field Bug A/B/C |
-| [`tools/verify-viewer.js`](tools/verify-viewer.js) | *(one-off)* Local HTTP server untuk audit & compare before/after trigger data |
+| [`tools/common.js`](tools/common.js) | Helper bersama EN + JP: `makeApiGet()`, `clean()`, guard `canHaveTrigger()` |
 
 ### Usage
 
@@ -291,6 +289,14 @@ git diff --stat                                         # update normal hanya me
 
 `verify_update.js` dibuat untuk update yang hanya menambah. Kalau ada kartu yang berubah (mis. setelah `fill_empty.js`), ia akan memperingatkan; itu wajar, periksa daftar `BERUBAH`-nya.
 
+#### Test
+
+```bash
+node --test                                  # unit test + invarian data (tanpa jaringan, ±1 detik)
+```
+
+`test/data.test.js` memeriksa `cards*.json`: primary key unik, field wajib terisi, dan tidak ada trigger di kartu grade 1+ di luar set yang sudah diketahui sah (Bug A/C/D di [`bug-audit.md`](bug-audit.md)). Workflow `test.yml` menjalankannya di setiap push/PR; workflow auto-update juga menjalankannya (tidak memblokir commit).
+
 #### Isi field kosong
 
 ```bash
@@ -301,7 +307,7 @@ node tools/fill_empty.js en --stand --write  # tulis (termasuk trigger Stand)
 node tools/fill_empty.js jp --stand
 ```
 
-Aturan `fill_empty.js`: hanya mengisi field yang kosong, tidak pernah menimpa. `nations`, `clan`, dan `grade` tidak disentuh. `races` hanya untuk EN dan hanya kartu unit non-kolaborasi (daftar kartu API JP tidak memuat `tribe`). Hasil tulis diverifikasi sebelum menggantikan file asli, dan file asli disalin ke `<file>.bak` (hapus sebelum commit).
+Aturan `fill_empty.js`: hanya mengisi field yang kosong, tidak pernah menimpa. `nations`, `clan`, dan `grade` tidak disentuh. Trigger untuk kartu grade 1+ tidak diisi otomatis (teks gift di API, Bug A); kartu itu hanya dilaporkan untuk dicek manual. `races` hanya untuk EN dan hanya kartu unit non-kolaborasi (daftar kartu API JP tidak memuat `tribe`). Hasil tulis diverifikasi sebelum menggantikan file asli, dan file asli disalin ke `<file>.bak` (hapus sebelum commit).
 
 #### Debug satu kartu (langsung ke API)
 
@@ -369,7 +375,9 @@ vanguard-library-db/
 │   ├── verify_mapping.js      # ✅ Cocokkan pemetaan API ↔ cards.json
 │   ├── audit_fill.js          # 🔍 Audit field kosong (cache di cache/)
 │   ├── fill_empty.js          # 🩹 Isi trigger/races yang kosong
-│   └── (legacy) reset_cards.js, inspect_card.js, debug_expansion.js, rescrape_triggers.js, verify-viewer.js
+│   └── common.js              # 🧩 Helper bersama EN + JP (API, clean, guard trigger)
+│
+├── test/                      # 🧪 node --test: unit test + invarian data
 │
 ├── viewer/                    # 🌐 Web DB viewer (GitHub Pages)
 │   ├── index.html
@@ -472,7 +480,7 @@ Situs resmi EN dan JP memuat daftar kartunya lewat API (halaman HTML hanya keran
 
 ## ⚙️ Tech Stack
 
-- **Node.js 20+** (memakai `fetch` bawaan; tidak ada NPM dependency)
+- **Node.js 22+** (memakai `fetch` dan `node --test` bawaan; tidak ada NPM dependency). CI memakai Node 24.
 - **GitHub Actions** untuk automation (EN + JP weekly jobs)
 - **GitHub Pages** untuk hosting viewer
 - **Vanilla JS + CSS** untuk viewer (no frameworks)
@@ -500,7 +508,7 @@ Source data:
 - EN: [en.cf-vanguard.com](https://en.cf-vanguard.com) — official Cardfight!! Vanguard English website
 - JP: [cf-vanguard.com](https://cf-vanguard.com) — official Cardfight!! Vanguard JP website
 
-Code di repo ini (scraper, tools, viewer) MIT licensed.
+Code di repo ini (scraper, tools, viewer) MIT licensed, lihat [LICENSE](LICENSE).
 
 ---
 

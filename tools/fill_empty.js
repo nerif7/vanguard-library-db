@@ -64,13 +64,7 @@ const CFG = REGION === "en"
     };
 
 // ── Normalisasi ──────────────────────────────────────────────────────────────
-// "-" biasa DAN tanda hubung Unicode (‐ ‑ ‒ – — ― − －) dianggap kosong
-const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
-const clean = (v) => {
-  if (v === null || v === undefined) return null;
-  const s = String(v).trim();
-  return DASH_ONLY.test(s) ? null : s;
-};
+const { clean, canHaveTrigger } = require("./common");
 const EN_TRIGGERS = ["Critical", "Draw", "Heal", "Front", "Over", "Stand", "Sentinel"];
 // Nilai mentah yang diketahui salah ketik di API (hanya EN)
 const TRIGGER_ALIASES = REGION === "en" ? { "\u6cbb": "Heal" } : {};
@@ -145,12 +139,13 @@ if (FLAGS.stand) allowedTriggers.add(CFG.stand);
 const dbRaces = new Set(cards.flatMap((c) => c.races || []));
 
 const st = {
-  trigger: { fill: 0, nonUnit: 0, stand: 0, unknown: 0, ambiguous: 0 },
+  trigger: { fill: 0, nonUnit: 0, grade: 0, stand: 0, unknown: 0, ambiguous: 0 },
   races: { fill: 0, nonUnit: 0, collab: 0, dup: 0, ambiguous: 0 },
 };
 const unknownTrig = {};
 const newRaces = {};
 const plan = []; // { i, field, to }
+const skippedByGrade = []; // trigger API di kartu grade 1+ (jenis kartu tidak diketahui dari DB)
 
 for (let i = 0; i < cards.length; i++) {
   const c = cards[i];
@@ -166,6 +161,10 @@ for (let i = 0; i < cards.length; i++) {
     if (t) {
       if (amb) st.trigger.ambiguous++;
       else if (!isUnit) st.trigger.nonUnit++;
+      // Bug A: API juga menaruh teks gift unit grade 1+ di card_trigger. DB tidak menyimpan
+      // "Trigger Unit" (dipetakan ke Normal Unit), jadi trigger grade 1+ tidak diisi otomatis:
+      // cek manual (Trigger Unit grade 3 yang sah memang ada, lihat Bug C).
+      else if (!canHaveTrigger(c.grade, null, t)) { st.trigger.grade++; skippedByGrade.push(`${c[CFG.key]} (grade ${c.grade}, API: ${t})`); }
       else if (t === CFG.stand && !FLAGS.stand) st.trigger.stand++;
       else if (!allowedTriggers.has(t)) { st.trigger.unknown++; bump(unknownTrig, t); }
       else { st.trigger.fill++; plan.push({ i, field: "trigger", to: t }); }
@@ -194,7 +193,7 @@ for (let i = 0; i < cards.length; i++) {
 // ── Laporan ──────────────────────────────────────────────────────────────────
 head(`Rencana pengisian ${REGION.toUpperCase()} (${plan.length} isian di ${new Set(plan.map((p) => p.i)).size} kartu)`);
 const T = st.trigger;
-console.log(`  trigger: diisi ${T.fill} | dilewati: bukan unit ${T.nonUnit}, Stand ${FLAGS.stand ? "(ikut diisi)" : T.stand + " (tanpa --stand)"}, nilai tak dikenal ${T.unknown}, ambigu ${T.ambiguous}`);
+console.log(`  trigger: diisi ${T.fill} | dilewati: bukan unit ${T.nonUnit}, grade bukan 0 ${T.grade}, Stand ${FLAGS.stand ? "(ikut diisi)" : T.stand + " (tanpa --stand)"}, nilai tak dikenal ${T.unknown}, ambigu ${T.ambiguous}`);
 if (CFG.hasRaces) {
   const R = st.races;
   console.log(`  races  : diisi ${R.fill} | dilewati: bukan unit ${R.nonUnit}${FLAGS.orders ? " (diisi, --orders)" : ""}, kolaborasi ${R.collab}${FLAGS.collab ? " (diisi, --collab)" : ""}, sama dengan clan/nation lokal ${R.dup}, ambigu ${R.ambiguous}`);
@@ -208,6 +207,7 @@ if (trigPlan.length) {
   console.log(`\n  trigger yang akan diisi : ${top(trigPlan.map((p) => p.to), 8)}`);
   console.log(`  per setCode (trigger)   : ${top(trigPlan.map((p) => cards[p.i].setCode), 10)}`);
 }
+if (skippedByGrade.length) console.log(`  trigger grade 1+ dilewati (cek manual): ${skippedByGrade.slice(0, 20).join(" | ")}${skippedByGrade.length > 20 ? ` ... +${skippedByGrade.length - 20}` : ""}`);
 if (Object.keys(unknownTrig).length) console.log(`  nilai trigger tak dikenal (dilewati): ${JSON.stringify(unknownTrig)}`);
 if (racePlan.length) {
   console.log(`\n  races yang akan diisi   : ${top(racePlan.map((p) => p.to), 10)}`);

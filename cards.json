@@ -57095,7 +57095,7 @@
     "setCode": "D-BT04",
     "cardNumber": "SP47",
     "name": "Shadow Army",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Brandt Gate"
     ],
@@ -59073,7 +59073,7 @@
     "setCode": "D-BT05",
     "cardNumber": "H10",
     "name": "Momokke",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dragon Empire"
     ],
@@ -59887,7 +59887,7 @@
     "setCode": "D-BT05",
     "cardNumber": "H55",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -60386,7 +60386,9 @@
       "Dark States"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Human"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60402,7 +60404,9 @@
       "Brandt Gate"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Cyberoid"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60418,7 +60422,9 @@
       "Keter Sanctuary"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Elf"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60434,7 +60440,9 @@
       "Stoicheia"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Sylph"
+    ],
     "grade": 0,
     "trigger": "Heal",
     "rarity": "SP",
@@ -60845,7 +60853,7 @@
     "setCode": "D-BT05",
     "cardNumber": "T01",
     "name": "Momokke",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dragon Empire"
     ],
@@ -60861,7 +60869,7 @@
     "setCode": "D-BT05",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -69259,7 +69267,7 @@
     "setCode": "D-BT08",
     "cardNumber": "T01",
     "name": "Momokke",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dragon Empire",
       "Stoicheia"
@@ -69276,7 +69284,7 @@
     "setCode": "D-BT08",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -72266,7 +72274,7 @@
     "setCode": "D-BT09",
     "cardNumber": "T01",
     "name": "Noblesserose",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -72280,7 +72288,7 @@
     "setCode": "D-BT09",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -72294,7 +72302,7 @@
     "setCode": "D-BT09",
     "cardNumber": "T03",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -75214,7 +75222,7 @@
     "setCode": "D-BT10",
     "cardNumber": "T01",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -79324,7 +79332,7 @@
     "setCode": "D-BT11",
     "cardNumber": "T01",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -82224,7 +82232,7 @@
     "setCode": "D-BT12",
     "cardNumber": "T01",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -98947,7 +98955,9 @@
     "unitType": "Normal Unit",
     "nations": [],
     "clan": [],
-    "races": [],
+    "races": [
+      "Elemental"
+    ],
     "grade": 0,
     "trigger": "Over",
     "rarity": "TD",
@@ -102668,7 +102678,7 @@
     "races": [
       "Elf"
     ],
-    "grade": null,
+    "grade": 2,
     "trigger": null,
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_203.png"
@@ -103238,7 +103248,7 @@
     "setCode": "D-PR",
     "cardNumber": "230",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -103442,7 +103452,7 @@
     "setCode": "D-PR",
     "cardNumber": "248",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -103456,7 +103466,7 @@
     "setCode": "D-PR",
     "cardNumber": "249",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -111929,7 +111939,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 2,
     "trigger": null,
     "rarity": "PR",
@@ -111945,7 +111957,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 1,
     "trigger": null,
     "rarity": "PR",
@@ -111961,7 +111975,9 @@
       "Lyrical Monasterio"
     ],
     "clan": [],
-    "races": [],
+    "races": [
+      "Mermaid"
+    ],
     "grade": 0,
     "trigger": null,
     "rarity": "PR",
@@ -112322,7 +112338,7 @@
     "setCode": "D-PR",
     "cardNumber": "739",
     "name": "Infinity Eyes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -112336,7 +112352,7 @@
     "setCode": "D-PR",
     "cardNumber": "740",
     "name": "Infinity Eyes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -112356,7 +112372,7 @@
     "races": [
       "Yumenokessho"
     ],
-    "grade": 1,
+    "grade": 0,
     "trigger": "Heal",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_741.png"
@@ -112372,7 +112388,7 @@
     "races": [
       "Yumenokessho"
     ],
-    "grade": 1,
+    "grade": 0,
     "trigger": "Critical",
     "rarity": "PR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dpr/dpr_742.png"
@@ -112810,7 +112826,7 @@
     "setCode": "D-PR",
     "cardNumber": "772",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114458,7 +114474,7 @@
     "setCode": "D-PR",
     "cardNumber": "853",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114472,7 +114488,7 @@
     "setCode": "D-PR",
     "cardNumber": "854",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114486,7 +114502,7 @@
     "setCode": "D-PR",
     "cardNumber": "855",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114500,7 +114516,7 @@
     "setCode": "D-PR",
     "cardNumber": "856",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114514,7 +114530,7 @@
     "setCode": "D-PR",
     "cardNumber": "857",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114528,7 +114544,7 @@
     "setCode": "D-PR",
     "cardNumber": "858",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114542,7 +114558,7 @@
     "setCode": "D-PR",
     "cardNumber": "859",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114556,7 +114572,7 @@
     "setCode": "D-PR",
     "cardNumber": "860",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114570,7 +114586,7 @@
     "setCode": "D-PR",
     "cardNumber": "861",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114584,7 +114600,7 @@
     "setCode": "D-PR",
     "cardNumber": "862",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114598,7 +114614,7 @@
     "setCode": "D-PR",
     "cardNumber": "863",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114612,7 +114628,7 @@
     "setCode": "D-PR",
     "cardNumber": "864",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114626,7 +114642,7 @@
     "setCode": "D-PR",
     "cardNumber": "865",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114640,7 +114656,7 @@
     "setCode": "D-PR",
     "cardNumber": "866",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114654,7 +114670,7 @@
     "setCode": "D-PR",
     "cardNumber": "867",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114668,7 +114684,7 @@
     "setCode": "D-PR",
     "cardNumber": "868",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114682,7 +114698,7 @@
     "setCode": "D-PR",
     "cardNumber": "869",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114696,7 +114712,7 @@
     "setCode": "D-PR",
     "cardNumber": "870",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114710,7 +114726,7 @@
     "setCode": "D-PR",
     "cardNumber": "871",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114724,7 +114740,7 @@
     "setCode": "D-PR",
     "cardNumber": "872",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114738,7 +114754,7 @@
     "setCode": "D-PR",
     "cardNumber": "873",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -114752,7 +114768,7 @@
     "setCode": "D-PR",
     "cardNumber": "874",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -116454,7 +116470,7 @@
     "setCode": "D-PR",
     "cardNumber": "983",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -132270,7 +132286,7 @@
     "setCode": "D-SS03",
     "cardNumber": "T01",
     "name": "Chronojet Dragon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dark States"
     ],
@@ -132286,7 +132302,7 @@
     "setCode": "D-SS03",
     "cardNumber": "T01",
     "name": "Chronojet Dragon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dark States"
     ],
@@ -132860,7 +132876,7 @@
     "setCode": "D-SS04",
     "cardNumber": "T01",
     "name": "Alter Ego Messiah",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Brandt Gate"
     ],
@@ -132876,7 +132892,7 @@
     "setCode": "D-SS04",
     "cardNumber": "T01",
     "name": "Alter Ego Messiah",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Brandt Gate"
     ],
@@ -136350,7 +136366,7 @@
     "setCode": "D-SS08",
     "cardNumber": "T01",
     "name": "Shadow Army",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Brandt Gate"
     ],
@@ -136928,7 +136944,7 @@
     "setCode": "D-SS09",
     "cardNumber": "T01",
     "name": "Demon Stealth Dragon, Shiranui \"Oboro\"",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dragon Empire"
     ],
@@ -136944,7 +136960,7 @@
     "setCode": "D-SS09",
     "cardNumber": "T01",
     "name": "Demon Stealth Dragon, Shiranui \"Oboro\"",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dragon Empire"
     ],
@@ -137520,7 +137536,7 @@
     "setCode": "D-SS10",
     "cardNumber": "T01",
     "name": "Dragheart, Luard",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Keter Sanctuary"
     ],
@@ -137536,7 +137552,7 @@
     "setCode": "D-SS10",
     "cardNumber": "T01",
     "name": "Dragheart, Luard",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Keter Sanctuary"
     ],
@@ -150476,7 +150492,7 @@
     "setCode": "D-TB03",
     "cardNumber": "168",
     "name": "Skeleton Army",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "SHAMAN KING"
     ],
@@ -153442,7 +153458,7 @@
     "setCode": "D-TB03",
     "cardNumber": "SKR168",
     "name": "Skeleton Army",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "SHAMAN KING"
     ],
@@ -172118,7 +172134,7 @@
       "Granblue"
     ],
     "races": [
-      "Chost"
+      "Ghost"
     ],
     "grade": 3,
     "trigger": null,
@@ -172677,7 +172693,9 @@
     "clan": [
       "Granblue"
     ],
-    "races": [],
+    "races": [
+      "Ghost"
+    ],
     "grade": 3,
     "trigger": null,
     "rarity": "SP",
@@ -172728,7 +172746,7 @@
     "setCode": "D-VS06",
     "cardNumber": "T01",
     "name": "Treasure",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -172742,7 +172760,7 @@
     "setCode": "D-VS06",
     "cardNumber": "T02",
     "name": "Evil Decoy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -172756,7 +172774,7 @@
     "setCode": "D-VS06",
     "cardNumber": "T03",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -193270,7 +193288,7 @@
     "setCode": "DZ-BT04",
     "cardNumber": "T03",
     "name": "Infinity Eyes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -197556,7 +197574,7 @@
     "setCode": "DZ-BT05",
     "cardNumber": "T03",
     "name": "Infinity Eyes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -199809,7 +199827,7 @@
     "setCode": "DZ-BT06",
     "cardNumber": "EX18",
     "name": "Chronojet Dragon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Dark States"
     ],
@@ -199999,7 +200017,7 @@
     "setCode": "DZ-BT06",
     "cardNumber": "EX28",
     "name": "Alter Ego Messiah",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Brandt Gate"
     ],
@@ -202345,13 +202363,13 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": null,
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
-    "grade": null,
+    "grade": 0,
     "trigger": null,
-    "rarity": null,
+    "rarity": "T",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt06/dzbt06_t01.png"
   },
   {
@@ -202359,13 +202377,13 @@
     "setCode": "DZ-BT06",
     "cardNumber": "T02",
     "name": "Dragontree",
-    "unitType": null,
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
     "grade": null,
     "trigger": null,
-    "rarity": null,
+    "rarity": "T",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt06/dzbt06_t02.png"
   },
   {
@@ -207287,7 +207305,7 @@
     "setCode": "DZ-BT07",
     "cardNumber": "T02",
     "name": "Shadow Army",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -207301,7 +207319,7 @@
     "setCode": "DZ-BT07",
     "cardNumber": "T03",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -207315,7 +207333,7 @@
     "setCode": "DZ-BT07",
     "cardNumber": "T04",
     "name": "Persona Shield",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -207914,7 +207932,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_033.png"
   },
@@ -207932,7 +207950,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_034.png"
   },
@@ -207950,7 +207968,7 @@
       "Wild Dragon"
     ],
     "grade": 2,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_035.png"
   },
@@ -207986,7 +208004,7 @@
       "High Beast"
     ],
     "grade": 2,
-    "trigger": "Heal",
+    "trigger": null,
     "rarity": "RR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_037.png"
   },
@@ -208164,7 +208182,7 @@
       "Demon"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_047.png"
   },
@@ -208182,7 +208200,7 @@
       "Workeroid"
     ],
     "grade": 1,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_048.png"
   },
@@ -208200,7 +208218,7 @@
       "Chimera"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_049.png"
   },
@@ -208234,7 +208252,7 @@
       "Cyber Beast"
     ],
     "grade": 3,
-    "trigger": "Heal",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_051.png"
   },
@@ -208442,7 +208460,7 @@
       "Dragoroid"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_063.png"
   },
@@ -208460,7 +208478,7 @@
       "Warbeast"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "R",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_064.png"
   },
@@ -208710,7 +208728,7 @@
       "Gearoid"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_078.png"
   },
@@ -208728,7 +208746,7 @@
       "Gearoid"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_079.png"
   },
@@ -208746,7 +208764,7 @@
       "Elf"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_080.png"
   },
@@ -208782,7 +208800,7 @@
       "Demon"
     ],
     "grade": 1,
-    "trigger": "Heal",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_082.png"
   },
@@ -208962,7 +208980,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_092.png"
   },
@@ -208980,7 +208998,7 @@
       "Elf"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_093.png"
   },
@@ -208998,7 +209016,7 @@
       "High Beast"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_094.png"
   },
@@ -209034,7 +209052,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": "Heal",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_096.png"
   },
@@ -209160,7 +209178,7 @@
       "Aquaroid"
     ],
     "grade": 1,
-    "trigger": "Over",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_103.png"
   },
@@ -209178,7 +209196,7 @@
       "Bioroid"
     ],
     "grade": 1,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_104.png"
   },
@@ -209232,7 +209250,7 @@
       "Elf"
     ],
     "grade": 3,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_107.png"
   },
@@ -209250,7 +209268,7 @@
       "Human"
     ],
     "grade": 2,
-    "trigger": "Critical",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_108.png"
   },
@@ -209268,7 +209286,7 @@
       "Warbeast"
     ],
     "grade": 2,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_109.png"
   },
@@ -209286,7 +209304,7 @@
       "Warbeast"
     ],
     "grade": 2,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_110.png"
   },
@@ -209304,7 +209322,7 @@
       "Dragoroid"
     ],
     "grade": 2,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_111.png"
   },
@@ -209322,7 +209340,7 @@
       "Elf"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_112.png"
   },
@@ -209340,7 +209358,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": "Draw",
+    "trigger": null,
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_113.png"
   },
@@ -210402,7 +210420,7 @@
       "Human"
     ],
     "grade": 1,
-    "trigger": "Over",
+    "trigger": null,
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr03.png"
   },
@@ -210420,7 +210438,7 @@
       "Demon"
     ],
     "grade": 1,
-    "trigger": "Over",
+    "trigger": null,
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr04.png"
   },
@@ -210932,7 +210950,7 @@
       "Wild Dragon"
     ],
     "grade": 2,
-    "trigger": "Over",
+    "trigger": null,
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr33.png"
   },
@@ -210950,7 +210968,7 @@
       "Aquaroid"
     ],
     "grade": 2,
-    "trigger": "Over",
+    "trigger": null,
     "rarity": "FR",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzbt08/dzbt08_fr34.png"
   },
@@ -212089,7 +212107,7 @@
     "setCode": "DZ-BT08",
     "cardNumber": "T01",
     "name": "Energy",
-    "unitType": "Token",
+    "unitType": "Others",
     "nations": [],
     "clan": [],
     "races": [],
@@ -221313,7 +221331,7 @@
     "setCode": "DZ-BT10",
     "cardNumber": "T01",
     "name": "Noblesserose \"Rosarossa\"",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -221327,7 +221345,7 @@
     "setCode": "DZ-BT10",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -235581,7 +235599,7 @@
     "setCode": "DZ-BT13",
     "cardNumber": "EX34",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -237992,7 +238010,7 @@
     "setCode": "DZ-BT13",
     "cardNumber": "T01",
     "name": "Energy",
-    "unitType": "Token",
+    "unitType": "Others",
     "nations": [],
     "clan": [],
     "races": [],
@@ -238006,7 +238024,7 @@
     "setCode": "DZ-BT13",
     "cardNumber": "T02",
     "name": "Demonic Beast Alchemix Body, Ubermensch",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -242484,7 +242502,7 @@
     "setCode": "DZ-BT14",
     "cardNumber": "T01",
     "name": "Energy",
-    "unitType": "Token",
+    "unitType": "Others",
     "nations": [],
     "clan": [],
     "races": [],
@@ -252340,7 +252358,7 @@
     "setCode": "DZ-BT16",
     "cardNumber": "T01",
     "name": "Almajest Celestage",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -252354,7 +252372,7 @@
     "setCode": "DZ-BT16",
     "cardNumber": "T02",
     "name": "Toy Hangar",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -260708,7 +260726,7 @@
     "setCode": "DZ-PS01",
     "cardNumber": "T01",
     "name": "Leading Jewel Knight, Salome",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -261336,7 +261354,7 @@
     "setCode": "DZ-PS02",
     "cardNumber": "T01",
     "name": "Revenger, Raging Form Dragon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -261964,7 +261982,7 @@
     "setCode": "DZ-PS03",
     "cardNumber": "T01",
     "name": "White Lily Musketeer, Cecilia",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -261978,7 +261996,7 @@
     "setCode": "DZ-PS03",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -264768,7 +264786,7 @@
     "setCode": "DZ-SS02",
     "cardNumber": "T01",
     "name": "Masked Magician, Harri",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -264782,7 +264800,7 @@
     "setCode": "DZ-SS02",
     "cardNumber": "T01",
     "name": "Masked Magician, Harri",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -265358,7 +265376,7 @@
     "setCode": "DZ-SS03",
     "cardNumber": "T01",
     "name": "Vampire Princess of Night Fog, Nightrose",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -265372,7 +265390,7 @@
     "setCode": "DZ-SS03",
     "cardNumber": "T01",
     "name": "Vampire Princess of Night Fog, Nightrose",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -269463,7 +269481,7 @@
     "setCode": "DZ-SS06",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Stoicheia"
     ],
@@ -273499,7 +273517,7 @@
     "setCode": "DZ-SS10",
     "cardNumber": "T01",
     "name": "Blast",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -273513,7 +273531,7 @@
     "setCode": "DZ-SS10",
     "cardNumber": "T01",
     "name": "Blast",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -273527,7 +273545,7 @@
     "setCode": "DZ-SS10",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -273541,7 +273559,7 @@
     "setCode": "DZ-SS10",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -278403,7 +278421,7 @@
     "races": [
       "Human"
     ],
-    "grade": null,
+    "grade": 2,
     "trigger": null,
     "rarity": "PGS",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/dzss15/dzss15_PGS01.png"
@@ -280697,7 +280715,7 @@
     "setCode": "DZ-SS15",
     "cardNumber": "T01",
     "name": "Astral Plane",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -285213,7 +285231,7 @@
     "setCode": "DZ-TB01",
     "cardNumber": "T01",
     "name": "Shinobi Scrolls",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Buddyfight"
     ],
@@ -288719,7 +288737,7 @@
     "setCode": "DZ-TB02",
     "cardNumber": "T01",
     "name": "Forge",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Touken Ranbu"
     ],
@@ -291685,7 +291703,7 @@
     "setCode": "DZ-TB02",
     "cardNumber": "TRR167",
     "name": "Forge",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Touken Ranbu"
     ],
@@ -402905,7 +402923,7 @@
     "setCode": "V-AM",
     "cardNumber": "001",
     "name": "Astral Plane",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -402919,7 +402937,7 @@
     "setCode": "V-AM",
     "cardNumber": "002",
     "name": "Astral Plane",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -402933,7 +402951,7 @@
     "setCode": "V-AM",
     "cardNumber": "003",
     "name": "Astral Plane",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -416705,7 +416723,7 @@
     "setCode": "V-BT07",
     "cardNumber": "T01",
     "name": "Evil Decoy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -419129,7 +419147,7 @@
     "setCode": "V-BT08",
     "cardNumber": "T01",
     "name": "Vision",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -421713,7 +421731,7 @@
     "setCode": "V-BT09",
     "cardNumber": "T01",
     "name": "Treasures",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -424317,7 +424335,7 @@
     "setCode": "V-BT10",
     "cardNumber": "T01",
     "name": "Cradle",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -426686,7 +426704,9 @@
     "clan": [
       "Nubatama"
     ],
-    "races": [],
+    "races": [
+      "Abyss Dragon"
+    ],
     "grade": 0,
     "trigger": null,
     "rarity": "SP",
@@ -426859,7 +426879,7 @@
     "setCode": "V-BT11",
     "cardNumber": "T01",
     "name": "Mask of Domination",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -433981,7 +434001,7 @@
     "setCode": "V-EB03",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Zoo"
     ],
@@ -433997,7 +434017,7 @@
     "setCode": "V-EB03",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Zoo"
     ],
@@ -437824,7 +437844,7 @@
       "Cyber Fairy"
     ],
     "grade": 0,
-    "trigger": "Critical",
+    "trigger": "Draw",
     "rarity": "C",
     "imageUrlEn": "https://en.cf-vanguard.com/wordpress/wp-content/images/cardlist/veb06/veb06_045.png"
   },
@@ -439713,7 +439733,7 @@
     "setCode": "V-EB07",
     "cardNumber": "T01",
     "name": "Vision",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -444587,7 +444607,7 @@
     "setCode": "V-EB10",
     "cardNumber": "T01",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -444601,7 +444621,7 @@
     "setCode": "V-EB10",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -444615,7 +444635,7 @@
     "setCode": "V-EB10",
     "cardNumber": "T03",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -444629,7 +444649,7 @@
     "setCode": "V-EB10",
     "cardNumber": "T04",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -450797,7 +450817,7 @@
     "setCode": "V-EB14",
     "cardNumber": "T01",
     "name": "Ahsha's Flower Fairy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -450811,7 +450831,7 @@
     "setCode": "V-EB14",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -452473,7 +452493,7 @@
     "setCode": "V-EB15",
     "cardNumber": "T01",
     "name": "Meer's Present",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -484228,7 +484248,7 @@
     "setCode": "V-TD12",
     "cardNumber": "T01",
     "name": "Ahsha's Flower Fairy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -484242,7 +484262,7 @@
     "setCode": "V-TD12",
     "cardNumber": "T02",
     "name": "Plant",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -484450,7 +484470,7 @@
     "setCode": "D-PR",
     "cardNumber": "1108",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -484464,7 +484484,7 @@
     "setCode": "D-PR",
     "cardNumber": "1109",
     "name": "Dragontree",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -491618,7 +491638,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T01",
     "name": "Orpheus (Male)",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491634,7 +491654,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T02",
     "name": "Orpheus (Female)",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491650,7 +491670,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T03",
     "name": "Thanatos",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491666,7 +491686,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T04",
     "name": "Messiah",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491682,7 +491702,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T05",
     "name": "Io",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491698,7 +491718,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T06",
     "name": "Isis",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491714,7 +491734,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T07",
     "name": "Hermes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491730,7 +491750,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T08",
     "name": "Trismegistus",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491746,7 +491766,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T09",
     "name": "Polydeuces",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491762,7 +491782,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T10",
     "name": "Caesar",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491778,7 +491798,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T11",
     "name": "Penthesilea",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491794,7 +491814,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T12",
     "name": "Artemisia",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491810,7 +491830,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T13",
     "name": "Palladion",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491826,7 +491846,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T14",
     "name": "Athena",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491842,7 +491862,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T15",
     "name": "Cerberus",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491858,7 +491878,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T16",
     "name": "Nemesis",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491874,7 +491894,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T17",
     "name": "Kala-Nemi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491890,7 +491910,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T18",
     "name": "Castor",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491906,7 +491926,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T19",
     "name": "Izanagi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491922,7 +491942,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T20",
     "name": "Izanagi-no-Okami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491938,7 +491958,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T21",
     "name": "Jiraiya",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491954,7 +491974,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T22",
     "name": "Takehaya Susano-o",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491970,7 +491990,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T23",
     "name": "Tomoe",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -491986,7 +492006,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T24",
     "name": "Haraedo-no-Okami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492002,7 +492022,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T25",
     "name": "Konohana Sakuya",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492018,7 +492038,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T26",
     "name": "Sume-Omikami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492034,7 +492054,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T27",
     "name": "Take-Mikazuchi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492050,7 +492070,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T28",
     "name": "Takeji Zaiten",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492066,7 +492086,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T29",
     "name": "Kintoki-Douji",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492082,7 +492102,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T30",
     "name": "Kamui-Moshiri",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492098,7 +492118,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T31",
     "name": "Sukuna-Hikona",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492114,7 +492134,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T32",
     "name": "Yamato Sumeragi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492130,7 +492150,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T33",
     "name": "Arsène",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492146,7 +492166,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T34",
     "name": "Raoul",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492162,7 +492182,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T35",
     "name": "Captain Kidd",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492178,7 +492198,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T36",
     "name": "William",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492194,7 +492214,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T37",
     "name": "Carmen",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492210,7 +492230,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T38",
     "name": "Célestine",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492226,7 +492246,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T39",
     "name": "Zorro",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492242,7 +492262,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T40",
     "name": "Diego",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492258,7 +492278,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T41",
     "name": "Goemon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492274,7 +492294,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T42",
     "name": "Gorokichi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492290,7 +492310,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T43",
     "name": "Johanna",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492306,7 +492326,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T44",
     "name": "Agnes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492322,7 +492342,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T45",
     "name": "Milady",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492338,7 +492358,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T46",
     "name": "Lucy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492354,7 +492374,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T47",
     "name": "Robin Hood",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492370,7 +492390,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T48",
     "name": "Hereward",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492386,7 +492406,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T49",
     "name": "Cendrillon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492402,7 +492422,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T50",
     "name": "Ella",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492418,7 +492438,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T51",
     "name": "SEES",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -492432,7 +492452,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T52",
     "name": "Investigation Team",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -492446,7 +492466,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T53",
     "name": "The Phantom Thieves of Hearts",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -492474,7 +492494,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T01",
     "name": "Orpheus (Male)",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492490,7 +492510,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T02",
     "name": "Orpheus (Female)",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492506,7 +492526,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T03",
     "name": "Thanatos",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492522,7 +492542,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T04",
     "name": "Messiah",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492538,7 +492558,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T05",
     "name": "Io",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492554,7 +492574,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T06",
     "name": "Isis",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492570,7 +492590,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T07",
     "name": "Hermes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492586,7 +492606,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T08",
     "name": "Trismegistus",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492602,7 +492622,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T09",
     "name": "Polydeuces",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492618,7 +492638,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T10",
     "name": "Caesar",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492634,7 +492654,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T11",
     "name": "Penthesilea",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492650,7 +492670,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T12",
     "name": "Artemisia",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492666,7 +492686,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T13",
     "name": "Palladion",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492682,7 +492702,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T14",
     "name": "Athena",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492698,7 +492718,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T15",
     "name": "Cerberus",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492714,7 +492734,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T16",
     "name": "Nemesis",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492730,7 +492750,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T17",
     "name": "Kala-Nemi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492746,7 +492766,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T18",
     "name": "Castor",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492762,7 +492782,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T19",
     "name": "Izanagi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492778,7 +492798,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T20",
     "name": "Izanagi-no-Okami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492794,7 +492814,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T21",
     "name": "Jiraiya",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492810,7 +492830,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T22",
     "name": "Takehaya Susano-o",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492826,7 +492846,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T23",
     "name": "Tomoe",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492842,7 +492862,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T24",
     "name": "Haraedo-no-Okami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492858,7 +492878,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T25",
     "name": "Konohana Sakuya",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492874,7 +492894,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T26",
     "name": "Sume-Omikami",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492890,7 +492910,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T27",
     "name": "Take-Mikazuchi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492906,7 +492926,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T28",
     "name": "Takeji Zaiten",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492922,7 +492942,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T29",
     "name": "Kintoki-Douji",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492938,7 +492958,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T30",
     "name": "Kamui-Moshiri",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492954,7 +492974,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T31",
     "name": "Sukuna-Hikona",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492970,7 +492990,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T32",
     "name": "Yamato Sumeragi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -492986,7 +493006,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T33",
     "name": "Arsène",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493002,7 +493022,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T34",
     "name": "Raoul",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493018,7 +493038,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T35",
     "name": "Captain Kidd",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493034,7 +493054,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T36",
     "name": "William",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493050,7 +493070,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T37",
     "name": "Carmen",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493066,7 +493086,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T38",
     "name": "Célestine",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493082,7 +493102,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T39",
     "name": "Zorro",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493098,7 +493118,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T40",
     "name": "Diego",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493114,7 +493134,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T41",
     "name": "Goemon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493130,7 +493150,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T42",
     "name": "Gorokichi",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493146,7 +493166,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T43",
     "name": "Johanna",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493162,7 +493182,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T44",
     "name": "Agnes",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493178,7 +493198,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T45",
     "name": "Milady",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493194,7 +493214,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T46",
     "name": "Lucy",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493210,7 +493230,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T47",
     "name": "Robin Hood",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493226,7 +493246,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T48",
     "name": "Hereward",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493242,7 +493262,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T49",
     "name": "Cendrillon",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -493258,7 +493278,7 @@
     "setCode": "DZ-TBP02",
     "cardNumber": "T50",
     "name": "Ella",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [
@@ -498310,7 +498330,7 @@
     "setCode": "DZ-TB03",
     "cardNumber": "T01",
     "name": "Demon Wolf, Fenrir",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [
       "Buddyfight"
     ],
@@ -502808,7 +502828,7 @@
     "setCode": "DZ-BT17",
     "cardNumber": "T02",
     "name": "Erosion Fantôme Cage",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -502822,7 +502842,7 @@
     "setCode": "DZ-BT17",
     "cardNumber": "T03",
     "name": "Moon Gate",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],
@@ -502836,7 +502856,7 @@
     "setCode": "DZ-BT17",
     "cardNumber": "T04",
     "name": "Infinity Lens",
-    "unitType": "Others",
+    "unitType": "Token",
     "nations": [],
     "clan": [],
     "races": [],

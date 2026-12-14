@@ -2,35 +2,9 @@
 const SITE = "https://en.cf-vanguard.com";
 const API = SITE + "/manage/en-api/";
 const IMAGE_BASE = SITE + "/wordpress/wp-content/images/cardlist/";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { sleep, clean, canHaveTrigger, makeApiGet, resolveUnitType } = require("./common");
 
-/**
- * GET JSON dari API.
- * - 404            → null (data memang tidak ada)
- * - 429 / 5xx / body bukan JSON / jaringan error → retry dengan back-off, lalu throw
- */
-async function apiGet(pathAndQuery, retries = 4) {
-  let lastErr;
-  for (let n = 0; n <= retries; n++) {
-    try {
-      const res = await fetch(API + pathAndQuery, {
-        headers: { "User-Agent": "vanguard-library-db/3.0", Accept: "application/json" },
-      });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch {
-        throw new Error("Body bukan JSON: " + text.slice(0, 100).replace(/\s+/g, " "));
-      }
-    } catch (e) {
-      lastErr = e;
-      if (n < retries) await sleep(2000 * 2 ** n); // 2s, 4s, 8s, 16s
-    }
-  }
-  throw lastErr;
-}
+const apiGet = makeApiGet(API);
 
 async function fetchCard(cardNo) {
   const j = await apiGet("card?cardno=" + encodeURIComponent(cardNo));
@@ -38,15 +12,6 @@ async function fetchCard(cardNo) {
   if (!j.card) throw new Error("Respons tanpa 'card': " + JSON.stringify(j).slice(0, 150));
   return j.card;
 }
-
-// API memakai "-", tanda hubung Unicode (‐ ‑ ‒ – — ― − －), atau string kosong untuk "kosong";
-// DB lama memakai null / []. "ー" (pemanjang vokal Jepang, U+30FC) TIDAK termasuk.
-const DASH_ONLY = /^[-\u2010-\u2015\u2212\uFF0D\s]*$/;
-const clean = (v) => {
-  if (v === null || v === undefined) return null;
-  const s = String(v).trim();
-  return DASH_ONLY.test(s) ? null : s;
-};
 
 // API menulis trigger seperti "Draw +10000" / "Front Trigger +10,000";
 // DB lama menyimpan hanya nama trigger-nya ("Draw", "Front", dst).
@@ -98,12 +63,21 @@ function parseCardCode(no) {
  *                string    → imageBase + picture; null → imageUrlEn = null
  *  - kindName  : nama jenis kartu; dibutuhkan untuk item dari endpoint `cards`
  *                (item daftar hanya punya kode angka, bukan card_kind_name)
+ *  - opts.tokenNames : Set nama kartu yang sudah Token di DB (lihat resolveUnitType)
  */
-function mapCard(c, imageBase, kindName) {
+function mapCard(c, imageBase, kindName, opts = {}) {
   const { setCode, cardNumber } = parseCardCode(c.card_number);
   const rawKind = kindName || c.card_kind_name || null;
-  const unitType = rawKind === "Trigger Unit" ? "Normal Unit" : rawKind; // enum DB lama tidak punya "Trigger Unit"
+  const kind = rawKind === "Trigger Unit" ? "Normal Unit" : rawKind; // enum DB lama tidak punya "Trigger Unit"
+  const unitType = resolveUnitType(kind, c.card_number, c.card_name, opts.tokenNames);
   const grade = clean(c.grade);
+  const gradeNum = grade === null ? null : Number(grade);
+
+  let trigger = normTrigger(c.card_trigger);
+  if (trigger && !canHaveTrigger(gradeNum, rawKind, trigger)) {
+    console.warn(`  ⚠️ ${c.card_number}: trigger "${trigger}" diabaikan (grade ${gradeNum}, bukan trigger unit)`);
+    trigger = null;
+  }
 
   let imageUrlEn;
   if (imageBase === undefined) imageUrlEn = cardImageUrl(c.picture);
@@ -118,8 +92,8 @@ function mapCard(c, imageBase, kindName) {
     nations: [clean(c.country), clean(c.country2)].filter(Boolean),
     clan: [clean(c.clan)].filter(Boolean),
     races: [clean(c.tribe)].filter(Boolean), // jangan dipecah: DB lama menyimpan "A/B" sebagai satu string
-    grade: grade === null ? null : Number(grade),
-    trigger: normTrigger(c.card_trigger),
+    grade: gradeNum,
+    trigger,
     rarity: c.rare,
     imageUrlEn,
   };
